@@ -1,0 +1,1265 @@
+<title>Alpha · Guion de Reels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+
+<style>
+:root{
+  --bg:#F1F2F5;
+  --surface:#FFFFFF;
+  --surface-2:#E9EBF0;
+  --ink:#101420;
+  --ink-2:#3A4256;
+  --muted:#666F85;
+  --line:#D9DDE6;
+  --line-soft:#E8EAF0;
+  --accent:#1F45C8;
+  --accent-soft:#E6EAFA;
+  --p1:#B5342A;  --p1-bg:#F8E9E7;
+  --p2:#9A6410;  --p2-bg:#F7EEDD;
+  --p3:#1F45C8;  --p3-bg:#E6EAFA;
+  --p4:#0F6B52;  --p4-bg:#E0F0EA;
+  --shadow:0 1px 2px rgba(16,20,32,.05), 0 8px 24px -12px rgba(16,20,32,.18);
+
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B0E15;
+    --surface:#141926;
+    --surface-2:#1C2231;
+    --ink:#E9ECF3;
+    --ink-2:#B9C0D0;
+    --muted:#8B94A8;
+    --line:#262E3F;
+    --line-soft:#1E2534;
+    --accent:#8AA5FF;
+    --accent-soft:#1A2140;
+    --p1:#FF9385;  --p1-bg:#2C1A19;
+    --p2:#E5AC55;  --p2-bg:#2A2115;
+    --p3:#8AA5FF;  --p3-bg:#1A2140;
+    --p4:#5CC5A3;  --p4-bg:#12271F;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B0E15;
+  --surface:#141926;
+  --surface-2:#1C2231;
+  --ink:#E9ECF3;
+  --ink-2:#B9C0D0;
+  --muted:#8B94A8;
+  --line:#262E3F;
+  --line-soft:#1E2534;
+  --accent:#8AA5FF;
+  --accent-soft:#1A2140;
+  --p1:#FF9385;  --p1-bg:#2C1A19;
+  --p2:#E5AC55;  --p2-bg:#2A2115;
+  --p3:#8AA5FF;  --p3-bg:#1A2140;
+  --p4:#5CC5A3;  --p4-bg:#12271F;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--f-body);
+  font-size:17px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:920px;margin:0 auto;padding:0 24px 96px}
+
+/* ---------- typography ---------- */
+h1,h2,h3,h4,.eyebrow,.chip,.num,.kw,th,.btn{font-family:var(--f-display)}
+h1{
+  font-size:clamp(2.4rem,6.2vw,3.9rem);
+  line-height:1.02;
+  font-weight:800;
+  letter-spacing:-.035em;
+  margin:0;
+  text-wrap:balance;
+}
+h2{
+  font-size:clamp(1.5rem,3.4vw,2rem);
+  line-height:1.1;
+  font-weight:700;
+  letter-spacing:-.025em;
+  margin:0;
+  text-wrap:balance;
+}
+h3{font-size:1.22rem;line-height:1.2;font-weight:700;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h4{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+p{margin:0 0 1em}
+p:last-child{margin-bottom:0}
+strong{font-weight:600;color:var(--ink)}
+em{font-style:italic}
+a{color:var(--accent)}
+.eyebrow{
+  font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);margin:0;
+}
+.lead{font-size:1.18rem;line-height:1.55;color:var(--ink-2)}
+.small{font-size:.94rem}
+
+/* ---------- masthead ---------- */
+.masthead{padding:64px 0 40px;border-bottom:2px solid var(--ink)}
+.mast-alpha{
+  font-family:var(--f-display);font-weight:800;font-size:.8rem;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--ink);display:flex;align-items:center;gap:10px;margin-bottom:28px;
+}
+.mast-alpha::after{content:"";flex:1;height:1px;background:var(--line)}
+.mast-sub{margin:20px 0 0;max-width:60ch}
+.mast-meta{
+  display:flex;flex-wrap:wrap;gap:0;margin-top:32px;
+  border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--surface);
+}
+.mast-meta div{
+  flex:1 1 130px;padding:12px 16px;border-right:1px solid var(--line);
+}
+.mast-meta div:last-child{border-right:0}
+.mast-meta dt{
+  font-family:var(--f-display);font-size:.6rem;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);margin:0 0 3px;
+}
+.mast-meta dd{
+  margin:0;font-family:var(--f-mono);font-size:.95rem;font-weight:500;color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+
+/* ---------- sections ---------- */
+section{padding-top:64px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.sec-num{
+  font-family:var(--f-mono);font-size:.8rem;font-weight:700;color:var(--accent);
+  letter-spacing:.05em;flex:none;padding-top:2px;
+}
+.sec-intro{max-width:66ch;margin-top:14px;color:var(--ink-2)}
+
+/* ---------- callout ---------- */
+.note{
+  background:var(--surface-2);border-left:3px solid var(--muted);
+  padding:16px 20px;margin:24px 0;font-size:.97rem;color:var(--ink-2);border-radius:0 3px 3px 0;
+}
+.note strong{color:var(--ink)}
+
+/* ---------- numbered problem list ---------- */
+.probs{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-direction:column;gap:2px}
+.probs li{
+  display:grid;grid-template-columns:44px 1fr;gap:18px;align-items:start;
+  padding:18px 20px 18px 0;border-top:1px solid var(--line-soft);
+}
+.probs li:last-child{border-bottom:1px solid var(--line-soft)}
+.probs .num{
+  font-family:var(--f-mono);font-size:.8rem;font-weight:700;color:var(--p1);
+  padding-top:5px;font-variant-numeric:tabular-nums;
+}
+.probs h3{margin-bottom:5px;font-size:1.06rem}
+.probs p{font-size:.98rem;color:var(--ink-2);margin:0}
+
+/* ---------- audit ---------- */
+.audit{
+  margin-top:36px;background:var(--surface);border:1px solid var(--line);
+  border-radius:4px;padding:26px 28px;box-shadow:var(--shadow);
+}
+.audit h3{margin-bottom:8px}
+.audit > p{font-size:.97rem;color:var(--ink-2)}
+.checks{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-direction:column}
+.checks li{
+  display:grid;grid-template-columns:22px 1fr auto;gap:14px;align-items:start;
+  padding:13px 0;border-top:1px solid var(--line-soft);font-size:.96rem;color:var(--ink-2);
+}
+.checks li::before{
+  content:"";width:15px;height:15px;border:1.5px solid var(--line);border-radius:2px;margin-top:5px;
+}
+.checks .maps{
+  font-family:var(--f-mono);font-size:.7rem;color:var(--muted);white-space:nowrap;padding-top:5px;
+}
+@media(max-width:560px){
+  .checks li{grid-template-columns:22px 1fr}
+  .checks .maps{grid-column:2;padding-top:2px}
+}
+
+/* ---------- moves ---------- */
+.moves{display:flex;flex-direction:column;gap:20px;margin-top:32px}
+.move{
+  background:var(--surface);border:1px solid var(--line);border-radius:4px;
+  padding:26px 28px;box-shadow:var(--shadow);
+}
+.move-tag{
+  font-family:var(--f-display);font-size:.62rem;font-weight:700;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 10px;
+}
+.move h3{margin-bottom:10px}
+.move p{font-size:.99rem;color:var(--ink-2)}
+.swap{
+  display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;
+  margin:18px 0 0;font-size:.93rem;
+}
+.swap-from,.swap-to{padding:14px 16px;border-radius:3px;line-height:1.45}
+.swap-from{background:var(--surface-2);color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+.swap-to{background:var(--p4-bg);color:var(--ink);border:1px solid transparent}
+.swap-arrow{font-family:var(--f-mono);color:var(--muted);font-size:1.1rem}
+@media(max-width:640px){
+  .swap{grid-template-columns:1fr;gap:8px}
+  .swap-arrow{transform:rotate(90deg);justify-self:center}
+}
+.offer{
+  margin-top:18px;padding:20px 22px;border:1px dashed var(--accent);
+  border-radius:4px;background:var(--accent-soft);
+}
+.offer p{color:var(--ink);margin-bottom:.6em}
+.offer p:last-child{margin-bottom:0}
+.offer .oname{font-family:var(--f-display);font-weight:800;font-size:1.1rem;letter-spacing:-.01em}
+
+/* ---------- pillars ---------- */
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:32px}
+.pillar{
+  background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:20px;
+  border-top:3px solid var(--pc);
+}
+.pillar .pw{
+  font-family:var(--f-mono);font-size:1.5rem;font-weight:700;color:var(--pc);
+  font-variant-numeric:tabular-nums;line-height:1;
+}
+.pillar h3{margin:10px 0 6px;font-size:1.05rem}
+.pillar p{font-size:.9rem;color:var(--ink-2);margin:0}
+.pillar .pcount{
+  font-family:var(--f-mono);font-size:.72rem;color:var(--muted);
+  display:block;margin-top:10px;padding-top:10px;border-top:1px solid var(--line-soft);
+}
+
+/* ---------- table ---------- */
+.tbl-scroll{overflow-x:auto;margin-top:32px;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:660px;font-size:.9rem}
+th{
+  text-align:left;font-size:.62rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--muted);padding:14px 16px;border-bottom:1px solid var(--line);white-space:nowrap;
+  background:var(--surface-2);
+}
+td{padding:14px 16px;border-bottom:1px solid var(--line-soft);vertical-align:top;color:var(--ink-2)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-family:var(--f-mono);font-weight:700;color:var(--ink);white-space:nowrap}
+td.tt{color:var(--ink);font-weight:600;font-family:var(--f-display);font-size:.93rem}
+.kw-cell{font-family:var(--f-mono);font-size:.8rem;color:var(--accent);white-space:nowrap;font-weight:500}
+
+/* ---------- chips ---------- */
+.chip{
+  display:inline-block;font-size:.6rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  padding:4px 9px;border-radius:2px;white-space:nowrap;
+}
+.c1{background:var(--p1-bg);color:var(--p1)}
+.c2{background:var(--p2-bg);color:var(--p2)}
+.c3{background:var(--p3-bg);color:var(--p3)}
+.c4{background:var(--p4-bg);color:var(--p4)}
+
+/* ---------- script sheets ---------- */
+.sheets{display:flex;flex-direction:column;gap:26px;margin-top:34px}
+.sheet{
+  background:var(--surface);border:1px solid var(--line);border-radius:5px;
+  overflow:hidden;box-shadow:var(--shadow);
+}
+.sheet-head{
+  display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:start;
+  padding:22px 26px;border-bottom:1px solid var(--line);background:var(--surface-2);
+}
+.sheet-num{
+  font-family:var(--f-mono);font-size:1.5rem;font-weight:700;line-height:1;
+  color:var(--sc);letter-spacing:-.02em;padding-top:3px;
+}
+.sheet-titles h3{margin:9px 0 5px}
+.sheet-obj{font-size:.88rem;color:var(--muted);margin:0;line-height:1.45}
+.sheet-kw{text-align:right;flex:none}
+.kw-label{
+  display:block;font-family:var(--f-display);font-size:.55rem;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;
+}
+.kw{
+  font-family:var(--f-mono);font-size:.92rem;font-weight:700;color:var(--accent);
+  border:1px solid var(--accent);padding:4px 10px;border-radius:2px;display:inline-block;
+}
+@media(max-width:660px){
+  .sheet-head{grid-template-columns:auto 1fr;gap:14px}
+  .sheet-kw{grid-column:2;text-align:left;margin-top:4px}
+}
+
+.hook{padding:24px 26px;border-bottom:1px solid var(--line-soft);background:var(--surface)}
+.hook-label{
+  font-family:var(--f-display);font-size:.58rem;font-weight:700;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--muted);display:block;margin-bottom:9px;
+}
+.hook p{
+  font-family:var(--f-display);font-size:clamp(1.12rem,2.6vw,1.4rem);font-weight:600;
+  line-height:1.28;letter-spacing:-.02em;color:var(--ink);margin:0;text-wrap:balance;
+}
+
+.script{padding:8px 26px 4px}
+.beat{display:grid;grid-template-columns:62px 1fr;gap:0;align-items:stretch}
+.beat time{
+  font-family:var(--f-mono);font-size:.76rem;font-weight:500;color:var(--muted);
+  font-variant-numeric:tabular-nums;padding:16px 0 0;letter-spacing:-.02em;
+}
+.beat-body{border-left:1px solid var(--line);padding:16px 0 16px 20px;position:relative}
+.beat-body::before{
+  content:"";position:absolute;left:-4px;top:22px;width:7px;height:7px;
+  border-radius:50%;background:var(--line);
+}
+.beat:last-child .beat-body{padding-bottom:22px}
+.beat-body p{font-size:.99rem;color:var(--ink-2);margin:0}
+.beat-body p.say{color:var(--ink)}
+.onscreen{
+  display:inline-block;margin-top:10px !important;font-family:var(--f-mono);font-size:.73rem;
+  font-weight:500;letter-spacing:.03em;color:var(--muted);background:var(--surface-2);
+  padding:5px 9px;border-radius:2px;line-height:1.4;
+}
+.beat.cta .beat-body::before{background:var(--accent)}
+.beat.cta .beat-body{border-left-color:var(--accent)}
+
+.meta-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  border-top:1px solid var(--line);
+}
+.meta-grid > div{padding:18px 26px;border-right:1px solid var(--line-soft)}
+.meta-grid > div:last-child{border-right:0}
+.meta-grid p{font-size:.9rem;color:var(--ink-2);margin:0}
+
+.caption-block{border-top:1px solid var(--line);background:var(--surface-2)}
+.caption-head{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:14px 26px 0;
+}
+.caption-head h4{margin:0}
+.btn{
+  font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  background:transparent;color:var(--muted);border:1px solid var(--line);
+  padding:5px 11px;border-radius:2px;cursor:pointer;transition:color .15s,border-color .15s;
+}
+.btn:hover{color:var(--accent);border-color:var(--accent)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.caption-block pre{
+  margin:10px 0 0;padding:0 26px 22px;font-family:var(--f-body);font-size:.95rem;
+  line-height:1.6;color:var(--ink-2);white-space:pre-wrap;word-wrap:break-word;
+}
+.tags{color:var(--muted);font-size:.86rem}
+
+/* ---------- production ---------- */
+.rules{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 32px}
+.rules li{
+  padding:15px 0;border-top:1px solid var(--line-soft);font-size:.96rem;color:var(--ink-2);
+  display:grid;grid-template-columns:20px 1fr;gap:12px;align-items:start;
+}
+.rules li::before{
+  content:"";width:7px;height:7px;border:1.5px solid var(--accent);border-radius:1px;
+  margin-top:9px;
+}
+
+/* ---------- calendar ---------- */
+.cal{display:flex;flex-direction:column;gap:12px;margin-top:32px}
+.week{
+  display:grid;grid-template-columns:88px 1fr;gap:20px;align-items:center;
+  background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:18px 22px;
+}
+.week-label{
+  font-family:var(--f-display);font-size:.64rem;font-weight:700;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--muted);line-height:1.3;
+}
+.week-items{display:flex;flex-wrap:wrap;gap:8px}
+.slot{
+  font-family:var(--f-mono);font-size:.78rem;padding:7px 12px;border-radius:3px;
+  border:1px solid var(--line);color:var(--ink-2);background:var(--bg);white-space:nowrap;
+}
+.slot.reel{border-color:var(--accent);color:var(--accent);font-weight:500}
+.slot.later{border-style:dashed;color:var(--muted)}
+@media(max-width:560px){.week{grid-template-columns:1fr;gap:12px}}
+
+/* ---------- metrics ---------- */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:32px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:18px 20px}
+.kpi .v{
+  font-family:var(--f-mono);font-size:1.6rem;font-weight:700;color:var(--ink);
+  line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;
+}
+.kpi .l{font-family:var(--f-display);font-size:.68rem;font-weight:600;color:var(--muted);margin-top:9px;line-height:1.35}
+
+/* ---------- asks ---------- */
+.asks{list-style:none;padding:0;margin:28px 0 0}
+.asks li{
+  padding:16px 0;border-top:1px solid var(--line-soft);font-size:.98rem;color:var(--ink-2);
+  display:grid;grid-template-columns:26px 1fr;gap:14px;
+}
+.asks li:last-child{border-bottom:1px solid var(--line-soft)}
+.asks .num{font-family:var(--f-mono);font-size:.78rem;font-weight:700;color:var(--accent);padding-top:4px}
+
+footer{
+  margin-top:80px;padding-top:26px;border-top:2px solid var(--ink);
+  font-size:.86rem;color:var(--muted);display:flex;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;font-family:var(--f-display);
+}
+
+@media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+
+<div class="wrap">
+
+<header class="masthead">
+  <div class="mast-alpha">Alpha Consulting · Growth Partner</div>
+  <p class="eyebrow">Estrategia de contenido · Fase 1 de 2</p>
+  <h1>Ocho reels para dejar de gustar y empezar a calificar.</h1>
+  <p class="lead mast-sub">El perfil no tiene un problema de creatividad: tiene un problema de oferta y de destinatario. Estos ocho guiones están escritos para que el dueño de una pyme estancada se sienta descubierto en los primeros tres segundos y termine escribiendo un DM.</p>
+  <dl class="mast-meta">
+    <div><dt>Piezas totales</dt><dd>16</dd></div>
+    <div><dt>Esta entrega</dt><dd>8 reels</dd></div>
+    <div><dt>Fase 2</dt><dd>8 carruseles</dd></div>
+    <div><dt>Ventana</dt><dd>4 semanas</dd></div>
+    <div><dt>Meta</dt><dd>10 diagnósticos</dd></div>
+  </dl>
+</header>
+
+<section id="diagnostico">
+  <div class="sec-head"><span class="sec-num">01</span><h2>Por qué hoy no entran leads calificados</h2></div>
+  <p class="sec-intro">Intenté revisar el perfil y no pude: Instagram devuelve el muro de login por todas las vías, así que no tengo acceso a las piezas ni a las métricas. Lo que sigue son las seis causas que explican casi todos los casos de una consultora que publica y no vende, más una auditoría de diez minutos para que confirmen cuáles aplican de verdad. <strong>Cada causa cambia un guion distinto</strong>, así que conviene tildar la lista antes de grabar.</p>
+
+  <ol class="probs">
+    <li>
+      <span class="num">01</span>
+      <div>
+        <h3>La oferta es una reunión, no un resultado</h3>
+        <p>«Sesión de diagnóstico gratuita» le pide 45 minutos a un tipo que no tiene 45 minutos, a cambio de algo que él lee como «llamada de venta». Gratis no es un argumento: el costo real que evalúa no es la plata, es el tiempo y la incomodidad de que le vendan.</p>
+      </div>
+    </li>
+    <li>
+      <span class="num">02</span>
+      <div>
+        <h3>«Pymes y empresarios» no es un destinatario</h3>
+        <p>Es una categoría del INDEC. Un ferretero de 4 empleados y una fábrica de 60 no tienen el mismo problema, así que un mensaje que le sirve a los dos no le pega a ninguno. Sin un blanco nombrable, nadie se da por aludido y el algoritmo tampoco sabe a quién entregarle el video.</p>
+      </div>
+    </li>
+    <li>
+      <span class="num">03</span>
+      <div>
+        <h3>El contenido habla de ustedes, no del dolor de él</h3>
+        <p>«Qué es un growth partner», «nuestra metodología», «los 5 pilares del escalamiento». Ese contenido le interesa a otros consultores, que son justamente quienes más lo comentan — y así el algoritmo aprende a mostrárselo a más consultores. Terminás con una audiencia de colegas.</p>
+      </div>
+    </li>
+    <li>
+      <span class="num">04</span>
+      <div>
+        <h3>No hay prueba visible</h3>
+        <p>Sin un número, un caso o un criterio concreto, «growth partner» es una etiqueta que se puede poner cualquiera en la bio. El empresario argentino ya vio pasar veinte consultores; su default es desconfiar. Mostrar cómo pensás vale más que decir qué sos.</p>
+      </div>
+    </li>
+    <li>
+      <span class="num">05</span>
+      <div>
+        <h3>Falta el escalón intermedio</h3>
+        <p>Entre «vi un reel de una cuenta que no conozco» y «agendo una hora con un desconocido» hay un abismo. Hoy no existe nada en el medio: ni un checklist, ni un test, ni una respuesta por DM. El que estaba tibio se va y no queda registro de que pasó.</p>
+      </div>
+    </li>
+    <li>
+      <span class="num">06</span>
+      <div>
+        <h3>La jerga espanta al comprador</h3>
+        <p>Funnel, scaling, growth, KPI, roadmap. El dueño de pyme no dice ninguna de esas palabras: dice «no me da el número», «no cierro», «tengo todo en la cabeza». Hay que escribir con las palabras que él usa cuando se queja, no con las que usamos nosotros cuando facturamos.</p>
+      </div>
+    </li>
+  </ol>
+
+  <div class="audit">
+    <h3>Auditoría express: diez minutos con el perfil abierto</h3>
+    <p>Abran la cuenta y marquen lo que sea cierto. Cada casilla tildada confirma una de las seis causas de arriba, y les dice qué arreglar primero sin esperar a que yo vea las métricas.</p>
+    <ul class="checks">
+      <li><span>Los últimos diez posteos explican qué hacen ustedes más veces de las que nombran un problema del cliente.</span><span class="maps">→ 03</span></li>
+      <li><span>La bio dice qué son («growth partner», «consultora») en vez de a quién ayudan y a qué resultado.</span><span class="maps">→ 02 · 06</span></li>
+      <li><span>Los comentarios vienen mayoritariamente de otros consultores, coaches o agencias, no de dueños de pyme.</span><span class="maps">→ 03</span></li>
+      <li><span>No hay ni un número, ni un caso, ni un antes y después en todo el feed.</span><span class="maps">→ 04</span></li>
+      <li><span>El CTA de casi todos los posteos es «agendá tu sesión» o «mandanos un DM», sin nada más liviano en el medio.</span><span class="maps">→ 01 · 05</span></li>
+      <li><span>Aparecen palabras como funnel, scaling, KPI, roadmap o mindset en el copy.</span><span class="maps">→ 06</span></li>
+      <li><span>Los reels arrancan con un saludo, un logo animado o una presentación antes de la primera idea.</span><span class="maps">→ 03</span></li>
+      <li><span>La retención a los 3 segundos de los últimos reels está por debajo del 60%.</span><span class="maps">→ hooks</span></li>
+      <li><span>Hay más guardados que comentarios, pero cero DMs entrantes.</span><span class="maps">→ 01 · 05</span></li>
+      <li><span>Nadie puede decir, sin dudar, cuál fue el último cliente que llegó por Instagram.</span><span class="maps">→ 05</span></li>
+    </ul>
+    <div class="note" style="margin-bottom:0"><strong>Lectura rápida:</strong> seis o más casillas tildadas significa que el problema no está en la calidad de las piezas sino en la estructura — y es exactamente lo que arregla el punto 02. Menos de cuatro, el problema es de volumen y consistencia, y alcanza con ejecutar el calendario.</div>
+  </div>
+</section>
+
+<section id="cambios">
+  <div class="sec-head"><span class="sec-num">02</span><h2>Tres cambios antes de prender la cámara</h2></div>
+  <p class="sec-intro">Si grabamos los ocho reels sobre la estructura actual, van a funcionar mejor que lo de hoy y aun así no van a convertir. Estos tres arreglos no son contenido: son las condiciones para que el contenido tenga adónde llevar a la gente.</p>
+
+  <div class="moves">
+    <div class="move">
+      <p class="move-tag">Cambio 1 · Destinatario</p>
+      <h3>Achicar el blanco hasta poder describirlo en una frase</h3>
+      <p>Propuesta de arranque, ajustable con los datos de sus mejores clientes: <strong>pymes argentinas de 5 a 50 empleados, con facturación estable pero planchada hace dos o tres años, donde el dueño todavía se sienta en las reuniones de venta y el grueso de los clientes llega por referidos.</strong></p>
+      <p>El test es simple: un reel tiene que poder decir «si hace dos años facturás lo mismo y todavía cerrás vos las ventas, esto es para vos» y que alguien sienta que le hablaron a él. Achicar el blanco no achica el mercado: achica la competencia por la atención.</p>
+    </div>
+
+    <div class="move">
+      <p class="move-tag">Cambio 2 · Oferta</p>
+      <h3>Empaquetar el diagnóstico: nombre, duración, entregable y filtro</h3>
+      <p>«Gratis» no genera deseo, genera sospecha. Lo que genera deseo es saber exactamente qué te llevás y enterarte de que no todos entran.</p>
+      <div class="swap">
+        <div class="swap-from">Agendá tu sesión de diagnóstico gratuita</div>
+        <div class="swap-arrow">→</div>
+        <div class="swap-to">Radiografía de Crecimiento · 45 min · 5 por mes</div>
+      </div>
+      <div class="offer">
+        <p class="oname">Radiografía de Crecimiento</p>
+        <p>45 minutos con los dos socios. Salís con los <strong>tres cuellos de botella</strong> que hoy te están frenando la facturación, identificados sobre tus números, y un <strong>plan de 90 días priorizado</strong>. Sin PowerPoint y sin presentación institucional.</p>
+        <p class="small">Tomamos cinco por mes. Aplican empresas con facturación estable y equipo propio.</p>
+      </div>
+      <p style="margin-top:16px">Ese último renglón hace dos cosas a la vez: pone escasez real (no inventada) y filtra al que viene a pedir un favor. La escasez tiene que ser cierta — si toman ocho, decí ocho.</p>
+    </div>
+
+    <div class="move">
+      <p class="move-tag">Cambio 3 · Mecánica</p>
+      <h3>Poner un escalón antes de la llamada y automatizar el DM</h3>
+      <p>Cada reel cierra pidiendo un comentario con una <strong>palabra clave</strong>, y un automatizador de DM (ManyChat, Chatfuel o similar) responde al toque con el material prometido. Tres cosas pasan de una: el comentario le da alcance al reel, el contacto queda capturado aunque todavía no esté para una llamada, y la conversación arranca en privado, que es donde se vende.</p>
+      <p>Hay que producir tres materiales de entrega — livianos, un PDF de 2 a 4 páginas cada uno, no un ebook:</p>
+      <ul class="rules" style="margin-top:18px">
+        <li><span><strong>Checklist de los 7 puntos donde una pyme pierde margen sin darse cuenta</strong> — entrega de R1 y R8.</span></li>
+        <li><span><strong>Las 6 preguntas para encontrar dónde se te caen las ventas</strong> — entrega de R2 y R4.</span></li>
+        <li><span><strong>Planilla de los 3 números</strong> (costo de adquisición, valor del cliente, tasa de cierre) — entrega de R3, R6 y R7.</span></li>
+      </ul>
+      <div class="note"><strong>Regla de oro del DM:</strong> el automatizador entrega el material y hace una sola pregunta de calificación («¿hace cuánto que estás en la misma meseta?»). El pitch de la Radiografía lo hace una persona, recién en el segundo o tercer mensaje. Un bot que vende ahuyenta.</div>
+    </div>
+  </div>
+</section>
+
+<section id="pilares">
+  <div class="sec-head"><span class="sec-num">03</span><h2>Los cuatro pilares</h2></div>
+  <p class="sec-intro">Todo el contenido del mes entra en uno de estos cuatro. El reparto está cargado hacia el dolor a propósito: cuando una cuenta no vende, el problema casi nunca es que falte explicar el servicio — es que nadie se sintió identificado con el problema todavía.</p>
+
+  <div class="pillars">
+    <div class="pillar" style="--pc:var(--p1)">
+      <div class="pw">38%</div>
+      <h3>Espejo</h3>
+      <p>Nombrar el síntoma exacto que el dueño vive y no sabe poner en palabras. Sin solución, sin vender: solo el diagnóstico que le hace decir «esto me pasa a mí».</p>
+      <span class="pcount">3 reels · R1 R2 R3</span>
+    </div>
+    <div class="pillar" style="--pc:var(--p2)">
+      <div class="pw">25%</div>
+      <h3>Contraste</h3>
+      <p>Opiniones que rompen el sentido común del rubro y marcan la diferencia con la consultoría tradicional. Es el pilar que genera compartidos y define el posicionamiento.</p>
+      <span class="pcount">2 reels · R4 R5</span>
+    </div>
+    <div class="pillar" style="--pc:var(--p3)">
+      <div class="pw">25%</div>
+      <h3>Criterio</h3>
+      <p>Cómo piensan, qué miran primero, qué pasa adentro de un proceso. Prueba de competencia sin necesidad de casos: mostrar el criterio ya es prueba.</p>
+      <span class="pcount">2 reels · R6 R7</span>
+    </div>
+    <div class="pillar" style="--pc:var(--p4)">
+      <div class="pw">12%</div>
+      <h3>Filtro</h3>
+      <p>La oferta explicada por descarte: a quién le dicen que no. Es el reel de menor alcance y mayor conversión de todo el mes.</p>
+      <span class="pcount">1 reel · R8</span>
+    </div>
+  </div>
+
+  <div class="note"><strong>Un solo reel de oferta parece poco y no lo es.</strong> Los otros siete también piden acción — todos cierran con palabra clave. La diferencia es que en Espejo, Contraste y Criterio la acción es de bajo compromiso (pedir un material), y en Filtro es directamente la Radiografía. La venta no pasa en el feed: pasa en el DM.</div>
+</section>
+
+<section id="mapa">
+  <div class="sec-head"><span class="sec-num">04</span><h2>Los ocho reels de un vistazo</h2></div>
+  <p class="sec-intro">El orden de la tabla es el orden de producción; el orden de publicación está en el calendario y es distinto a propósito.</p>
+
+  <div class="tbl-scroll">
+    <table>
+      <thead>
+        <tr><th>#</th><th>Pilar</th><th>Título</th><th>Trabajo que hace</th><th>Palabra clave</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>R1</td><td><span class="chip c1">Espejo</span></td><td class="tt">Facturás más y ganás menos</td><td>Identificación con el síntoma más doloroso y más frecuente</td><td class="kw-cell">RADIOGRAFÍA</td></tr>
+        <tr><td>R2</td><td><span class="chip c1">Espejo</span></td><td class="tt">Tu empresa no tiene un sistema: te tiene a vos</td><td>Instala la dependencia del dueño como problema de negocio</td><td class="kw-cell">SISTEMA</td></tr>
+        <tr><td>R3</td><td><span class="chip c1">Espejo</span></td><td class="tt">¿De dónde sale tu próximo cliente?</td><td>Convierte «vivo de referidos» en riesgo, no en virtud</td><td class="kw-cell">CANAL</td></tr>
+        <tr><td>R4</td><td><span class="chip c2">Contraste</span></td><td class="tt">No necesitás más leads</td><td>Cuenta en vivo que reordena la prioridad del que quiere pauta</td><td class="kw-cell">CIERRE</td></tr>
+        <tr><td>R5</td><td><span class="chip c2">Contraste</span></td><td class="tt">El PDF de 80 páginas</td><td>Define growth partner por oposición al consultor tradicional</td><td class="kw-cell">PDF</td></tr>
+        <tr><td>R6</td><td><span class="chip c3">Criterio</span></td><td class="tt">Los tres números que pedimos primero</td><td>Prueba de competencia técnica sin necesidad de casos</td><td class="kw-cell">NÚMEROS</td></tr>
+        <tr><td>R7</td><td><span class="chip c3">Criterio</span></td><td class="tt">Los primeros 30 días</td><td>Baja la ansiedad de «no sé qué compro» antes de agendar</td><td class="kw-cell">30</td></tr>
+        <tr><td>R8</td><td><span class="chip c4">Filtro</span></td><td class="tt">A quién le decimos que no</td><td>Califica, filtra y presenta la Radiografía con escasez real</td><td class="kw-cell">RADIOGRAFÍA</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="guiones">
+  <div class="sec-head"><span class="sec-num">05</span><h2>Los ocho guiones</h2></div>
+  <p class="sec-intro">Cada hoja trae el guion con tiempos, el texto que va en pantalla, las indicaciones de formato y el copy listo para pegar. Los tiempos son referencia de ritmo, no cronómetro: lo que importa es que ningún bloque hablado pase de 12 segundos sin un corte.</p>
+
+  <div class="sheets">
+
+    <!-- R1 -->
+    <article class="sheet" style="--sc:var(--p1)">
+      <div class="sheet-head">
+        <div class="sheet-num">R1</div>
+        <div class="sheet-titles">
+          <span class="chip c1">Espejo</span>
+          <h3>Facturás más y ganás menos</h3>
+          <p class="sheet-obj">Identificación masiva. Es el reel de mayor alcance potencial del set y el que abre el mes.</p>
+        </div>
+        <div class="sheet-kw"><span class="kw-label">Palabra clave</span><span class="kw">RADIOGRAFÍA</span></div>
+      </div>
+
+      <div class="hook">
+        <span class="hook-label">Hook · 0:00 – 0:04</span>
+        <p>«Si este año facturás más que el anterior y tenés menos plata que nunca, no es la inflación.»</p>
+      </div>
+
+      <div class="script">
+        <div class="beat"><time>0:00</time><div class="beat-body">
+          <p class="say">«Si este año facturás más que el anterior y tenés menos plata que nunca, no es la inflación.»</p>
+          <p class="onscreen">EN PANTALLA — FACTURÁS MÁS. GANÁS MENOS.</p>
+        </div></div>
+        <div class="beat"><time>0:04</time><div class="beat-body">
+          <p class="say">«Es que creciste en volumen sin crecer en estructura. Y son dos cosas distintas.»</p>
+        </div></div>
+        <div class="beat"><time>0:10</time><div class="beat-body">
+          <p class="say">«Cuando una pyme crece rápido pasan tres cosas al mismo tiempo. Los costos suben antes que los precios. El dueño se convierte en el cuello de botella de todo. Y nadie está mirando la rentabilidad producto por producto.»</p>
+          <p class="onscreen">EN PANTALLA — aparecen en secuencia: 1 LOS COSTOS · 2 EL DUEÑO · 3 EL MARGEN</p>
+        </div></div>
+        <div class="beat"><time>0:23</time><div class="beat-body">
+          <p class="say">«Entonces sumás gente, sumás horas, sumás quilombo… y a fin de mes el número que te queda es el mismo que el año pasado.»</p>
+        </div></div>
+        <div class="beat cta"><time>0:32</time><div class="beat-body">
+          <p class="say">«Tu problema nunca fue vender más. Es que no sabés dónde se te está escapando la plata. Comentá RADIOGRAFÍA y te mando el checklist de los siete puntos donde una pyme pierde margen sin darse cuenta.»</p>
+          <p class="onscreen">EN PANTALLA — COMENTÁ: RADIOGRAFÍA</p>
+        </div></div>
+      </div>
+
+      <div class="meta-grid">
+        <div><h4>Formato</h4><p>Cámara en mano o trípode, plano medio, mirada directa. Sin música. Corte cada 3-4 segundos. Fondo de oficina real, no pared blanca.</p></div>
+        <div><h4>Entrega por DM</h4><p>Checklist de los 7 puntos de fuga de margen (PDF de 3 páginas).</p></div>
+        <div><h4>Cómo se mide</h4><p>Retención a 3s ≥ 75%. Meta: 20 comentarios con la palabra clave en 48 h.</p></div>
+      </div>
+
+      <div class="caption-block">
+        <div class="caption-head"><h4>Copy del posteo</h4><button class="btn" type="button" data-copy>Copiar</button></div>
+        <pre>Facturar más no es ganar más. Es la trampa más cara de una pyme que crece.
+
+Cuando el volumen sube rápido, los costos se mueven antes que los precios, el dueño queda atrapado adentro de la operación y nadie mira el margen producto por producto. El resultado es una empresa más grande, más pesada y menos rentable.
+
+Crecer sin mirar el margen no es crecer. Es endeudarse con más trabajo.
+
+Comentá <span class="tags">RADIOGRAFÍA</span> y te mando el checklist de los 7 puntos donde una pyme pierde rentabilidad sin darse cuenta.
+
+<span class="tags">#pymesargentinas #dueñodepyme #rentabilidad #gestionempresarial #crecimientoempresarial #consultoriadenegocios #empresariospyme #estrategiacomercial #pymes #negociosargentina</span></pre>
+      </div>
+    </article>
+
+    <!-- R2 -->
+    <article class="sheet" style="--sc:var(--p1)">
+      <div class="sheet-head">
+        <div class="sheet-num">R2</div>
+        <div class="sheet-titles">
+          <span class="chip c1">Espejo</span>
+          <h3>Tu empresa no tiene un sistema de ventas: te tiene a vos</h3>
+          <p class="sheet-obj">Convierte una incomodidad difusa («no puedo soltar») en un problema con nombre y con solución.</p>
+        </div>
+        <div class="sheet-kw"><span class="kw-label">Palabra clave</span><span class="kw">SISTEMA</span></div>
+      </div>
+
+      <div class="hook">
+        <span class="hook-label">Hook · 0:00 – 0:05</span>
+        <p>«Contestame rápido, sin pensar: si mañana te vas quince días sin señal, ¿tu empresa vende?»</p>
+      </div>
+
+      <div class="script">
+        <div class="beat"><time>0:00</time><div class="beat-body">
+          <p class="say">«Contestame rápido, sin pensar: si mañana te vas quince días sin señal, ¿tu empresa vende?»</p>
+          <p class="onscreen">EN PANTALLA — ¿SI TE VAS, VENDE?</p>
+        </div></div>
+        <div class="beat"><time>0:05</time><div class="beat-body">
+          <p class="say">«Si dudaste, no tenés una empresa. Tenés un trabajo muy exigente que encima vos financiás.»</p>
+        </div></div>
+        <div class="beat"><time>0:11</time><div class="beat-body">
+          <p class="say">«Y no es porque tu equipo sea malo. Es que todo el criterio comercial vive adentro de tu cabeza: vos sabés a quién llamar primero, hasta dónde bajar el precio, cuándo insistir y cuándo soltar. Nada de eso está escrito en ningún lado.»</p>
+          <p class="onscreen">EN PANTALLA — TODO ESTÁ EN TU CABEZA</p>
+        </div></div>
+        <div class="beat"><time>0:24</time><div class="beat-body">
+          <p class="say">«Un sistema de ventas es mucho más aburrido de lo que suena. Es un guion, un criterio de precios, un seguimiento con fechas y un tablero que se mira todos los lunes. Nada más que eso.»</p>
+          <p class="onscreen">EN PANTALLA — GUION · PRECIOS · SEGUIMIENTO · TABLERO</p>
+        </div></div>
+        <div class="beat"><time>0:35</time><div class="beat-body">
+          <p class="say">«Y es exactamente lo que hace que tu empresa valga plata sin vos adentro.»</p>
+        </div></div>
+        <div class="beat cta"><time>0:40</time><div class="beat-body">
+          <p class="say">«Comentá SISTEMA y te mando las seis preguntas para encontrar por dónde se te están cayendo las ventas.»</p>
+          <p class="onscreen">EN PANTALLA — COMENTÁ: SISTEMA</p>
+        </div></div>
+      </div>
+
+      <div class="meta-grid">
+        <div><h4>Formato</h4><p>Talking head con una pregunta directa a cámara. Congelar el frame medio segundo después del hook: la pausa incómoda es el gancho.</p></div>
+        <div><h4>Entrega por DM</h4><p>Las 6 preguntas para encontrar dónde se caen las ventas.</p></div>
+        <div><h4>Cómo se mide</h4><p>Comentarios de respuesta espontánea («me pasa», «uf») además de la palabra clave. Guardados ≥ 3%.</p></div>
+      </div>
+
+      <div class="caption-block">
+        <div class="caption-head"><h4>Copy del posteo</h4><button class="btn" type="button" data-copy>Copiar</button></div>
+        <pre>La prueba más honesta que existe: irte quince días y ver qué pasa.
+
+Si la empresa se frena, el problema no es el equipo. Es que el conocimiento comercial nunca salió de tu cabeza. A quién llamar, qué precio hacer, cuándo insistir: todo eso lo sabés vos y nadie más.
+
+Un sistema de ventas no es una app ni un CRM caro. Es un guion, un criterio de precios, un seguimiento con fechas y un tablero. Es aburrido, es barato y es lo único que hace que tu empresa valga sin vos adentro.
+
+Comentá <span class="tags">SISTEMA</span> y te mando las 6 preguntas para encontrar dónde se te están cayendo las ventas.
+
+<span class="tags">#dueñodepyme #ventas #equipocomercial #pymesargentinas #gestionempresarial #liderazgo #procesosdeventa #consultoriadenegocios #pymes #empresariospyme</span></pre>
+      </div>
+    </article>
+
+    <!-- R3 -->
+    <article class="sheet" style="--sc:var(--p1)">
+      <div class="sheet-head">
+        <div class="sheet-num">R3</div>
+        <div class="sheet-titles">
+          <span class="chip c1">Espejo</span>
+          <h3>¿De dónde va a salir tu próximo cliente?</h3>
+          <p class="sheet-obj">Desarmar el orgullo del «yo vivo de referidos» y mostrarlo como lo que es: facturación sin control.</p>
+        </div>
+        <div class="sheet-kw"><span class="kw-label">Palabra clave</span><span class="kw">CANAL</span></div>
+      </div>
+
+      <div class="hook">
+        <span class="hook-label">Hook · 0:00 – 0:06</span>
+        <p>«Pregunta incómoda: ¿de dónde va a salir tu próximo cliente? Si la respuesta es “y… de un referido”, tenés un problema.»</p>
+      </div>
+
+      <div class="script">
+        <div class="beat"><time>0:00</time><div class="beat-body">
+          <p class="say">«Pregunta incómoda: ¿de dónde va a salir tu próximo cliente? Si la respuesta es “y… de un referido”, tenés un problema.»</p>
+          <p class="onscreen">EN PANTALLA — ¿DE DÓNDE SALE EL PRÓXIMO?</p>
+        </div></div>
+        <div class="beat"><time>0:06</time><div class="beat-body">
+          <p class="say">«Ojo, el referido es hermoso. Llega convencido, no te discute el precio, cierra rápido. El problema no es el referido.»</p>
+        </div></div>
+        <div class="beat"><time>0:13</time><div class="beat-body">
+          <p class="say">«El problema es que no lo controlás. No hay ningún botón que puedas apretar mañana para que te lleguen tres.»</p>
+          <p class="onscreen">EN PANTALLA — NO HAY BOTÓN</p>
+        </div></div>
+        <div class="beat"><time>0:20</time><div class="beat-body">
+          <p class="say">«Y ahí tu facturación deja de manejarla tu empresa y pasa a manejarla la suerte. Meses buenísimos, meses de terror. Y vos tomando decisiones de estructura, contratando gente, alquilando un galpón, arriba de un número que no podés predecir.»</p>
+        </div></div>
+        <div class="beat"><time>0:34</time><div class="beat-body">
+          <p class="say">«Tener un canal propio no es “ponerse a hacer marketing”. Es poder contestar esa primera pregunta con un número en vez de con una anécdota.»</p>
+        </div></div>
+        <div class="beat cta"><time>0:42</time><div class="beat-body">
+          <p class="say">«Comentá CANAL y te mando la planilla para calcular si el tuyo hoy es predecible o es suerte.»</p>
+          <p class="onscreen">EN PANTALLA — COMENTÁ: CANAL</p>
+        </div></div>
+      </div>
+
+      <div class="meta-grid">
+        <div><h4>Formato</h4><p>Talking head caminando por depósito, planta o local. El movimiento sostiene la retención en el bloque largo de 0:20.</p></div>
+        <div><h4>Entrega por DM</h4><p>Planilla de los 3 números.</p></div>
+        <div><h4>Cómo se mide</h4><p>Compartidos por DM (señal de que se lo mandan a un socio). Retención media ≥ 45%.</p></div>
+      </div>
+
+      <div class="caption-block">
+        <div class="caption-head"><h4>Copy del posteo</h4><button class="btn" type="button" data-copy>Copiar</button></div>
+        <pre>Vivir de referidos no es una estrategia. Es una racha.
+
+El referido llega convencido y no discute precio, es cierto. Pero no lo controlás: no existe la palanca que te traiga tres el mes que viene porque los necesitás.
+
+Y ahí aparece lo caro de verdad. No es facturar poco: es no poder anticipar cuánto vas a facturar, y tener que decidir contrataciones, stock y alquileres arriba de un número que no controlás.
+
+Un canal propio no es "hacer marketing". Es poder responder de dónde sale tu próximo cliente con un número y no con una anécdota.
+
+Comentá <span class="tags">CANAL</span> y te mando la planilla para saber si tu facturación hoy es predecible o es suerte.
+
+<span class="tags">#pymesargentinas #dueñodepyme #ventasb2b #prediccion #facturacion #crecimientoempresarial #consultoriadenegocios #empresariospyme #pymes #estrategiacomercial</span></pre>
+      </div>
+    </article>
+
+    <!-- R4 -->
+    <article class="sheet" style="--sc:var(--p2)">
+      <div class="sheet-head">
+        <div class="sheet-num">R4</div>
+        <div class="sheet-titles">
+          <span class="chip c2">Contraste</span>
+          <h3>No necesitás más leads</h3>
+          <p class="sheet-obj">Reordenar la prioridad del que ya está por gastar en pauta. Es el reel con más chances de compartirse.</p>
+        </div>
+        <div class="sheet-kw"><span class="kw-label">Palabra clave</span><span class="kw">CIERRE</span></div>
+      </div>
+
+      <div class="hook">
+        <span class="hook-label">Hook · 0:00 – 0:05</span>
+        <p>«Dejá de pedir más leads. Ese no es tu problema, y te lo demuestro con una cuenta de veinte segundos.»</p>
+      </div>
+
+      <div class="script">
+        <div class="beat"><time>0:00</time><div class="beat-body">
+          <p class="say">«Dejá de pedir más leads. Ese no es tu problema, y te lo demuestro con una cuenta de veinte segundos.»</p>
+          <p class="onscreen">EN PANTALLA — NO NECESITÁS MÁS LEADS</p>
+        </div></div>
+        <div class="beat"><time>0:05</time><div class="beat-body">
+          <p class="say">«Digamos que te entran cien consultas por mes y cerrás cinco. Tenés una tasa de cierre del cinco por ciento.»</p>
+          <p class="onscreen">EN PIZARRA — 100 consultas → 5 ventas · 5%</p>
+        </div></div>
+        <div class="beat"><time>0:12</time><div class="beat-body">
+          <p class="say">«Camino uno, el que todos eligen: duplicás la pauta. Ahora te entran doscientas y cerrás diez. Perfecto. Pero estás pagando el doble todos los meses, para siempre.»</p>
+          <p class="onscreen">EN PIZARRA — 200 consultas → 10 ventas · costo ×2</p>
+        </div></div>
+        <div class="beat"><time>0:22</time><div class="beat-body">
+          <p class="say">«Camino dos: las mismas cien consultas, pero subís el cierre del cinco al diez por ciento. Cerrás diez igual. Y gastaste cero.»</p>
+          <p class="onscreen">EN PIZARRA — 100 consultas → 10 ventas · costo $0</p>
+        </div></div>
+        <div class="beat"><time>0:31</time><div class="beat-body">
+          <p class="say">«Mismo resultado. La diferencia es que el primer camino te cuesta plata todos los meses y el segundo te queda adentro de la empresa para siempre.»</p>
+        </div></div>
+        <div class="beat"><time>0:39</time><div class="beat-body">
+          <p class="say">«Por eso cuando alguien nos dice “necesito más leads”, lo primero que miramos no es la publicidad. Es qué pasa entre que entra la consulta y se firma.»</p>
+        </div></div>
+        <div class="beat cta"><time>0:47</time><div class="beat-body">
+          <p class="say">«Comentá CIERRE y te mando las seis preguntas para encontrar dónde se te caen las ventas.»</p>
+          <p class="onscreen">EN PANTALLA — COMENTÁ: CIERRE</p>
+        </div></div>
+      </div>
+
+      <div class="meta-grid">
+        <div><h4>Formato</h4><p>Pizarra o iPad con los números escritos a mano, escribiendo en vivo. La cuenta hecha frente a cámara es lo que sostiene los 50 segundos.</p></div>
+        <div><h4>Entrega por DM</h4><p>Las 6 preguntas para encontrar dónde se caen las ventas.</p></div>
+        <div><h4>Cómo se mide</h4><p>Compartidos ≥ 2% de las reproducciones. Es el KPI principal de este reel.</p></div>
+      </div>
+
+      <div class="caption-block">
+        <div class="caption-head"><h4>Copy del posteo</h4><button class="btn" type="button" data-copy>Copiar</button></div>
+        <pre>La cuenta que nadie hace antes de duplicar la pauta:
+
+100 consultas, 5% de cierre → 5 ventas.
+Duplicás la inversión: 200 consultas, 5% → 10 ventas, pagando el doble todos los meses.
+No tocás la inversión y subís el cierre al 10%: 100 consultas → 10 ventas, gastando cero.
+
+Mismo resultado, dos economías completamente distintas. Comprar volumen es un costo que se repite; mejorar el cierre es un activo que te queda.
+
+Por eso cuando alguien nos dice "necesito más leads", lo último que miramos es la publicidad. Miramos qué pasa entre que entra la consulta y se firma.
+
+Comentá <span class="tags">CIERRE</span> y te mando las 6 preguntas para encontrar dónde se te caen las ventas.
+
+<span class="tags">#ventas #tasadecierre #pymesargentinas #marketingdigital #publicidad #embudodeventas #dueñodepyme #consultoriadenegocios #estrategiacomercial #pymes</span></pre>
+      </div>
+    </article>
+
+    <!-- R5 -->
+    <article class="sheet" style="--sc:var(--p2)">
+      <div class="sheet-head">
+        <div class="sheet-num">R5</div>
+        <div class="sheet-titles">
+          <span class="chip c2">Contraste</span>
+          <h3>El PDF de 80 páginas</h3>
+          <p class="sheet-obj">Definir qué es un growth partner sin decir nunca «growth partner». Es el reel de posicionamiento: va fijado en el perfil.</p>
+        </div>
+        <div class="sheet-kw"><span class="kw-label">Palabra clave</span><span class="kw">PDF</span></div>
+      </div>
+
+      <div class="hook">
+        <span class="hook-label">Hook · 0:00 – 0:06</span>
+        <p>«Te cobran tres meses de facturación, te dejan un PDF de ochenta páginas y se van. Eso no es consultoría.»</p>
+      </div>
+
+      <div class="script">
+        <div class="beat"><time>0:00</time><div class="beat-body">
+          <p class="say">«Te cobran tres meses de facturación, te dejan un PDF de ochenta páginas y se van. Eso no es consultoría.»</p>
+          <p class="onscreen">EN PANTALLA — EL PDF DE 80 PÁGINAS</p>
+        </div></div>
+        <div class="beat"><time>0:06</time><div class="beat-body">
+          <p class="say">«Todos conocemos la película. Viene el consultor, entrevista a tu equipo durante tres semanas, arma un diagnóstico impecable, hace la presentación… y la ejecución queda de tu lado.»</p>
+          <p class="onscreen">B-ROLL — informe impreso, gordo, apoyado en un escritorio</p>
+        </div></div>
+        <div class="beat"><time>0:17</time><div class="beat-body">
+          <p class="say">«Que es exactamente la parte que vos no tenés tiempo de hacer. Si la tuvieras, no lo habrías llamado.»</p>
+        </div></div>
+        <div class="beat"><time>0:23</time><div class="beat-body">
+          <p class="say">«La diferencia está en dónde termina el trabajo. El consultor termina cuando entrega el informe. Nosotros terminamos cuando el número se movió.»</p>
+          <p class="onscreen">EN PANTALLA — TERMINA CUANDO EL NÚMERO SE MUEVE</p>
+        </div></div>
+        <div class="beat"><time>0:32</time><div class="beat-body">
+          <p class="say">«Por eso trabajamos adentro: armamos el sistema con tu gente, entrenamos al equipo, nos sentamos en las reuniones difíciles y nos quedamos hasta que la cosa funciona sin nosotros.»</p>
+        </div></div>
+        <div class="beat cta"><time>0:42</time><div class="beat-body">
+          <p class="say">«Si ya pagaste un diagnóstico que hoy junta polvo en un cajón, comentá PDF. Quiero escuchar cómo terminó.»</p>
+          <p class="onscreen">EN PANTALLA — COMENTÁ: PDF</p>
+        </div></div>
+      </div>
+
+      <div class="meta-grid">
+        <div><h4>Formato</h4><p>Talking head + b-roll del informe impreso. Tono tranquilo, sin ironía agresiva: se critica una práctica, no a colegas con nombre.</p></div>
+        <div><h4>Entrega por DM</h4><p>Ninguna. El CTA busca conversación, no descarga: quien comenta ya tuvo una mala experiencia y está listo para hablar.</p></div>
+        <div><h4>Cómo se mide</h4><p>Calidad del DM, no cantidad. Fijar en el perfil de forma permanente.</p></div>
+      </div>
+
+      <div class="caption-block">
+        <div class="caption-head"><h4>Copy del posteo</h4><button class="btn" type="button" data-copy>Copiar</button></div>
+        <pre>Tres semanas de entrevistas, una presentación impecable, ochenta páginas de diagnóstico. Y la ejecución queda de tu lado.
+
+Que es justo la parte que no tenías tiempo de hacer. Si la tuvieras, no habrías llamado a nadie.
+
+La diferencia entre un consultor y un socio de crecimiento no está en el diagnóstico: los dos suelen acertar. Está en dónde termina el trabajo. Uno termina cuando entrega el informe. El otro, cuando el número se movió.
+
+Nosotros trabajamos adentro: armamos el sistema con tu gente, entrenamos al equipo, nos sentamos en las reuniones incómodas y nos vamos cuando funciona sin nosotros.
+
+¿Ya pagaste un diagnóstico que hoy junta polvo? Comentá <span class="tags">PDF</span> y contame cómo terminó.
+
+<span class="tags">#consultoriadenegocios #growthpartner #pymesargentinas #dueñodepyme #ejecucion #gestionempresarial #empresariospyme #resultados #pymes #negociosargentina</span></pre>
+      </div>
+    </article>
+
+    <!-- R6 -->
+    <article class="sheet" style="--sc:var(--p3)">
+      <div class="sheet-head">
+        <div class="sheet-num">R6</div>
+        <div class="sheet-titles">
+          <span class="chip c3">Criterio</span>
+          <h3>Los tres números que pedimos antes de tocar nada</h3>
+          <p class="sheet-obj">Demostrar competencia técnica sin un solo caso de éxito. Mostrar cómo piensan ya es prueba.</p>
+        </div>
+        <div class="sheet-kw"><span class="kw-label">Palabra clave</span><span class="kw">NÚMEROS</span></div>
+      </div>
+
+      <div class="hook">
+        <span class="hook-label">Hook · 0:00 – 0:06</span>
+        <p>«Antes de tocar una campaña, un precio o una página web, pedimos tres números. Con esos tres ya sabemos dónde está el problema.»</p>
+      </div>
+
+      <div class="script">
+        <div class="beat"><time>0:00</time><div class="beat-body">
+          <p class="say">«Antes de tocar una campaña, un precio o una página web, pedimos tres números. Con esos tres ya sabemos dónde está el problema.»</p>
+          <p class="onscreen">EN PANTALLA — 3 NÚMEROS</p>
+        </div></div>
+        <div class="beat"><time>0:06</time><div class="beat-body">
+          <p class="say">«Uno: cuánto te cuesta conseguir un cliente. Todo incluido. Publicidad, sueldos del área comercial, comisiones y las horas tuyas.»</p>
+          <p class="onscreen">EN PIZARRA — 1 · ¿CUÁNTO CUESTA UN CLIENTE?</p>
+        </div></div>
+        <div class="beat"><time>0:15</time><div class="beat-body">
+          <p class="say">«Dos: cuánto te deja ese cliente. Y ojo, no en la primera venta. En el año. Con recompras, con lo que te compra de más, con lo que te refiere.»</p>
+          <p class="onscreen">EN PIZARRA — 2 · ¿CUÁNTO DEJA EN UN AÑO?</p>
+        </div></div>
+        <div class="beat"><time>0:25</time><div class="beat-body">
+          <p class="say">«Tres: de cada diez presupuestos que mandás, cuántos cierran, y en cuántos días.»</p>
+          <p class="onscreen">EN PIZARRA — 3 · ¿CUÁNTOS CIERRAN Y EN CUÁNTO?</p>
+        </div></div>
+        <div class="beat"><time>0:32</time><div class="beat-body">
+          <p class="say">«Si el número uno es más grande que el número dos, no tenés un problema de marketing. Tenés un problema de modelo de negocio. Y ahí no hay campaña que te salve.»</p>
+          <p class="onscreen">EN PANTALLA — SI 1 &gt; 2, NO ES MARKETING</p>
+        </div></div>
+        <div class="beat cta"><time>0:42</time><div class="beat-body">
+          <p class="say">«Decime en los comentarios cuál de los tres no tenés a mano. Ese es el que te está costando plata. Y si querés la planilla para calcularlos, comentá NÚMEROS.»</p>
+          <p class="onscreen">EN PANTALLA — COMENTÁ: NÚMEROS</p>
+        </div></div>
+      </div>
+
+      <div class="meta-grid">
+        <div><h4>Formato</h4><p>Pizarra o cuaderno, escribiendo los tres números a medida que los nombra. Plano cenital del cuaderno alternado con talking head.</p></div>
+        <div><h4>Entrega por DM</h4><p>Planilla de los 3 números, con las fórmulas ya cargadas.</p></div>
+        <div><h4>Cómo se mide</h4><p>Doble CTA a propósito: comentarios de respuesta («el 2») elevan el alcance y la palabra clave captura. Meta: 25 comentarios.</p></div>
+      </div>
+
+      <div class="caption-block">
+        <div class="caption-head"><h4>Copy del posteo</h4><button class="btn" type="button" data-copy>Copiar</button></div>
+        <pre>Los tres números que pedimos antes de tocar absolutamente nada:
+
+1. Cuánto te cuesta conseguir un cliente. Todo incluido: pauta, sueldos comerciales, comisiones y tus horas.
+2. Cuánto te deja ese cliente en un año. No en la primera venta: en el año, con recompra y referidos.
+3. De cada diez presupuestos, cuántos cierran y en cuántos días.
+
+Si el 1 es más grande que el 2, no tenés un problema de marketing: tenés un problema de modelo. Ninguna campaña arregla eso, solo lo hace más caro y más rápido.
+
+¿Cuál de los tres no tenés a mano? Ese es el que te está costando plata. Escribilo acá abajo.
+
+Comentá <span class="tags">NÚMEROS</span> y te mando la planilla con las fórmulas cargadas.
+
+<span class="tags">#pymesargentinas #rentabilidad #costodeadquisicion #gestionempresarial #numerosdelnegocio #dueñodepyme #consultoriadenegocios #finanzaspyme #pymes #estrategiacomercial</span></pre>
+      </div>
+    </article>
+
+    <!-- R7 -->
+    <article class="sheet" style="--sc:var(--p3)">
+      <div class="sheet-head">
+        <div class="sheet-num">R7</div>
+        <div class="sheet-titles">
+          <span class="chip c3">Criterio</span>
+          <h3>Los primeros 30 días</h3>
+          <p class="sheet-obj">Bajar la ansiedad del «no sé qué estoy comprando». Es el reel que sostiene la conversión del DM a la agenda.</p>
+        </div>
+        <div class="sheet-kw"><span class="kw-label">Palabra clave</span><span class="kw">30</span></div>
+      </div>
+
+      <div class="hook">
+        <span class="hook-label">Hook · 0:00 – 0:05</span>
+        <p>«Esto es exactamente lo que pasa en los primeros treinta días con nosotros adentro de tu empresa.»</p>
+      </div>
+
+      <div class="script">
+        <div class="beat"><time>0:00</time><div class="beat-body">
+          <p class="say">«Esto es exactamente lo que pasa en los primeros treinta días con nosotros adentro de tu empresa.»</p>
+          <p class="onscreen">EN PANTALLA — LOS PRIMEROS 30 DÍAS</p>
+        </div></div>
+        <div class="beat"><time>0:05</time><div class="beat-body">
+          <p class="say">«Semana uno: números arriba de la mesa. Margen por producto, cuánto te cuesta un cliente, tasa de cierre. Casi siempre aparece algo que nadie estaba mirando y que sorprende al dueño.»</p>
+          <p class="onscreen">EN PANTALLA — SEMANA 1 · LOS NÚMEROS</p>
+        </div></div>
+        <div class="beat"><time>0:16</time><div class="beat-body">
+          <p class="say">«Semana dos: escuchamos llamadas de venta y leemos los presupuestos que no cerraron. Ahí está el ochenta por ciento del problema. Siempre.»</p>
+          <p class="onscreen">EN PANTALLA — SEMANA 2 · LO QUE NO CERRÓ</p>
+        </div></div>
+        <div class="beat"><time>0:25</time><div class="beat-body">
+          <p class="say">«Semanas tres y cuatro: elegimos UNA sola palanca. La que mueve el número más rápido con lo que ya tenés. Y la ejecutamos con tu equipo, no en un PowerPoint.»</p>
+          <p class="onscreen">EN PANTALLA — SEMANAS 3-4 · UNA PALANCA</p>
+        </div></div>
+        <div class="beat"><time>0:36</time><div class="beat-body">
+          <p class="say">«Al día treinta no tenés un plan. Tenés un cambio funcionando y un número contra el cual comparar el mes que viene.»</p>
+        </div></div>
+        <div class="beat cta"><time>0:44</time><div class="beat-body">
+          <p class="say">«Comentá 30 y te cuento cómo se vería esto en tu empresa.»</p>
+          <p class="onscreen">EN PANTALLA — COMENTÁ: 30</p>
+        </div></div>
+      </div>
+
+      <div class="meta-grid">
+        <div><h4>Formato</h4><p>Talking head + b-roll real: reunión, planilla en pantalla, pizarrón con la palanca elegida. Grabar el b-roll el mismo día que el resto.</p></div>
+        <div><h4>Variante con caso</h4><p>Si tienen un caso con números aprobados por el cliente, cambiar el hook por: «Esta empresa facturaba lo mismo hacía tres años. En 90 días subió X% sin poner un peso más en publicidad» y usar el resto del guion como el «cómo». Esa versión rinde el doble.</p></div>
+        <div><h4>Cómo se mide</h4><p>Visitas al perfil y clics al link. Es el reel que la gente ve antes de decidir escribir.</p></div>
+      </div>
+
+      <div class="caption-block">
+        <div class="caption-head"><h4>Copy del posteo</h4><button class="btn" type="button" data-copy>Copiar</button></div>
+        <pre>Qué pasa en los primeros 30 días, sin misterio:
+
+Semana 1 — Los números arriba de la mesa: margen por producto, costo de adquisición, tasa de cierre. Casi siempre aparece algo que nadie estaba mirando.
+
+Semana 2 — Escuchamos llamadas de venta y leemos los presupuestos que no cerraron. Ahí está el 80% del problema, siempre.
+
+Semanas 3 y 4 — Elegimos UNA palanca: la que mueve el número más rápido con lo que ya tenés. Y la ejecutamos con tu equipo.
+
+Al día 30 no tenés un plan. Tenés un cambio funcionando y un número para comparar.
+
+Comentá <span class="tags">30</span> y te cuento cómo se vería esto en tu empresa.
+
+<span class="tags">#consultoriadenegocios #pymesargentinas #dueñodepyme #ejecucion #gestionempresarial #procesos #crecimientoempresarial #empresariospyme #pymes #resultados</span></pre>
+      </div>
+    </article>
+
+    <!-- R8 -->
+    <article class="sheet" style="--sc:var(--p4)">
+      <div class="sheet-head">
+        <div class="sheet-num">R8</div>
+        <div class="sheet-titles">
+          <span class="chip c4">Filtro</span>
+          <h3>A quién le decimos que no</h3>
+          <p class="sheet-obj">Menor alcance, mayor conversión. Presenta la Radiografía por descarte y filtra al que no aplica.</p>
+        </div>
+        <div class="sheet-kw"><span class="kw-label">Palabra clave</span><span class="kw">RADIOGRAFÍA</span></div>
+      </div>
+
+      <div class="hook">
+        <span class="hook-label">Hook · 0:00 – 0:06</span>
+        <p>«No tomamos a todas las empresas que nos escriben. Te digo a quién le decimos que no, así no perdés el tiempo.»</p>
+      </div>
+
+      <div class="script">
+        <div class="beat"><time>0:00</time><div class="beat-body">
+          <p class="say">«No tomamos a todas las empresas que nos escriben. Te digo a quién le decimos que no, así no perdés el tiempo.»</p>
+          <p class="onscreen">EN PANTALLA — A QUIÉN LE DECIMOS QUE NO</p>
+        </div></div>
+        <div class="beat"><time>0:06</time><div class="beat-body">
+          <p class="say">«Uno: al que busca un milagro. Si necesitás facturar el triple el mes que viene para no cerrar, no somos nosotros. Necesitás otra cosa y te lo vamos a decir de frente.»</p>
+          <p class="onscreen">EN PANTALLA — 1 · EL MILAGRO EN 30 DÍAS</p>
+        </div></div>
+        <div class="beat"><time>0:16</time><div class="beat-body">
+          <p class="say">«Dos: al que quiere delegar el problema entero. Si el dueño no se sienta en las reuniones, no funciona. Lo probamos y no funciona nunca.»</p>
+          <p class="onscreen">EN PANTALLA — 2 · EL QUE NO SE SIENTA</p>
+        </div></div>
+        <div class="beat"><time>0:24</time><div class="beat-body">
+          <p class="say">«Tres: al que no tiene ningún número. Si no sabés cuánto te deja cada cliente, primero hay que ordenar eso, y eso lleva su tiempo antes de poder crecer.»</p>
+          <p class="onscreen">EN PANTALLA — 3 · SIN NÚMEROS</p>
+        </div></div>
+        <div class="beat"><time>0:33</time><div class="beat-body">
+          <p class="say">«¿A quién sí? A la pyme que factura bien, que hace dos o tres años está clavada en la misma meseta, y que ya se dio cuenta de que sola de ahí no sale.»</p>
+          <p class="onscreen">EN PANTALLA — LA MESETA DE 3 AÑOS</p>
+        </div></div>
+        <div class="beat"><time>0:43</time><div class="beat-body">
+          <p class="say">«Con esa empresa hacemos una Radiografía de Crecimiento. Cuarenta y cinco minutos. Te vas con los tres cuellos de botella que hoy te frenan y un plan de noventa días. Tomamos cinco por mes.»</p>
+          <p class="onscreen">EN PANTALLA — RADIOGRAFÍA DE CRECIMIENTO · 45 MIN · 5 POR MES</p>
+        </div></div>
+        <div class="beat cta"><time>0:55</time><div class="beat-body">
+          <p class="say">«Si te sentiste identificado con la segunda parte, comentá RADIOGRAFÍA.»</p>
+          <p class="onscreen">EN PANTALLA — COMENTÁ: RADIOGRAFÍA</p>
+        </div></div>
+      </div>
+
+      <div class="meta-grid">
+        <div><h4>Formato</h4><p>Talking head fijo, sin música, tono tranquilo y sin sonrisa comercial. Este reel no tiene que parecer un anuncio: tiene que parecer una advertencia honesta.</p></div>
+        <div><h4>Entrega por DM</h4><p>El checklist de los 7 puntos + la pregunta de calificación. La Radiografía se ofrece recién en el segundo mensaje, y la ofrece una persona.</p></div>
+        <div><h4>Cómo se mide</h4><p>Único KPI que importa: Radiografías agendadas. Menos alcance que el resto es lo esperado y está bien.</p></div>
+      </div>
+
+      <div class="caption-block">
+        <div class="caption-head"><h4>Copy del posteo</h4><button class="btn" type="button" data-copy>Copiar</button></div>
+        <pre>No trabajamos con todas las empresas que nos escriben. Estas tres son las que dejamos pasar:
+
+1. El que busca un milagro en 30 días. Si necesitás triplicar el mes que viene para no cerrar, necesitás otra cosa y te lo decimos de frente.
+2. El que quiere delegar el problema entero. Si el dueño no se sienta en las reuniones, no funciona. Nunca funcionó.
+3. El que no tiene ningún número. Antes de crecer hay que ordenar, y eso lleva tiempo.
+
+¿A quién sí? A la pyme que factura bien, que hace dos o tres años está clavada en la misma meseta y que ya se dio cuenta de que sola de ahí no sale.
+
+Con esa empresa hacemos una Radiografía de Crecimiento: 45 minutos, salís con los 3 cuellos de botella que hoy te frenan y un plan de 90 días. Tomamos 5 por mes.
+
+Si te sentiste identificado con la segunda parte, comentá <span class="tags">RADIOGRAFÍA</span>.
+
+<span class="tags">#pymesargentinas #dueñodepyme #consultoriadenegocios #crecimientoempresarial #diagnostico #gestionempresarial #empresariospyme #pymes #estrategiacomercial #negociosargentina</span></pre>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="produccion">
+  <div class="sec-head"><span class="sec-num">06</span><h2>Reglas de producción</h2></div>
+  <p class="sec-intro">Los ocho se graban en dos jornadas de cuatro. Un solo día entero rinde menos: a partir del quinto la energía se cae y se nota en cámara.</p>
+
+  <ul class="rules">
+    <li><span><strong>Nada de presentación.</strong> El reel empieza en la primera palabra del hook. Ni «hola, soy», ni logo, ni intro animada: en tres segundos se decide todo.</span></li>
+    <li><span><strong>Entre 35 y 55 segundos.</strong> Más corto no alcanza para instalar un problema de negocio; más largo se cae la retención sin un caso adentro.</span></li>
+    <li><span><strong>Subtítulos quemados, siempre.</strong> Tipografía grande, máximo dos líneas, alto contraste. La mayoría lo mira sin audio y en la calle.</span></li>
+    <li><span><strong>Corte cada 3 o 4 segundos.</strong> Jump cut simple, sin transiciones. Si un bloque hablado pasa de 12 segundos, meter b-roll o texto en pantalla.</span></li>
+    <li><span><strong>Sin música en R1, R5 y R8.</strong> El silencio le da peso a los reels de dolor y de oferta. En los demás, música baja, apenas por debajo de la voz.</span></li>
+    <li><span><strong>Vertical 9:16, luz de ventana a 45°.</strong> Micrófono corbatero o de solapa. El audio malo mata más reels que la imagen fea.</span></li>
+    <li><span><strong>Cambio de ropa por reel.</strong> Se graban el mismo día pero se publican en cuatro semanas: la misma camisa ocho veces delata el batch.</span></li>
+    <li><span><strong>Portada con el texto del hook.</strong> No mueve el alcance, pero define cómo se lee la grilla del perfil cuando alguien entra a chusmear.</span></li>
+    <li><span><strong>Dos horas de guardia después de publicar.</strong> Responder cada comentario, uno por uno, con algo más que un emoji. La primera hora define el alcance del reel.</span></li>
+    <li><span><strong>R5 y R8 quedan fijados en el perfil.</strong> Uno explica quiénes son, el otro explica cómo se trabaja con ellos. Son la portada de la cuenta.</span></li>
+  </ul>
+</section>
+
+<section id="calendario">
+  <div class="sec-head"><span class="sec-num">07</span><h2>Calendario de publicación</h2></div>
+  <p class="sec-intro">Cuatro semanas, cuatro piezas por semana: dos reels y dos carruseles. El orden escala de a poco — primero el dolor, después la diferencia, después el criterio y recién al final la oferta. Publicar R8 en la semana uno sería pedirle matrimonio a alguien que todavía no sabe tu nombre.</p>
+
+  <div class="cal">
+    <div class="week">
+      <div class="week-label">Semana 1<br>Dolor</div>
+      <div class="week-items">
+        <span class="slot later">Lun · carrusel</span>
+        <span class="slot reel">Mar · R1 Facturás más y ganás menos</span>
+        <span class="slot reel">Jue · R5 El PDF de 80 páginas</span>
+        <span class="slot later">Sáb · carrusel</span>
+      </div>
+    </div>
+    <div class="week">
+      <div class="week-label">Semana 2<br>Diferencia</div>
+      <div class="week-items">
+        <span class="slot later">Lun · carrusel</span>
+        <span class="slot reel">Mar · R2 Te tiene a vos</span>
+        <span class="slot reel">Jue · R4 No necesitás más leads</span>
+        <span class="slot later">Sáb · carrusel</span>
+      </div>
+    </div>
+    <div class="week">
+      <div class="week-label">Semana 3<br>Criterio</div>
+      <div class="week-items">
+        <span class="slot later">Lun · carrusel</span>
+        <span class="slot reel">Mar · R3 ¿De dónde sale el próximo?</span>
+        <span class="slot reel">Jue · R6 Los tres números</span>
+        <span class="slot later">Sáb · carrusel</span>
+      </div>
+    </div>
+    <div class="week">
+      <div class="week-label">Semana 4<br>Oferta</div>
+      <div class="week-items">
+        <span class="slot later">Lun · carrusel</span>
+        <span class="slot reel">Mar · R7 Los primeros 30 días</span>
+        <span class="slot reel">Jue · R8 A quién le decimos que no</span>
+        <span class="slot later">Sáb · carrusel</span>
+      </div>
+    </div>
+  </div>
+  <div class="note">Los ocho slots de carrusel quedan reservados y se completan en la fase 2. Cada carrusel va a apoyar al reel de la semana con el mismo tema: mismo mensaje, distinto formato, doble impacto sin duplicar trabajo.</div>
+</section>
+
+<section id="metricas">
+  <div class="sec-head"><span class="sec-num">08</span><h2>Cómo sabemos si funcionó</h2></div>
+  <p class="sec-intro">Alcance y seguidores no entran en esta lista, a propósito. Una consultora puede duplicar seguidores y no vender nada: el objetivo del mes es que entren conversaciones, no aplausos.</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">75%</div><div class="l">Retención a los 3 segundos. Si baja de 65%, el hook no sirve y se regraba.</div></div>
+    <div class="kpi"><div class="v">45%</div><div class="l">Retención promedio del reel completo.</div></div>
+    <div class="kpi"><div class="v">3%</div><div class="l">Guardados + compartidos sobre reproducciones. Señal de utilidad real.</div></div>
+    <div class="kpi"><div class="v">20</div><div class="l">Comentarios con palabra clave, por reel, en las primeras 48 horas.</div></div>
+    <div class="kpi"><div class="v">60</div><div class="l">Contactos capturados por DM en el mes.</div></div>
+    <div class="kpi"><div class="v">20%</div><div class="l">Conversión de DM a Radiografía agendada.</div></div>
+    <div class="kpi"><div class="v">12</div><div class="l">Radiografías agendadas en el mes.</div></div>
+    <div class="kpi"><div class="v">10</div><div class="l">Radiografías efectivamente realizadas. Este es el número del mes.</div></div>
+  </div>
+
+  <div class="note"><strong>Regla de decisión a los 15 días:</strong> si los reels retienen bien pero no llegan comentarios con palabra clave, el problema es el CTA o el material de entrega. Si llegan comentarios pero no se agenda nadie, el problema es la conversación del DM. Si no retienen, el problema son los hooks. Cada síntoma tiene un arreglo distinto y no hay que tocar los tres a la vez.</div>
+</section>
+
+<section id="pendientes">
+  <div class="sec-head"><span class="sec-num">09</span><h2>Lo que necesito para la fase 2</h2></div>
+  <p class="sec-intro">Los ocho carruseles se arman sobre esta misma estructura, pero hay cinco datos que cambian lo que se puede escribir. Con esto en mano, la fase 2 sale afinada en vez de genérica.</p>
+
+  <ol class="asks">
+    <li><span class="num">01</span><span><strong>Uno a tres casos con números reales</strong> y permiso del cliente para contarlos, aunque sea sin nombre («una distribuidora de 22 empleados»). Un solo caso con un número cambia todo el set de carruseles y mejora R7.</span></li>
+    <li><span class="num">02</span><span><strong>El rango de facturación y el tamaño</strong> de sus mejores tres clientes históricos. Es lo que define el blanco real, mucho mejor que cualquier suposición mía.</span></li>
+    <li><span class="num">03</span><span><strong>Ticket promedio del servicio y duración típica</strong> del acompañamiento. Define cuánto hay que calentar a un lead antes de la llamada.</span></li>
+    <li><span class="num">04</span><span><strong>Quién pone la cara.</strong> Los ocho guiones están escritos en primera persona del singular; si van a alternar dos socios, hay que asignar cuál graba cuál y ajustar un par de líneas.</span></li>
+    <li><span class="num">05</span><span><strong>Acceso a un automatizador de DM</strong> (ManyChat u otro) y los tres materiales de entrega producidos. Sin esto, los CTA de palabra clave se caen y el mes pierde la mitad de su efecto.</span></li>
+    <li><span class="num">06</span><span><strong>Acceso a las métricas del perfil</strong> (o capturas de los últimos 30 días). No pude ver la cuenta desde acá: con los datos reales puedo confirmar cuáles de las seis causas del punto 01 aplican de verdad.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <span>Alpha Consulting · Estrategia de contenido · Fase 1: reels</span>
+  <span>Fase 2: 8 carruseles</span>
+</footer>
+
+</div>
+
+<script>
+document.querySelectorAll("[data-copy]").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var pre = btn.closest(".caption-block").querySelector("pre");
+    var text = pre.innerText;
+    var done = function () {
+      var prev = btn.textContent;
+      btn.textContent = "Copiado";
+      setTimeout(function () { btn.textContent = prev; }, 1600);
+    };
+    var fallback = function () {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) { done(); } else { throw new Error("copy failed"); }
+      } catch (e) {
+        var sel = window.getSelection();
+        var range = document.createRange();
+        range.selectNodeContents(pre);
+        sel.removeAllRanges();
+        sel.addRange(range);
+        btn.textContent = "Seleccionado";
+        setTimeout(function () { btn.textContent = "Copiar"; }, 2200);
+      }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  });
+});
+</script>
