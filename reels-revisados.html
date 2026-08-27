@@ -1,0 +1,539 @@
+<title>Cuatro Reels, Revisados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+
+<style>
+:root{
+  --bg:#E9EBEF;
+  --surface:#FFFFFF;
+  --surface-2:#F2F3F7;
+  --sunk:#DDE0E7;
+  --ink:#12141A;
+  --ink-2:#343A47;
+  --muted:#6C7386;
+  --line:#CFD4DE;
+  --line-soft:#E2E5EC;
+  --blue:#27408B;
+  --blue-bg:#E4E8F5;
+  --red:#B23227;
+  --red-bg:#F7E7E4;
+  --green:#0D6650;
+  --green-bg:#E0EFE9;
+  --amber:#8A5A0B;
+  --amber-bg:#F6EEDC;
+  --shadow:0 1px 1px rgba(18,20,26,.04), 0 10px 28px -16px rgba(18,20,26,.30);
+  --f-d:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --f-b:"Newsreader",Georgia,"Times New Roman",serif;
+  --f-m:"IBM Plex Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0C0E13;--surface:#151922;--surface-2:#1B2029;--sunk:#0F131A;
+    --ink:#E8EBF1;--ink-2:#BAC0CC;--muted:#8A92A3;
+    --line:#2A303C;--line-soft:#20262F;
+    --blue:#93A9EC;--blue-bg:#1A2137;
+    --red:#F0897A;--red-bg:#2C1A17;
+    --green:#4FBF9C;--green-bg:#0F2620;
+    --amber:#DCA94F;--amber-bg:#2A2013;
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 34px -18px rgba(0,0,0,.85);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0C0E13;--surface:#151922;--surface-2:#1B2029;--sunk:#0F131A;
+  --ink:#E8EBF1;--ink-2:#BAC0CC;--muted:#8A92A3;
+  --line:#2A303C;--line-soft:#20262F;
+  --blue:#93A9EC;--blue-bg:#1A2137;
+  --red:#F0897A;--red-bg:#2C1A17;
+  --green:#4FBF9C;--green-bg:#0F2620;
+  --amber:#DCA94F;--amber-bg:#2A2013;
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 34px -18px rgba(0,0,0,.85);
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-b);font-size:17.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:900px;margin:0 auto;padding:0 22px 110px}
+p{margin:0 0 .95em}
+p:last-child{margin-bottom:0}
+strong{font-weight:600;color:var(--ink)}
+em{font-style:italic}
+a{color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:3px}
+
+h1,h2,h3,h4,.eyebrow,.tag,.secnum,.mono,.stat-n,.amt,th,.kw,.btn{font-family:var(--f-d)}
+h1{font-size:clamp(2.3rem,6.4vw,4.05rem);line-height:1.0;font-weight:800;letter-spacing:-.04em;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.45rem,3.6vw,2.05rem);line-height:1.08;font-weight:700;letter-spacing:-.03em;margin:0;text-wrap:balance}
+h3{font-size:1.16rem;line-height:1.22;font-weight:700;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h4{font-family:var(--f-m);font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.mono,.kw,.tag,.amt,.stat-n{font-family:var(--f-m)}
+.num{font-variant-numeric:tabular-nums}
+
+/* header */
+.masthead{padding:64px 0 0}
+.rule{height:1px;background:var(--line);border:0;margin:0}
+.eyebrow{font-family:var(--f-m);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:26px}
+.eyebrow b{color:var(--ink);font-weight:600}
+.lede{font-size:1.24rem;line-height:1.5;color:var(--ink-2);margin-top:22px;max-width:63ch}
+.lede b{color:var(--ink)}
+
+.statbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:34px 0 0}
+.stat{background:var(--surface);padding:14px 16px 15px}
+.stat-k{font-family:var(--f-m);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.stat-n{font-size:1.5rem;font-weight:700;letter-spacing:-.03em;margin-top:3px;font-variant-numeric:tabular-nums}
+
+/* index */
+.idx{margin:40px 0 0;border-top:1px solid var(--line);padding-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:2px 26px}
+.idx a{display:flex;gap:10px;text-decoration:none;color:var(--ink-2);padding:5px 0;font-size:.93rem;border-bottom:1px solid var(--line-soft)}
+.idx a:hover{color:var(--blue)}
+.idx span{font-family:var(--f-m);font-size:.72rem;color:var(--muted);padding-top:3px}
+
+/* sections */
+.sec{margin-top:78px;scroll-margin-top:20px}
+.sechead{display:flex;gap:16px;align-items:baseline;border-top:2px solid var(--ink);padding-top:14px;margin-bottom:8px}
+.secnum{font-family:var(--f-m);font-size:.74rem;font-weight:600;letter-spacing:.1em;color:var(--muted);padding-top:5px;flex:none}
+.sub{color:var(--muted);font-size:1.02rem;margin:10px 0 26px;max-width:62ch}
+
+/* cards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px 24px;box-shadow:var(--shadow)}
+.stack{display:flex;flex-direction:column;gap:16px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:16px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(212px,1fr));gap:14px}
+.card p{font-size:.99rem;color:var(--ink-2)}
+.card h3+p{margin-top:9px}
+
+.tag{display:inline-block;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;padding:4px 8px;border-radius:5px;background:var(--surface-2);color:var(--muted);border:1px solid var(--line-soft)}
+.t-red{background:var(--red-bg);color:var(--red);border-color:transparent}
+.t-blue{background:var(--blue-bg);color:var(--blue);border-color:transparent}
+.t-green{background:var(--green-bg);color:var(--green);border-color:transparent}
+.t-amber{background:var(--amber-bg);color:var(--amber);border-color:transparent}
+
+/* la factura */
+.doc{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden;position:relative}
+.doc-head{padding:20px 24px 16px;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.doc-title{font-family:var(--f-d);font-weight:800;font-size:1.28rem;letter-spacing:-.02em}
+.doc-meta{font-family:var(--f-m);font-size:.72rem;color:var(--muted);line-height:1.7;text-align:right}
+.doc-body{padding:6px 0 0}
+.doc-row{display:grid;grid-template-columns:1fr auto;gap:18px;padding:11px 24px;border-bottom:1px solid var(--line-soft);align-items:baseline}
+.doc-row .cpt{font-size:.98rem;color:var(--ink-2)}
+.doc-row .cpt b{display:block;font-family:var(--f-d);font-weight:700;font-size:1rem;color:var(--ink);letter-spacing:-.01em}
+.amt{font-variant-numeric:tabular-nums;font-size:1.02rem;font-weight:500;white-space:nowrap;color:var(--red)}
+.doc-total{display:grid;grid-template-columns:1fr auto;gap:18px;padding:16px 24px;background:var(--sunk);align-items:baseline;border-top:1px solid var(--line)}
+.doc-total .cpt{font-family:var(--f-d);font-weight:800;letter-spacing:-.02em;font-size:1.05rem}
+.doc-total .amt{font-size:1.7rem;font-weight:600;letter-spacing:-.02em}
+.doc-foot{padding:14px 24px 18px;font-family:var(--f-m);font-size:.76rem;color:var(--muted);line-height:1.65}
+.stamp{position:absolute;right:16px;bottom:56px;transform:rotate(-11deg);border:2.5px solid var(--red);color:var(--red);font-family:var(--f-m);font-weight:600;font-size:.74rem;letter-spacing:.14em;padding:6px 12px;border-radius:4px;opacity:.72;pointer-events:none}
+
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:11px;background:var(--surface);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;min-width:600px;font-size:.93rem}
+th{font-size:.64rem;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);font-weight:600;background:var(--surface-2);white-space:nowrap}
+td{padding:12px 14px;border-bottom:1px solid var(--line-soft);vertical-align:top;color:var(--ink-2)}
+tr:last-child td{border-bottom:0}
+td b{color:var(--ink);font-family:var(--f-d);font-weight:600;letter-spacing:-.01em}
+td.n{font-family:var(--f-m);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+
+/* callouts */
+.note{border-left:3px solid var(--blue);background:var(--blue-bg);padding:15px 18px;border-radius:0 10px 10px 0;font-size:.99rem;color:var(--ink-2)}
+.note b{color:var(--ink)}
+.warn{border-left:3px solid var(--red);background:var(--red-bg);padding:15px 18px;border-radius:0 10px 10px 0;font-size:.99rem;color:var(--ink-2)}
+.warn b{color:var(--ink)}
+
+/* guiones */
+.script{background:var(--sunk);border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-family:var(--f-m);font-size:.85rem;line-height:1.72;color:var(--ink-2);white-space:pre-wrap}
+.script b{color:var(--ink);font-weight:600}
+.hooks{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.hooks li{font-family:var(--f-b);font-size:1rem;color:var(--ink);padding-left:26px;position:relative;line-height:1.45}
+.hooks li::before{content:"❝";position:absolute;left:0;top:-2px;color:var(--muted);font-size:1.05rem}
+
+/* listas */
+ul.tick{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+ul.tick li{position:relative;padding-left:24px;font-size:.99rem;color:var(--ink-2)}
+ul.tick li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--blue)}
+ul.tick.no li::before{background:var(--red)}
+ul.tick.yes li::before{background:var(--green)}
+ul.tick li b{color:var(--ink)}
+
+.kw{display:inline-block;background:var(--ink);color:var(--surface);font-size:.72rem;font-weight:600;letter-spacing:.1em;padding:3px 9px;border-radius:4px}
+
+.foot{margin-top:80px;border-top:2px solid var(--ink);padding-top:18px;font-family:var(--f-m);font-size:.76rem;color:var(--muted);line-height:1.8}
+
+@media (max-width:620px){
+  body{font-size:16.5px}
+  .wrap{padding:0 16px 80px}
+  .doc-row,.doc-total,.doc-head,.doc-foot{padding-left:16px;padding-right:16px}
+  .stamp{right:10px;bottom:auto;top:14px;font-size:.62rem}
+  .sechead{gap:11px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>
+.verdict{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-m);font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:6px 11px;border-radius:6px}
+.v-go{background:var(--green-bg);color:var(--green)}
+.v-fix{background:var(--amber-bg);color:var(--amber)}
+.v-kill{background:var(--red-bg);color:var(--red)}
+.reelcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+.reelcard .rc-head{padding:20px 24px 18px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.rc-n{font-family:var(--f-m);font-size:.72rem;letter-spacing:.12em;color:var(--muted)}
+.rc-body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:18px}
+.ab{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ab>div{background:var(--surface-2);padding:15px 17px}
+.ab .now{background:var(--sunk)}
+.ab h4{margin-bottom:9px}
+.ab p{font-size:.95rem;margin:0}
+.ab .now p{color:var(--muted)}
+.block h4{margin-bottom:9px}
+.block p{font-size:.98rem;color:var(--ink-2)}
+</style>
+
+<div class="wrap">
+
+<header class="masthead">
+  <div class="eyebrow"><b>Alpha</b><span>·</span><span>Revisión de guiones</span><span>·</span><span>4 reels propuestos</span></div>
+  <h1>Dos se graban. Una se reescribe. Una no la grabaría.</h1>
+  <p class="lede">Las cuatro ideas están bien pensadas y ninguna es un disparate. Pero <b>tres de las cuatro hablan de Alpha</b> —de su sesión, de su categoría, de su diferencial— y solo una habla del empresario. Para una marca que todavía no está vendiendo, esa proporción tiene que estar al revés.</p>
+
+  <div class="statbar">
+    <div class="stat"><div class="stat-k">Se graba ya</div><div class="stat-n">1</div></div>
+    <div class="stat"><div class="stat-k">Se ajusta</div><div class="stat-n">2</div></div>
+    <div class="stat"><div class="stat-k">Se descarta</div><div class="stat-n">1</div></div>
+    <div class="stat"><div class="stat-k">Faltan</div><div class="stat-n">2</div></div>
+  </div>
+
+  <nav class="idx">
+    <a href="#v"><span>01</span>El veredicto</a>
+    <a href="#p"><span>02</span>Los tres problemas comunes</a>
+    <a href="#r1"><span>03</span>Frase de reunión</a>
+    <a href="#r2"><span>04</span>Sesión Diagnóstico</a>
+    <a href="#r3"><span>05</span>Grow Partner vs coach</a>
+    <a href="#r4"><span>06</span>No estás contratando un coach</a>
+    <a href="#f"><span>07</span>Los dos que faltan</a>
+    <a href="#o"><span>08</span>Orden de publicación</a>
+  </nav>
+</header>
+
+<section class="sec" id="v">
+  <div class="sechead"><span class="secnum">01</span><h2>El veredicto</h2></div>
+  <p class="sub">Cada pieza evaluada en las cuatro cosas que deciden si un reel produce una conversación o solo alcance.</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Reel</th><th>Idea</th><th>Hook</th><th>Desarrollo</th><th>CTA</th><th>Veredicto</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>Frase de reunión</b></td>
+          <td>Muy buena</td><td>Sin definir</td><td>Depende de la frase</td><td class="n">Malo</td>
+          <td><span class="verdict v-fix">Ajustar</span></td>
+        </tr>
+        <tr>
+          <td><b>Sesión Diagnóstico</b></td>
+          <td>Muy buena</td><td>Débil</td><td>Genérico</td><td class="n">Bueno</td>
+          <td><span class="verdict v-go">Se graba</span></td>
+        </tr>
+        <tr>
+          <td><b>Grow Partner vs coach</b></td>
+          <td>Riesgosa</td><td>Interno</td><td>Habla de modalidad</td><td class="n">Blando</td>
+          <td><span class="verdict v-kill">No</span></td>
+        </tr>
+        <tr>
+          <td><b>No estás contratando un coach</b></td>
+          <td>Buena estructura</td><td>Mal anclado</td><td>Abstracto</td><td class="n">El mejor</td>
+          <td><span class="verdict v-fix">Reescribir</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec" id="p">
+  <div class="sechead"><span class="secnum">02</span><h2>Los tres problemas comunes</h2></div>
+  <p class="sub">Antes de entrar reel por reel: tres cosas se repiten en las cuatro piezas, y arreglarlas de entrada mejora todo lo demás.</p>
+
+  <div class="stack">
+    <div class="card">
+      <span class="tag t-red">01</span>
+      <h3 style="margin-top:10px">No hay un solo número en las cuatro piezas</h3>
+      <p>Ni uno. Y el ticket que se busca vender solo se justifica contra un costo que el empresario pueda ver. «Los puntos que están frenando el crecimiento» es una categoría; «las 41 consultas que nadie siguió el mes pasado» es un número que duele. <b>Sin cifra no hay urgencia, y sin urgencia no hay high ticket</b> — se agenda una reunión por curiosidad y después no se contesta el mail de la propuesta.</p>
+    </div>
+
+    <div class="card">
+      <span class="tag t-red">02</span>
+      <h3 style="margin-top:10px">Las cuatro le hablan a alguien que ya conoce Alpha</h3>
+      <p>«Qué pasa en una Sesión Diagnóstico», «qué hace un Grow Partner», «no estás contratando un coach»: las tres presuponen que el que mira ya está evaluando contratar. Ese público existe, pero es chiquísimo. <b>Ninguna de las cuatro frena a un dueño que nunca escuchó hablar de Alpha</b>, y ese es justamente el que hay que traer. Por eso agrego dos piezas al final.</p>
+    </div>
+
+    <div class="card">
+      <span class="tag t-red">03</span>
+      <h3 style="margin-top:10px">El CTA de comentario le baja el precio a la marca</h3>
+      <p>«Comentá si viviste algo similar» trae comentarios de gente que no compra y le da a la cuenta un tono de contenido masivo. Un dueño que factura en serio no comenta: mira, guarda y escribe por privado si le tocó algo. <b>El CTA de todas las piezas tiene que ser el mismo y tiene que ser uno solo:</b> palabra clave al DM.</p>
+      <p style="margin-top:10px">Si querés no perder el alcance que dan los comentarios —que es real—, va una pregunta genuina <em>en el copy del posteo</em>, nunca en el video. Levanta comentarios sin convertir el reel en un pedido de interacción.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="r1">
+  <div class="sechead"><span class="secnum">03</span><h2>Frase de reunión</h2></div>
+  <div class="reelcard">
+    <div class="rc-head">
+      <div class="rc-n">REEL 01 · TESTIMONIO / DETRÁS DE ESCENA</div>
+      <div><span class="verdict v-fix">Ajustar · dos cambios</span></div>
+      <p style="margin:0;font-size:1rem;color:var(--ink-2)">Es la idea con más potencial de las cuatro, porque ataca el agujero más grande que tiene Alpha hoy: <b>no hay prueba</b>. Pero tiene dos cosas que hay que resolver antes de grabar, y una de las dos es seria.</p>
+    </div>
+    <div class="rc-body">
+
+      <div class="block">
+        <h4>Problema 1 · «O recreado»</h4>
+        <p>Una reunión recreada que se muestra como real es prueba fabricada, y en un mercado chico donde el ticket se vende con confianza, si alguien lo huele el costo es enorme. Hay dos salidas honestas y ninguna intermedia: <b>o es real y con permiso, o dice «reconstrucción» en pantalla</b>. Y conviene saber que la segunda pierde casi todo el valor: lo que hace fuerte a esta pieza es justamente que pasó.</p>
+        <p style="margin-top:9px"><b>El camino práctico:</b> en las próximas tres Sesiones Diagnóstico, pedir permiso para grabar <em>solo el audio</em>. Es un pedido mucho más fácil de conceder que el video, y alcanza: sobre el audio real van planos de detalle —manos, pizarrón, la pantalla con los números, un mate— y subtítulos. Nadie se expone y la prueba es genuina.</p>
+      </div>
+
+      <div class="block">
+        <h4>Problema 2 · La frase la tiene que decir el cliente, no ustedes</h4>
+        <p>Este es el cambio que decide si la pieza funciona. <b>Una frase fuerte dicha por la consultora es una clase; una frase dicha por el dueño es evidencia.</b> Y no cualquier frase del dueño: sirve la que revela que vio algo que no veía, no la que elogia a Alpha. Un elogio suena a testimonio comprado; un descubrimiento no se puede fingir.</p>
+        <div class="ab" style="margin-top:14px">
+          <div class="now">
+            <h4>Frases que no sirven</h4>
+            <p>«Trabajar con Alpha fue un antes y un después.»<br><br>«Son muy profesionales, te acompañan en todo.»<br><br>Cualquier cosa que diga la consultora a cámara sobre el acompañamiento.</p>
+          </div>
+          <div>
+            <h4>Frases que sí</h4>
+            <p>«Nunca me había puesto a contar cuántas consultas se pierden.»<br><br>«O sea que el problema no era el equipo.»<br><br>«Esto lo venimos hablando hace dos años y nunca lo escribimos.»<br><br>«¿Y esto lo puedo tener en tres semanas?»</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h4>Cómo lo grabaría</h4>
+        <div class="script"><b>0–2"</b>  Negro. Solo audio real, subtitulado grande: «O sea que el problema no era el equipo.»
+<b>2–6"</b>  Placa: <b>Minuto 38 de una Sesión Diagnóstico.</b> Plano de detalle: una hoja con números escritos a mano.
+<b>6–18"</b>  Sigue el audio real. La consultora repregunta, el dueño se queda callado. <b>Dejar el silencio</b> — es el momento más fuerte de la pieza y es el primero que se cae en la edición.
+<b>18–26"</b>  Voz en off, ahora sí de Alpha, corta: «Ese día descubrimos que de 40 consultas por mes, 26 no recibían un segundo mensaje. No era el equipo. Era que nadie tenía el trabajo de volver a llamar.»
+<b>26–32"</b>  <b>CTA:</b> «Si esa frase es tuya, hacemos seis Sesiones Diagnóstico por mes. Escribime DIAGNÓSTICO.»</div>
+      </div>
+
+      <div class="block">
+        <h4>El CTA que hay que cambiar</h4>
+        <div class="ab">
+          <div class="now"><h4>Como está</h4><p>«Comentá si viviste una situación similar.»</p></div>
+          <div><h4>Como iría</h4><p>En el video: «Si esa frase es tuya, escribime DIAGNÓSTICO.»<br><br>En el copy del posteo: «¿Cuántas de las consultas del mes pasado recibieron un segundo mensaje? Es la pregunta que más incomoda de toda la sesión.»</p></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="r2">
+  <div class="sechead"><span class="secnum">04</span><h2>Qué te llevás en una Sesión Diagnóstico</h2></div>
+  <div class="reelcard">
+    <div class="rc-head">
+      <div class="rc-n">REEL 02 · OFERTA</div>
+      <div><span class="verdict v-go">Se graba · la mejor de las cuatro</span></div>
+      <p style="margin:0;font-size:1rem;color:var(--ink-2)">El instinto es correcto: <b>hoy la Sesión Diagnóstico no tiene forma</b>, y lo que no tiene forma no se agenda. Darle protagonismo es exactamente lo que hay que hacer. Lo que hay que cambiar es el hook y los cuatro entregables, que hoy son abstractos.</p>
+    </div>
+    <div class="rc-body">
+
+      <div class="block">
+        <h4>El hook, que es el problema</h4>
+        <div class="ab">
+          <div class="now"><h4>Como está</h4><p>«¿Sabés realmente qué pasa en una Sesión Diagnóstico con Alpha?»</p><p style="margin-top:9px">Presupone que al que mira le interesa el proceso de Alpha. Nadie se despierta con curiosidad por el proceso de un proveedor. Además es una pregunta cerrada: se contesta «no» y se sigue scrolleando.</p></div>
+          <div><h4>Tres opciones</h4><p>«En 90 minutos vas a saber cuánta plata estás perdiendo por mes. Y no te va a gustar el número.»<br><br>«Te cuento exactamente qué pasa en los 90 minutos, porque "te hago un diagnóstico gratis" ya no significa nada.»<br><br>«Tres números tuyos. Con esos tres te digo dónde se te está yendo la plata.»</p></div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h4>Los cuatro entregables, concretados</h4>
+        <p>Los que están hoy son tres sustantivos abstractos y una emoción. El que compra caro compra especificidad: cuanto más concreto el entregable, más caro puede ser lo que viene después.</p>
+        <div class="ab" style="margin-top:14px">
+          <div class="now">
+            <h4>Como está</h4>
+            <p>Un diagnóstico claro de dónde está parada la empresa.<br><br>Detección de los puntos que frenan el crecimiento.<br><br>Un primer plan de acción concreto.<br><br>La sensación de tener orden en lugar de incertidumbre.</p>
+          </div>
+          <div>
+            <h4>Como iría</h4>
+            <p><b>El número.</b> Cuánto te está costando por mes lo que hoy no está ordenado. Calculado con tus datos, adelante tuyo, en la misma reunión.<br><br><b>Los tres puntos de fuga</b>, ordenados por cuánto recuperás y en cuánto tiempo. No los quince: los tres.<br><br><b>El movimiento de la semana que viene.</b> Uno solo, con responsable y fecha.<br><br><b>Y si no somos para vos, te lo decimos ahí mismo.</b></p>
+          </div>
+        </div>
+        <p style="margin-top:14px"><b>El cuarto punto es el cambio más importante de toda la pieza.</b> «La sensación de tener orden» es una promesa emocional que suena a folleto y que nadie puede verificar. Declarar que existe la posibilidad de un «no» baja la guardia más que cualquier beneficio: le saca a la reunión el olor a reunión de venta, que es exactamente lo que frena al dueño.</p>
+      </div>
+
+      <div class="block">
+        <h4>Cómo lo grabaría</h4>
+        <div class="script"><b>0–4"</b>  A cámara, tono bajo: «En 90 minutos vas a saber cuánta plata estás perdiendo por mes. Y no te va a gustar el número.»
+<b>4–10"</b>  «Te cuento qué pasa adentro, porque "diagnóstico gratis" ya no significa nada.»
+<b>10–34"</b>  Los cuatro entregables. <b>Uno cada seis segundos</b>, con texto en pantalla que repita la palabra clave de cada uno: EL NÚMERO · LOS TRES PUNTOS · EL PRIMER MOVIMIENTO · EL «NO».
+<b>34–40"</b>  «Hacemos seis por mes. No más, porque cada una lleva preparación.»
+<b>40–45"</b>  <b>CTA:</b> «Si querés una, escribime DIAGNÓSTICO.»</div>
+      </div>
+
+      <div class="block">
+        <h4>Una decisión pendiente que afecta a esta pieza</h4>
+        <p>El nombre. <b>«Sesión Diagnóstico» suena a algo gratis</b>, y el reel entero trabaja para que no lo parezca. Poniéndole duración, entregable y cupo se arregla la mitad. Si en algún momento se quiere subir el ticket, un nombre con más carga —Radiografía Comercial, Auditoría de Fuga— hace la mitad del trabajo solo. No es bloqueante: se puede grabar así y renombrar después.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="r3">
+  <div class="sechead"><span class="secnum">05</span><h2>Lo que hace un Grow Partner que un coach no hace</h2></div>
+  <div class="reelcard">
+    <div class="rc-head">
+      <div class="rc-n">REEL 03 · EJE GROW PARTNER</div>
+      <div><span class="verdict v-kill">No lo grabaría · lo transformo</span></div>
+      <p style="margin:0;font-size:1rem;color:var(--ink-2)">Es la única de las cuatro que desaconsejo directamente, y no por la ejecución: por lo que hace estratégicamente. Te explico los tres motivos y después te dejo en qué la convertiría, porque <b>la intención de fondo —instalar el diferencial— es correcta y hay que resolverla igual</b>.</p>
+    </div>
+    <div class="rc-body">
+
+      <div class="block">
+        <h4>Motivo 1 · Comparar contra el coach te mete en la categoría del coach</h4>
+        <p>El primer efecto de una comparación es que el que mira archiva a los dos en el mismo estante. Ahí entra el precio: si Alpha es «como un coach pero más completo», la referencia mental de precio pasa a ser la de un coach, que es varias veces menor. <b>Anclar contra una categoría más barata arrastra el ticket hacia abajo</b>, aunque el mensaje diga lo contrario.</p>
+      </div>
+
+      <div class="block">
+        <h4>Motivo 2 · Es una discusión interna del rubro</h4>
+        <p>Un dueño de pyme con 30 empleados no está sentado pensando «¿contrato un coach o un Grow Partner?». Está pensando que las ventas bajaron y que no da abasto. <b>La distinción entre categorías nos importa a nosotros, no a él</b>, y gastar un reel entero en enseñarle un vocabulario nuevo es pedirle trabajo antes de haberle dado nada.</p>
+      </div>
+
+      <div class="block">
+        <h4>Motivo 3 · Los cuatro puntos hablan de modalidad, no de resultado</h4>
+        <p>Participa en decisiones, seguimiento constante, involucrado en el día a día, trabaja junto al empresario. Los cuatro describen <em>cómo</em> se trabaja. Nadie compra una modalidad: se compra qué queda distinto después. Y el remate previsto —«no se trata de desmerecer al coach»— es la señal de que la propia pieza sabe que está incómoda. <b>Cuando un guion necesita pedir disculpas al final, el ángulo está mal elegido.</b></p>
+      </div>
+
+      <div class="block">
+        <h4>En qué la convertiría · «La semana»</h4>
+        <p>Mismo objetivo —instalar el diferencial— por demostración en vez de declaración. No se nombra al coach, no se define la categoría, no se pide permiso. <b>Se muestra la semana, y la conclusión la saca el que mira</b>, que es cuando de verdad queda instalada.</p>
+        <div class="script"><b>0–4"</b>  «Esto fue nuestra semana con un cliente. Te la cuento sin adornos.»
+<b>4–10"</b>  <b>Lunes.</b> Escuchamos catorce llamadas de venta grabadas. En once se mandó precio en los primeros cuatro minutos.
+<b>10–16"</b>  <b>Martes.</b> Escribimos el criterio de descuento. Una hoja. Hasta cuánto puede bajar cada vendedor sin preguntar.
+<b>16–22"</b>  <b>Miércoles.</b> Reunión con los tres vendedores. Uno se enojó. Está bien que se enoje.
+<b>22–28"</b>  <b>Jueves.</b> Armamos el tablero. Cinco números. Antes no había ninguno.
+<b>28–34"</b>  <b>Viernes.</b> El dueño se tomó el viernes. Primero en cuatro años.
+<b>34–40"</b>  «Eso es lo que hacemos. No hace falta que le ponga un nombre.»
+<b>40–45"</b>  <b>CTA:</b> «Si querés que miremos tu semana, escribime DIAGNÓSTICO.»</div>
+        <p style="margin-top:14px">Esta versión hace tres cosas que la original no podía: <b>es prueba</b> —resuelve el agujero de evidencia sin necesitar que un cliente ponga la cara—, <b>es específica</b> hasta el detalle del vendedor que se enojó, que es lo que la vuelve creíble, y <b>deja el diferencial instalado sin nombrarlo</b>, que es la única forma en que un diferencial queda de verdad.</p>
+      </div>
+
+      <div class="block">
+        <h4>Si aun así se quiere el contraste</h4>
+        <p>Hay una versión menos riesgosa: <b>no comparar contra el coach, sino contra lo que el empresario ya intentó</b>. «Ya hiciste una capacitación de ventas. Ya contrataste a alguien nuevo. Ya leíste el libro. Y seguís igual. Te cuento por qué.» Instala exactamente el mismo diferencial, habla del mundo de él y no del nuestro, y no le regala autoridad a ninguna categoría vecina.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="r4">
+  <div class="sechead"><span class="secnum">06</span><h2>No estás contratando un coach</h2></div>
+  <div class="reelcard">
+    <div class="rc-head">
+      <div class="rc-n">REEL 04 · EJE GROW PARTNER · CONVERSIÓN</div>
+      <div><span class="verdict v-fix">Reescribir · la estructura se salva entera</span></div>
+      <p style="margin:0;font-size:1rem;color:var(--ink-2)">La estructura es la correcta y es la mejor decisión de las cuatro ideas: <b>hablar del costo de elegir mal en vez de listar beneficios</b>. Eso es exactamente lo que mueve a un comprador de ticket alto. El problema es dónde está anclada la tensión.</p>
+    </div>
+    <div class="rc-body">
+
+      <div class="block">
+        <h4>Lo que está bien y hay que conservar</h4>
+        <ul class="tick yes">
+          <li><b>El eje de riesgo en lugar de beneficio.</b> Un listado de beneficios se lee y se olvida; un costo bien planteado incomoda y se guarda.</li>
+          <li><b>El CTA.</b> «Elegí bien desde el principio: agendá tu Sesión Diagnóstico» es el mejor de las cuatro piezas: explícito, inmediato y con una razón adentro.</li>
+          <li><b>La decisión de no repetir el listado.</b> Correctísima. Repetir el diferencial en dos reels seguidos lo debilita.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h4>Lo que hay que cambiar</h4>
+        <div class="ab">
+          <div class="now">
+            <h4>Problema 1 · El hook</h4>
+            <p>«No estás contratando un coach. Estás contratando un aliado estratégico.»</p>
+            <p style="margin-top:9px">Arrastra el mismo problema que la pieza anterior: nombra al coach y se ancla ahí. Y <b>«aliado estratégico» es una frase de consultora que no significa nada</b> — no se puede dibujar, no se puede verificar, no se puede repetir. Es del mismo tipo que «soluciones integrales».</p>
+          </div>
+          <div>
+            <h4>Tres hooks alternativos</h4>
+            <p>«El error no es no pedir ayuda. Es pedirla para la parte equivocada del problema.»<br><br>«Contrataste a alguien para motivar al equipo. El problema no era la motivación.»<br><br>«Pagaste una capacitación de ventas. Tres meses después el equipo vende igual. Te digo por qué.»</p>
+          </div>
+        </div>
+        <div class="ab" style="margin-top:14px">
+          <div class="now">
+            <h4>Problema 2 · Los tres riesgos son abstractos</h4>
+            <p>«Sigue solo frente a decisiones grandes», «avanza con un enfoque teórico», «pierde tiempo en algo que no lo lleva a resultados».</p>
+            <p style="margin-top:9px">Los tres son verdad y ninguno se puede ver. No hay escena, no hay número, no hay nadie. <b>La tensión que se quería generar necesita algo concreto contra qué medirse.</b></p>
+          </div>
+          <div>
+            <h4>Los mismos tres, con costo</h4>
+            <p>«Seguís decidiendo solo lo grande, y cada decisión que postergás dos meses son dos meses de la misma facturación.»<br><br>«Te llevás un marco teórico que en tu empresa no aplica, porque nadie miró cómo vende tu equipo de verdad.»<br><br>«Y pasaron seis meses. A tu ritmo, son [X] millones que no vuelven.»</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h4>Cómo lo grabaría</h4>
+        <div class="script"><b>0–4"</b>  A cámara, sin música: «El error no es no pedir ayuda. Es pedirla para la parte equivocada del problema.»
+<b>4–14"</b>  «Pasa siempre: las ventas bajan, y lo primero que se contrata es alguien que motive al equipo. Y el equipo se motiva. Y a los tres meses vende lo mismo.»
+<b>14–26"</b>  «Porque el problema no estaba en las personas. Estaba en que de las cuarenta consultas que entran por mes, nadie sabía qué pasaba con las que no compraban.»
+<b>26–34"</b>  «Eso no se arregla con motivación. Se arregla mirando los números y escribiendo un proceso. Y mientras tanto pasaron seis meses.»
+<b>34–40"</b>  <b>CTA:</b> «Elegí bien desde el principio. Escribime DIAGNÓSTICO y en 90 minutos sabés qué parte del problema es cuál.»</div>
+        <p style="margin-top:14px">Se conserva todo lo que estaba bien —el riesgo, la tensión, el CTA explícito— y se cambia el ancla: <b>ya no se compara con una categoría, se compara con una decisión que el que mira probablemente ya tomó.</b> Ese reconocimiento es mucho más fuerte que cualquier comparación, porque el costo ya lo pagó.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="f">
+  <div class="sechead"><span class="secnum">07</span><h2>Los dos que faltan</h2></div>
+  <p class="sub">Con las cuatro corregidas hay un set que le habla bien a quien ya conoce Alpha. Falta lo de arriba del embudo: la pieza que frena a un dueño que nunca escuchó el nombre, y la que da evidencia sin depender de que un cliente autorice.</p>
+
+  <div class="g2">
+    <div class="card">
+      <span class="tag t-blue">Falta 01 · Captación fría</span>
+      <h3 style="margin-top:10px">«Las 41 consultas»</h3>
+      <p>Ninguna de las cuatro piezas funciona con alguien que no conoce Alpha, y esa es la mayoría del feed. Esta arranca de una escena que el dueño reconoce en tres segundos, sin nombrar a Alpha hasta el final.</p>
+      <div class="script" style="margin-top:12px"><b>0–4"</b>  «Cuarenta y una personas te escribieron el mes pasado y nadie les volvió a hablar.»
+<b>4–14"</b>  «No es negligencia. El que atiende también entrega, también cobra, también apaga incendios.»
+<b>14–24"</b>  La cuenta en pantalla: 41 × 18% de cierre × ticket promedio. <b>Se muestra la multiplicación, no solo el resultado.</b>
+<b>24–30"</b>  «Eso no es un problema de marketing. Y no se arregla invirtiendo más en publicidad.»
+<b>30–35"</b>  <b>CTA:</b> «Escribime DIAGNÓSTICO y en 90 minutos calculamos el tuyo.»</div>
+    </div>
+
+    <div class="card">
+      <span class="tag t-green">Falta 02 · Prueba</span>
+      <h3 style="margin-top:10px">«Lo que vimos este mes»</h3>
+      <p>Prueba de volumen y de criterio, sin exponer a ningún cliente y sin necesitar permiso de nadie. Es el formato que resuelve el problema de la evidencia mientras aparece el primer caso publicable, y se puede repetir todos los meses.</p>
+      <div class="script" style="margin-top:12px"><b>0–4"</b>  «Hicimos seis diagnósticos este mes. Tres cosas se repitieron en los seis.»
+<b>4–14"</b>  <b>Una:</b> ninguno sabía su tasa de cierre. Ni uno.
+<b>14–24"</b>  <b>Dos:</b> en los seis, el dueño seguía aprobando decisiones de menos de cien mil pesos.
+<b>24–34"</b>  <b>Tres:</b> los seis tenían un vendedor que rendía el doble que el resto, y en ninguno nadie había escuchado nunca una de sus llamadas.
+<b>34–40"</b>  <b>CTA:</b> «Si alguna te suena, escribime DIAGNÓSTICO.»</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="o">
+  <div class="sechead"><span class="secnum">08</span><h2>Orden de publicación</h2></div>
+  <p class="sub">El orden importa: una cuenta que arranca hablando de sí misma no engancha a nadie nuevo. Estas seis piezas, en este orden, en tres semanas.</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>#</th><th>Pieza</th><th>Función</th><th>Cuándo</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr><td class="n">1</td><td><b>Las 41 consultas</b></td><td>Captación fría · trae gente nueva</td><td>Semana 1</td><td><span class="tag t-blue">Nueva</span></td></tr>
+        <tr><td class="n">2</td><td><b>No estás contratando un coach</b> (reescrita)</td><td>Tensión · costo de elegir mal</td><td>Semana 1</td><td><span class="tag t-amber">Reescribir</span></td></tr>
+        <tr><td class="n">3</td><td><b>Qué te llevás en una Sesión Diagnóstico</b></td><td>Oferta · convierte al que ya está tibio</td><td>Semana 2</td><td><span class="tag t-green">Lista</span></td></tr>
+        <tr><td class="n">4</td><td><b>Lo que vimos este mes</b></td><td>Prueba de criterio</td><td>Semana 2</td><td><span class="tag t-blue">Nueva</span></td></tr>
+        <tr><td class="n">5</td><td><b>La semana</b> (ex Grow Partner vs coach)</td><td>Diferencial por demostración</td><td>Semana 3</td><td><span class="tag t-amber">Transformar</span></td></tr>
+        <tr><td class="n">6</td><td><b>Frase de reunión</b></td><td>Prueba real · la más fuerte del set</td><td>Cuando haya audio con permiso</td><td><span class="tag">En espera</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note" style="margin-top:20px"><b>Una sola palabra clave para todo el set.</b> Las seis piezas cierran con <b>DIAGNÓSTICO</b>. Nunca dos palabras distintas en el mismo mes: el que duda entre dos no escribe ninguna, y una palabra repetida seis veces le enseña un código a la audiencia. El día que se cambie la oferta, se cambia la palabra —no antes.</div>
+
+  <div class="warn" style="margin-top:16px"><b>Un detalle de consistencia.</b> En las ideas aparece «Grow Partner» y en el manual «Growth Partner». Hay que elegir una y no moverla nunca más. Y una recomendación de fondo: <b>el término no debería aparecer en contenido de captación</b>, solo en la web, la propuesta y la conversación de venta. Nadie busca un Growth Partner; buscan que las ventas dejen de caer.</div>
+</section>
+
+<div class="foot">
+  Revisión de guiones · Alpha<br>
+  4 piezas evaluadas · 2 nuevas propuestas · Los números de los ejemplos son ilustrativos y se reemplazan con datos reales antes de grabar.
+</div>
+
+</div>
