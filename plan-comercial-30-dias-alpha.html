@@ -1,0 +1,1407 @@
+<title>Alpha · 30 Días a Cierre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+
+<style>
+:root{
+  --bg:#F1F2F5;
+  --surface:#FFFFFF;
+  --surface-2:#E9EBF0;
+  --ink:#101420;
+  --ink-2:#3A4256;
+  --muted:#666F85;
+  --line:#D9DDE6;
+  --line-soft:#E8EAF0;
+  --accent:#1F45C8;
+  --accent-soft:#E6EAFA;
+  --hot:#B5342A;   --hot-bg:#F8E9E7;
+  --warm:#9A6410;  --warm-bg:#F7EEDD;
+  --cool:#666F85;  --cool-bg:#E9EBF0;
+  --gain:#0F6B52;  --gain-bg:#E0F0EA;
+  --plum:#6B3FA0;  --plum-bg:#EFE9F7;
+  --shadow:0 1px 2px rgba(16,20,32,.05), 0 8px 24px -12px rgba(16,20,32,.18);
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B0E15;
+    --surface:#141926;
+    --surface-2:#1C2231;
+    --ink:#E9ECF3;
+    --ink-2:#B9C0D0;
+    --muted:#8B94A8;
+    --line:#262E3F;
+    --line-soft:#1E2534;
+    --accent:#8AA5FF;
+    --accent-soft:#1A2140;
+    --hot:#FF9385;   --hot-bg:#2C1A19;
+    --warm:#E5AC55;  --warm-bg:#2A2115;
+    --cool:#8B94A8;  --cool-bg:#1C2231;
+    --gain:#5CC5A3;  --gain-bg:#12271F;
+    --plum:#BFA0EE;  --plum-bg:#231B33;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B0E15;
+  --surface:#141926;
+  --surface-2:#1C2231;
+  --ink:#E9ECF3;
+  --ink-2:#B9C0D0;
+  --muted:#8B94A8;
+  --line:#262E3F;
+  --line-soft:#1E2534;
+  --accent:#8AA5FF;
+  --accent-soft:#1A2140;
+  --hot:#FF9385;   --hot-bg:#2C1A19;
+  --warm:#E5AC55;  --warm-bg:#2A2115;
+  --cool:#8B94A8;  --cool-bg:#1C2231;
+  --gain:#5CC5A3;  --gain-bg:#12271F;
+  --plum:#BFA0EE;  --plum-bg:#231B33;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--f-body);
+  font-size:17px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:920px;margin:0 auto;padding:0 24px 96px}
+
+h1,h2,h3,h4,.eyebrow,.chip,.num,.kw,th,.tag,.pill,.mono-h{font-family:var(--f-display)}
+h1{font-size:clamp(2.4rem,6.2vw,3.9rem);line-height:1.02;font-weight:800;letter-spacing:-.035em;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.5rem,3.4vw,2rem);line-height:1.1;font-weight:700;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h3{font-size:1.22rem;line-height:1.2;font-weight:700;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h4{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+p{margin:0 0 1em}
+p:last-child{margin-bottom:0}
+strong{font-weight:600;color:var(--ink)}
+em{font-style:italic}
+a{color:var(--accent)}
+.eyebrow{font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0}
+.lead{font-size:1.18rem;line-height:1.55;color:var(--ink-2)}
+.small{font-size:.94rem}
+.tnum{font-variant-numeric:tabular-nums}
+
+/* masthead */
+.masthead{padding:64px 0 40px;border-bottom:2px solid var(--ink)}
+.mast-alpha{font-family:var(--f-display);font-weight:800;font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);display:flex;align-items:center;gap:10px;margin-bottom:28px}
+.mast-alpha::after{content:"";flex:1;height:1px;background:var(--line)}
+.mast-sub{margin:20px 0 0;max-width:60ch}
+.mast-meta{display:flex;flex-wrap:wrap;margin-top:32px;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--surface)}
+.mast-meta div{flex:1 1 130px;padding:12px 16px;border-right:1px solid var(--line)}
+.mast-meta div:last-child{border-right:0}
+.mast-meta dt{font-family:var(--f-display);font-size:.6rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 3px}
+.mast-meta dd{margin:0;font-family:var(--f-mono);font-size:.95rem;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* tldr */
+.tldr{margin-top:44px;border:1px solid var(--ink);border-radius:5px;overflow:hidden;background:var(--surface)}
+.tldr-head{padding:16px 26px;border-bottom:1px solid var(--line);background:var(--ink)}
+.tldr-head p{margin:0;font-family:var(--f-display);font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--bg)}
+.tldr ol{list-style:none;padding:0;margin:0}
+.tldr li{display:grid;grid-template-columns:34px 1fr 112px;gap:18px;align-items:start;padding:18px 26px;border-bottom:1px solid var(--line-soft)}
+.tldr li:last-child{border-bottom:0}
+.tldr .tn{font-family:var(--f-mono);font-size:.75rem;font-weight:700;color:var(--accent);padding-top:4px;font-variant-numeric:tabular-nums}
+.tldr h3{font-size:1.02rem;margin:0 0 5px}
+.tldr p{font-size:.94rem;color:var(--ink-2);margin:0}
+.tldr .ref{font-family:var(--f-mono);font-size:.68rem;color:var(--muted);text-align:right;padding-top:5px;line-height:1.4}
+@media(max-width:660px){
+  .tldr li{grid-template-columns:34px 1fr;gap:14px}
+  .tldr .ref{grid-column:2;text-align:left;padding-top:8px}
+}
+
+/* sections */
+section{padding-top:64px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.sec-num{font-family:var(--f-mono);font-size:.8rem;font-weight:700;color:var(--accent);letter-spacing:.05em;flex:none;padding-top:2px}
+.sec-intro{max-width:66ch;margin-top:14px;color:var(--ink-2)}
+
+/* notes */
+.note{background:var(--surface-2);border-left:3px solid var(--muted);padding:16px 20px;margin:24px 0;font-size:.97rem;color:var(--ink-2);border-radius:0 3px 3px 0}
+.note strong{color:var(--ink)}
+.note.accent{border-left-color:var(--accent);background:var(--accent-soft)}
+.note.hot{border-left-color:var(--hot);background:var(--hot-bg)}
+.note.gain{border-left-color:var(--gain);background:var(--gain-bg)}
+
+/* generic panels */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:24px 26px;box-shadow:var(--shadow)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:32px}
+@media(max-width:700px){.split{grid-template-columns:1fr}}
+.stack{display:flex;flex-direction:column;gap:16px;margin-top:28px}
+
+/* tables */
+.tw{overflow-x:auto;margin-top:28px;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
+th{font-size:.62rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--surface-2)}
+td{padding:12px 14px;border-bottom:1px solid var(--line-soft);color:var(--ink-2);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500;white-space:nowrap}
+td.k{color:var(--ink);font-weight:600;font-family:var(--f-display);font-size:.9rem}
+
+/* funnel */
+.funnel{margin-top:32px;border:1px solid var(--line);border-radius:4px;background:var(--surface);overflow:hidden;box-shadow:var(--shadow)}
+.f-row{display:grid;grid-template-columns:190px 1fr 74px;gap:16px;align-items:center;padding:11px 22px;border-bottom:1px solid var(--line-soft)}
+.f-row:last-child{border-bottom:0}
+.f-lab{font-family:var(--f-display);font-size:.84rem;font-weight:600;color:var(--ink);line-height:1.25}
+.f-lab span{display:block;font-family:var(--f-mono);font-size:.64rem;font-weight:400;color:var(--muted);letter-spacing:.02em;margin-top:2px}
+.f-bar{height:20px;border-radius:2px;background:var(--accent);opacity:.82}
+.f-val{font-family:var(--f-mono);font-size:1rem;font-weight:700;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.f-row.win{background:var(--gain-bg)}
+.f-row.win .f-bar{background:var(--gain);opacity:1}
+.f-row.win .f-val{color:var(--gain)}
+@media(max-width:660px){
+  .f-row{grid-template-columns:1fr 66px;gap:10px;padding:12px 18px}
+  .f-bar{grid-column:1 / -1;order:3}
+}
+
+/* KPI tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-top:28px}
+.tile{background:var(--surface);padding:18px 20px}
+.tile .v{font-family:var(--f-mono);font-size:1.7rem;font-weight:700;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1}
+.tile .l{font-family:var(--f-display);font-size:.63rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.tile.hi .v{color:var(--gain)}
+
+/* priority rows */
+.prio{display:flex;flex-direction:column;margin-top:28px;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--surface)}
+.p-row{display:grid;grid-template-columns:118px 1fr;gap:20px;padding:18px 22px;border-bottom:1px solid var(--line-soft)}
+.p-row:last-child{border-bottom:0}
+.p-tag{font-family:var(--f-display);font-size:.6rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;padding:5px 9px;border-radius:2px;height:fit-content;text-align:center;line-height:1.3}
+.p-tag.a{background:var(--hot-bg);color:var(--hot)}
+.p-tag.m{background:var(--warm-bg);color:var(--warm)}
+.p-tag.b{background:var(--cool-bg);color:var(--cool)}
+.p-row h3{font-size:1.02rem;margin-bottom:5px}
+.p-row p{font-size:.94rem;color:var(--ink-2);margin:0}
+@media(max-width:600px){.p-row{grid-template-columns:1fr;gap:10px}.p-tag{justify-self:start}}
+
+/* ICP / offer cards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;overflow:hidden;box-shadow:var(--shadow)}
+.card-head{padding:20px 26px;border-bottom:1px solid var(--line);background:var(--surface-2);display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.card-head .code{font-family:var(--f-mono);font-size:.72rem;font-weight:700;color:var(--accent);letter-spacing:.06em}
+.card-head h3{flex:1 1 260px}
+.card-body{padding:6px 26px 22px}
+.card.pick{border-color:var(--gain);border-width:2px}
+.card.pick .card-head{background:var(--gain-bg)}
+.card.pick .card-head .code{color:var(--gain)}
+.deflist{display:grid;grid-template-columns:150px 1fr;gap:0;margin:0}
+.deflist dt{font-family:var(--f-display);font-size:.62rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);padding:13px 0 13px 0;border-top:1px solid var(--line-soft)}
+.deflist dd{margin:0;padding:13px 0;border-top:1px solid var(--line-soft);font-size:.95rem;color:var(--ink-2)}
+@media(max-width:640px){
+  .deflist{grid-template-columns:1fr}
+  .deflist dt{padding-bottom:2px;border-top:1px solid var(--line-soft)}
+  .deflist dd{padding-top:2px;border-top:0}
+}
+
+/* problem list */
+.probs{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-direction:column;gap:2px}
+.probs > li{display:grid;grid-template-columns:40px 1fr;gap:18px;align-items:start;padding:20px 0;border-top:1px solid var(--line)}
+.probs > li:last-child{border-bottom:1px solid var(--line)}
+.probs .num{font-family:var(--f-mono);font-size:.78rem;font-weight:700;color:var(--hot);padding-top:4px;font-variant-numeric:tabular-nums}
+.probs h3{font-size:1.06rem;margin-bottom:10px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:12px}
+.pgrid div{font-size:.9rem;color:var(--ink-2);line-height:1.5}
+.pgrid b{display:block;font-family:var(--f-display);font-size:.58rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+
+/* message scripts */
+.msg{background:var(--surface);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.msg-head{display:flex;gap:12px;align-items:baseline;padding:14px 22px;border-bottom:1px solid var(--line);background:var(--surface-2);flex-wrap:wrap}
+.msg-head .code{font-family:var(--f-mono);font-size:.7rem;font-weight:700;color:var(--accent)}
+.msg-head h3{font-size:1rem;flex:1 1 200px}
+.msg-head .ch{font-family:var(--f-mono);font-size:.65rem;color:var(--muted);letter-spacing:.04em}
+.msg-body{padding:20px 22px;font-size:.97rem;color:var(--ink-2)}
+.msg-body .say{border-left:2px solid var(--accent);padding-left:16px;margin:0 0 14px;white-space:pre-line;color:var(--ink)}
+.msg-body .say:last-child{margin-bottom:0}
+.msg-body .why{font-size:.87rem;color:var(--muted);border-top:1px solid var(--line-soft);padding-top:12px;margin-top:14px}
+.msg-body .why b{font-family:var(--f-display);font-size:.58rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+
+/* objection cards */
+.obj{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:20px 24px}
+.obj > .q{font-family:var(--f-display);font-size:1.05rem;font-weight:700;letter-spacing:-.015em;color:var(--ink);margin:0 0 4px}
+.obj .means{font-size:.88rem;color:var(--hot);margin:0 0 14px;font-style:italic}
+.obj .say{border-left:2px solid var(--accent);padding-left:16px;white-space:pre-line;color:var(--ink);font-size:.96rem;margin:0}
+.obj .why{font-size:.86rem;color:var(--muted);border-top:1px solid var(--line-soft);padding-top:11px;margin-top:14px}
+
+/* week blocks */
+.week{background:var(--surface);border:1px solid var(--line);border-radius:4px;overflow:hidden;box-shadow:var(--shadow)}
+.week-head{padding:18px 24px;background:var(--ink);display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.week-head .wn{font-family:var(--f-mono);font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--bg);opacity:.6}
+.week-head h3{color:var(--bg);flex:1 1 200px}
+.week-head .wd{font-family:var(--f-mono);font-size:.68rem;color:var(--bg);opacity:.6}
+.week-body{padding:4px 24px 20px}
+.week-body .deflist dt{color:var(--muted)}
+.wkpi{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.wkpi div{flex:1 1 110px;background:var(--surface-2);padding:13px 16px}
+.wkpi .v{font-family:var(--f-mono);font-size:1.15rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1}
+.wkpi .l{font-family:var(--f-display);font-size:.57rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.wkpi div.key{background:var(--gain-bg)}
+.wkpi div.key .v{color:var(--gain)}
+
+/* do / dont */
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:32px}
+@media(max-width:760px){.dd{grid-template-columns:1fr}}
+.dd ol{list-style:none;padding:0;margin:0;counter-reset:d}
+.dd li{counter-increment:d;padding:14px 0;border-top:1px solid var(--line-soft);font-size:.94rem;color:var(--ink-2);display:grid;grid-template-columns:26px 1fr;gap:12px}
+.dd li::before{content:counter(d);font-family:var(--f-mono);font-size:.72rem;font-weight:700;padding-top:3px}
+.dd .yes li::before{color:var(--gain)}
+.dd .no li::before{color:var(--hot)}
+.dd li b{display:block;color:var(--ink);font-family:var(--f-display);font-size:.95rem;margin-bottom:3px}
+
+/* content ideas */
+.ideas{display:flex;flex-direction:column;gap:2px;margin-top:24px}
+.idea{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line-soft)}
+.idea:last-child{border-bottom:1px solid var(--line-soft)}
+.idea .id{font-family:var(--f-mono);font-size:.7rem;font-weight:700;color:var(--plum);padding-top:4px}
+.idea .hook{font-family:var(--f-display);font-weight:700;font-size:1rem;color:var(--ink);letter-spacing:-.015em;margin:0 0 6px;line-height:1.3}
+.idea .meta{font-size:.88rem;color:var(--ink-2);margin:0 0 8px}
+.idea .chips{display:flex;flex-wrap:wrap;gap:6px}
+.idea .chip{font-family:var(--f-mono);font-size:.62rem;padding:3px 7px;border-radius:2px;background:var(--surface-2);color:var(--muted);letter-spacing:.02em}
+.idea .chip.cta{background:var(--accent-soft);color:var(--accent)}
+.idea .chip.blocked{background:var(--hot-bg);color:var(--hot)}
+
+/* route list */
+.route{display:grid;grid-template-columns:1fr;gap:2px;margin-top:28px}
+.r-row{display:grid;grid-template-columns:170px 1fr;gap:18px;padding:18px 0;border-top:1px solid var(--line)}
+.r-row:last-child{border-bottom:1px solid var(--line)}
+.r-act{font-family:var(--f-display);font-size:.95rem;font-weight:700;color:var(--ink)}
+.r-act span{display:block;font-family:var(--f-mono);font-size:.62rem;font-weight:400;color:var(--muted);margin-top:4px;letter-spacing:.03em}
+.r-body{font-size:.94rem;color:var(--ink-2)}
+.r-body .cta{display:inline-block;margin-top:8px;font-family:var(--f-mono);font-size:.78rem;color:var(--accent);background:var(--accent-soft);padding:5px 10px;border-radius:2px}
+@media(max-width:620px){.r-row{grid-template-columns:1fr;gap:8px}}
+
+/* meeting timeline */
+.mt{margin-top:28px;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--surface)}
+.mt-row{display:grid;grid-template-columns:88px 1fr;gap:20px;padding:20px 24px;border-bottom:1px solid var(--line-soft)}
+.mt-row:last-child{border-bottom:0}
+.mt-t{font-family:var(--f-mono);font-size:.78rem;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;padding-top:3px}
+.mt-row h3{font-size:1.02rem;margin-bottom:8px}
+.mt-row ul{margin:10px 0 0;padding-left:18px;font-size:.93rem;color:var(--ink-2)}
+.mt-row li{margin-bottom:6px}
+.mt-row li:last-child{margin-bottom:0}
+@media(max-width:600px){.mt-row{grid-template-columns:1fr;gap:8px}}
+
+/* final index */
+.final{margin-top:32px;border:1px solid var(--ink);border-radius:5px;overflow:hidden;background:var(--surface)}
+.final-row{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:16px 24px;border-bottom:1px solid var(--line-soft)}
+.final-row:last-child{border-bottom:0}
+.final-row dt{font-family:var(--f-display);font-size:.62rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+.final-row dd{margin:0;font-size:.97rem;color:var(--ink)}
+@media(max-width:600px){.final-row{grid-template-columns:1fr;gap:4px}}
+
+footer{margin-top:80px;padding-top:28px;border-top:2px solid var(--ink);font-family:var(--f-mono);font-size:.72rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+
+<header class="masthead">
+  <div class="mast-alpha">Alpha Consulting · Growth Partner comercial y organizacional</div>
+  <p class="eyebrow">Plan comercial · 30 días · Objetivo: clientes high ticket</p>
+  <h1>El mes no se gana publicando. Se gana conversando.</h1>
+  <p class="lead mast-sub">Los ocho reels de la fase 1 ya están escritos y este mes se publican. Lo que sigue es la otra mitad, la que hoy no existe: un sistema de prospección, calificación, diagnóstico y cierre que no dependa de que alguien encuentre a Alpha por casualidad.</p>
+  <dl class="mast-meta">
+    <div><dt>Objetivo</dt><dd>3 cierres</dd></div>
+    <div><dt>Contratado</dt><dd>USD 22.500</dd></div>
+    <div><dt>Radiografías</dt><dd>16</dd></div>
+    <div><dt>Conversaciones</dt><dd>50</dd></div>
+    <div><dt>Días hábiles</dt><dd>20</dd></div>
+  </dl>
+</header>
+
+<div class="tldr">
+  <div class="tldr-head"><p>Lo más importante, en un minuto</p></div>
+  <ol>
+    <li><span class="tn">01</span><div><h3>El piso del cliente ideal quedó cerrado, y coincide con el manual</h3><p>«Más de $30 millones por mes» es, al tipo de cambio de hoy, prácticamente la nota al margen del manual: USD 15.000 mensuales. La decisión que estaba abierta desde la fase 1 está tomada. Todo lo que sigue se apoya en ese piso.</p></div><span class="ref">§ 2 · 3</span></li>
+    <li><span class="tn">02</span><div><h3>El perfil a atacar es el que ya está gastando en publicidad</h3><p>No el que más duele: el que más rápido decide. Una empresa con anuncios activos tiene presupuesto probado, dolor medible en pesos, y se puede encontrar desde afuera en la Biblioteca de Anuncios de Meta. Es el único ICP que se puede listar sin conocer a nadie.</p></div><span class="ref">§ 3 · 7</span></li>
+    <li><span class="tn">03</span><div><h3>Sin precio cerrado no hay mes</h3><p>El ticket es el dato que más cambia este plan y sigue sin definirse. Con USD 7.500 hacen falta 3 cierres. Con USD 3.000 hacen falta 8, y 8 no entran ni en el embudo ni en la capacidad de dos socias. Es la decisión del día 1, no del día 15.</p></div><span class="ref">§ 1 · 5</span></li>
+    <li><span class="tn">04</span><div><h3>Los cierres del mes 1 salen de la base, no del frío</h3><p>Un contacto frío de hoy cierra en el mes 2. Los tres cierres de este mes tienen que venir de contactos tibios, ex prospectos y referidos. La prospección en frío de estos 30 días es la que paga el mes que viene: hay que hacerla igual, pero no esperar que rinda ahora.</p></div><span class="ref">§ 2 · 12</span></li>
+    <li><span class="tn">05</span><div><h3>La Radiografía es la venta, no la antesala de la venta</h3><p>Dieciséis diagnósticos de una hora, con informe entregado en 24 horas y propuesta presentada en vivo dentro de las 72. La propuesta nunca se manda por mail y se espera: se presenta en veinte minutos y recién ahí se manda el PDF.</p></div><span class="ref">§ 10</span></li>
+    <li><span class="tn">06</span><div><h3>El caso real con números sigue siendo el pedido número uno</h3><p>Es el mismo que quedó abierto en la fase 1. Sin un número propio, la propuesta compite solo con argumentos. Con uno, la tasa de propuesta a cierre se mueve del 33% a algo cercano al 50%. Vale más que cualquier táctica de este documento.</p></div><span class="ref">§ 1 · 14</span></li>
+    <li><span class="tn">07</span><div><h3>El número del mes no es el alcance: son 9 propuestas</h3><p>Nueve propuestas presentadas es el indicador que hay que mirar todos los viernes. Los cierres son consecuencia. Si al día 15 hay menos de 4, el problema está antes y hay una regla de diagnóstico para saber exactamente dónde.</p></div><span class="ref">§ 12 · 13</span></li>
+  </ol>
+</div>
+
+<!-- ============ 01 ============ -->
+<section id="falta">
+  <div class="sec-head"><span class="sec-num">01</span><h2>Lo que falta saber, y cuánto cambia el plan</h2></div>
+  <p class="sec-intro">Nada de esto está inventado más abajo: donde falta un dato hay un supuesto, y el supuesto está marcado. Estos ocho son los que realmente mueven el plan, ordenados por impacto. Los tres primeros conviene cerrarlos antes del día 3.</p>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>Dato que falta</th><th>Supuesto que usé</th><th>Qué cambia si el dato real es otro</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Precio del programa principal</td><td class="n">USD 7.500<br>(3 × 2.500)</td><td><strong>Es el dato que más cambia todo.</strong> Define cuántos cierres hacen falta y, hacia atrás, todo el volumen del embudo. Con USD 3.000 de ticket hacen falta 8 cierres para la misma facturación: eso son 24 propuestas y 42 radiografías, que no entran en 20 días con dos personas. Si el ticket real es bajo, la respuesta correcta no es prospectar más: es rediseñar la oferta.</td></tr>
+        <tr><td class="k">Facturación objetivo del mes</td><td class="n">USD 22.500<br>contratados</td><td>Define si 3 cierres es ambicioso o insuficiente. Puse el objetivo desde la capacidad de entrega, que es el techo real, y no desde un deseo de facturación.</td></tr>
+        <tr><td class="k">Capacidad de entrega simultánea</td><td class="n">6 clientes<br>3 activos hoy</td><td>Si hoy tienen 5 clientes activos y el techo son 6, vender 3 es un problema operativo, no un logro. Si el techo es 10, el objetivo debería subir a 4-5 y el embudo entero se multiplica por 1,6.</td></tr>
+        <tr><td class="k">Tamaño de la base contactable</td><td class="n">120 contactos</td><td>Es el supuesto más sensible después del precio. Son ex clientes, presupuestos que no cerraron, prospectos dormidos y red empresarial directa. Si son 40 en vez de 120, hay que compensar con ~90 contactos fríos adicionales y el primer cierre se corre dos semanas.</td></tr>
+        <tr><td class="k">Ciclo de venta histórico</td><td class="n">21-45 días frío<br>7-21 días tibio</td><td>Si históricamente pasan 60 días entre el primer contacto y la firma, ningún prospecto frío del día 1 cierra dentro del mes, y la meta de 3 se apoya enteramente en base y referidos. Es el dato que decide si «30 días» es un plazo de cierre o un plazo de siembra.</td></tr>
+        <tr><td class="k">Un caso real con números</td><td class="n">ninguno</td><td>Pendiente desde la fase 1. Sin él la tasa de propuesta a cierre queda en ~33%. Con un caso propio, aunque sea anónimo y de un cliente actual, sube a 45-50%: son 1,5 cierres extra sobre las mismas 9 propuestas.</td></tr>
+        <tr><td class="k">Horas reales para vender</td><td class="n">3 h/día<br>por socia</td><td>Todo el sistema diario está calibrado sobre eso. Si son 1,5 horas, hay que recortar la prospección en frío a la mitad y sostener base y referidos completos: son los que producen este mes.</td></tr>
+        <tr><td class="k">Qué hay hoy en el pipeline</td><td class="n">vacío</td><td>Asumí cero, que es el peor caso. Una conversación avanzada que ya exista puede ser el cierre de la semana 2. <strong>Es lo primero que revisaría el día 1</strong>, antes de escribirle a un solo desconocido.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note hot"><strong>Sobre el tipo de cambio.</strong> Trabajo en dólares porque un plan en pesos a 30 días envejece mal. Uso la referencia de que la facturación de $30 millones mensuales que definiste equivale aproximadamente a USD 15.000, que es exactamente el piso que había quedado anotado al margen del manual. Si esa equivalencia se corrió, se corren con ella los rangos de ticket, no la estructura del plan.</div>
+</section>
+
+<!-- ============ 02 ============ -->
+<section id="numeros">
+  <div class="sec-head"><span class="sec-num">02</span><h2>El objetivo del mes, en números</h2></div>
+  <p class="sec-intro">El embudo está construido al revés: desde los cierres hacia atrás. Cada tasa está justificada abajo. Ninguna es optimista a propósito — un embudo que solo cierra si todo sale bien no es un plan, es una expectativa.</p>
+
+  <div class="tiles">
+    <div class="tile hi"><div class="v">3</div><div class="l">Cierres</div></div>
+    <div class="tile hi"><div class="v">22.500</div><div class="l">USD contratados</div></div>
+    <div class="tile"><div class="v">7.500</div><div class="l">USD cobrados en el mes</div></div>
+    <div class="tile"><div class="v">9</div><div class="l">Propuestas</div></div>
+    <div class="tile"><div class="v">16</div><div class="l">Radiografías</div></div>
+    <div class="tile"><div class="v">8</div><div class="l">Oportunidades vivas al mes 2</div></div>
+  </div>
+
+  <div class="note"><strong>Contratado no es cobrado.</strong> Tres cierres a USD 7.500 en tres pagos dejan USD 7.500 de caja este mes y USD 15.000 comprometidos para los dos siguientes. Es una distinción que importa si el objetivo de facturación es de caja y no de contrato, y es una razón para preferir un pago inicial más pesado (40/30/30) sobre tres tercios iguales.</div>
+
+  <h4 style="margin-top:40px">El embudo, de arriba hacia abajo</h4>
+  <div class="funnel">
+    <div class="f-row"><div class="f-lab">Empresas investigadas<span>listadas y calificadas a mano</span></div><div class="f-bar" style="width:100%"></div><div class="f-val">320</div></div>
+    <div class="f-row"><div class="f-lab">Primeros contactos<span>frío + base + referidos + alianzas</span></div><div class="f-bar" style="width:81%"></div><div class="f-val">260</div></div>
+    <div class="f-row"><div class="f-lab">Respuestas<span>30% promedio ponderado</span></div><div class="f-bar" style="width:31%"></div><div class="f-val">78</div></div>
+    <div class="f-row"><div class="f-lab">Conversaciones calificadas<span>pasan el filtro de facturación</span></div><div class="f-bar" style="width:22%"></div><div class="f-val">50</div></div>
+    <div class="f-row"><div class="f-lab">Radiografías agendadas<span>40% de las conversaciones</span></div><div class="f-bar" style="width:11%"></div><div class="f-val">20</div></div>
+    <div class="f-row"><div class="f-lab">Radiografías realizadas<span>80%: ausencias y reprogramaciones</span></div><div class="f-bar" style="width:9%"></div><div class="f-val">16</div></div>
+    <div class="f-row"><div class="f-lab">Propuestas presentadas<span>56%: el resto no califica o no tiene fecha</span></div><div class="f-bar" style="width:6%"></div><div class="f-val">9</div></div>
+    <div class="f-row win"><div class="f-lab">Cierres<span>33% de las propuestas</span></div><div class="f-bar" style="width:3%"></div><div class="f-val">3</div></div>
+  </div>
+
+  <h4 style="margin-top:40px">De dónde salen las 50 conversaciones calificadas</h4>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Origen</th><th>Contactos</th><th>Responden</th><th>Califican</th><th>Ciclo</th><th>Nota</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Base propia y reactivación</td><td class="n">120</td><td class="n">42 · 35%</td><td class="n">17</td><td class="n">7-21 d</td><td>Ya conocen a Alpha. El único canal capaz de producir un cierre antes del día 20.</td></tr>
+        <tr><td class="k">Prospección en frío</td><td class="n">140</td><td class="n">31 · 22%</td><td class="n">14</td><td class="n">21-45 d</td><td>Escalable y controlable. Paga el mes 2, no este. Hay que hacerla igual.</td></tr>
+        <tr><td class="k">Referidos pedidos</td><td class="n">20 pedidos</td><td class="n">12 · 60%</td><td class="n">8</td><td class="n">7-21 d</td><td>Mayor tasa de calificación de todo el sistema. Hoy probablemente llegan solos; el cambio es pedirlos.</td></tr>
+        <tr><td class="k">Instagram · DM con palabra clave</td><td class="n">50 DMs</td><td class="n">50</td><td class="n">8</td><td class="n">14-30 d</td><td>Proyección de la fase 1: 50 DMs, 30% pasan el filtro. Bajé a 16% por prudencia.</td></tr>
+        <tr><td class="k">Alianzas</td><td class="n">6 socios</td><td class="n">—</td><td class="n">3</td><td class="n">45-90 d</td><td>Se siembra este mes, se cosecha en el mes 2 y 3. No cuenta para el objetivo.</td></tr>
+        <tr><td class="k">Total</td><td class="n">260</td><td class="n">78</td><td class="n">50</td><td class="n">—</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4 style="margin-top:40px">Por qué esas tasas y no otras</h4>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Tasa</th><th>Valor</th><th>Fundamento</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Respuesta en frío</td><td class="n">22%</td><td>Es alta para prospección B2B en frío, y se sostiene solo si el primer mensaje lleva un dato propio de esa empresa (el tiempo de respuesta de su WhatsApp, un anuncio activo). Con un mensaje genérico baja al 4-6%, y entonces hacen falta 700 contactos en lugar de 140. La personalización no es un detalle de estilo: es la variable que hace viable el volumen.</td></tr>
+        <tr><td class="k">Respuesta en base tibia</td><td class="n">35%</td><td>Contactos que ya saben quién es Alpha. Conservador: una base bien trabajada da entre 35% y 50%.</td></tr>
+        <tr><td class="k">Conversación → Radiografía</td><td class="n">40%</td><td>La Radiografía es un entregable con nombre, duración y cupo, no «una reunión». Eso es lo que sostiene el 40%. Ofrecida como «una llamada de 15 minutos» estaría más cerca del 20%.</td></tr>
+        <tr><td class="k">Agendada → realizada</td><td class="n">80%</td><td>Ausencias y reprogramaciones. Se sostiene con confirmación 24 h antes y recordatorio la misma mañana. Sin eso, 65%.</td></tr>
+        <tr><td class="k">Radiografía → propuesta</td><td class="n">56%</td><td>No todas las radiografías merecen propuesta, y forzarlas es lo que arruina la tasa siguiente. La regla está en § 10: sin un número de impacto dicho en voz alta por el cliente y sin una fecha, no se manda propuesta.</td></tr>
+        <tr><td class="k">Propuesta → cierre</td><td class="n">33%</td><td>Consultoría high ticket, propuesta presentada en vivo, sin caso propio con números. Con un caso real documentado, esta tasa se mueve a 45-50%.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4 style="margin-top:40px">Sensibilidad al ticket</h4>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Si el ticket real es</th><th>3 cierres son</th><th>Para USD 22.500 hacen falta</th><th>Que exige</th><th>¿Es viable en 30 días?</th></tr></thead>
+      <tbody>
+        <tr><td class="n">USD 3.000</td><td class="n">USD 9.000</td><td class="n">8 cierres</td><td class="n">24 propuestas · 42 radiografías</td><td>No. Excede la capacidad de dos socias y la de entrega. Habría que rediseñar la oferta hacia arriba o aceptar un objetivo menor.</td></tr>
+        <tr><td class="n">USD 4.500</td><td class="n">USD 13.500</td><td class="n">5 cierres</td><td class="n">15 propuestas · 27 radiografías</td><td>Al límite. Exige 6-7 radiografías semanales sostenidas, sin margen para nada más.</td></tr>
+        <tr><td class="n">USD 7.500</td><td class="n">USD 22.500</td><td class="n">3 cierres</td><td class="n">9 propuestas · 16 radiografías</td><td>Sí. Es el plan de este documento.</td></tr>
+        <tr><td class="n">USD 12.000</td><td class="n">USD 36.000</td><td class="n">2 cierres</td><td class="n">6 propuestas · 11 radiografías</td><td>Sí, con más holgura, pero el ciclo de venta se alarga y sube el riesgo de terminar el mes en cero. Con tickets altos conviene igual sostener el volumen de 16 radiografías.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note accent"><strong>La lectura de esta tabla.</strong> A mayor ticket, menos actividad hace falta, pero más varía el resultado: con dos cierres objetivo, perder uno es perder la mitad del mes. Por eso el plan mantiene 16 radiografías incluso en el escenario de ticket alto. El volumen no es para llegar al número: es para que el número no dependa de una sola conversación.</div>
+</section>
+
+<!-- ============ 03 ============ -->
+<section id="icp">
+  <div class="sec-head"><span class="sec-num">03</span><h2>Quién compra: tres perfiles, uno elegido</h2></div>
+  <p class="sec-intro">El manual define el ICP como «empresas que ya venden, con clientes, consultas y equipo», y en la fase 1 señalé que eso describe a medio padrón. El piso de $30 millones mensuales lo acota. Estos tres perfiles lo terminan de cerrar.</p>
+
+  <div class="stack">
+
+    <article class="card">
+      <div class="card-head"><span class="code">ICP-A</span><h3>La marca que ya invierte en publicidad y no ve el retorno</h3></div>
+      <div class="card-body">
+        <dl class="deflist">
+          <dt>Perfil</dt><dd>Servicios con ticket medio-alto y demanda entrante: estética y salud premium, odontología, clínicas, centros de fertilidad, educación privada, inmobiliarias, turismo, gimnasios premium, veterinarias grandes, estudios profesionales. <strong>$30-120 M/mes · 12-45 empleados · 3-15 años · 1 a 4 sedes.</strong></dd>
+          <dt>A · Situación</dt><dd>Entran consultas todos los días por Instagram y WhatsApp. Dos a cinco personas atendiendo entre otras tareas. Una agencia o un community manager cobra entre USD 800 y 4.000 por mes y manda un reporte de alcance. El dueño no sabe cuántas consultas entraron el mes pasado.</dd>
+          <dt>B · Problema visible</dt><dd>«Invierto cada vez más en publicidad y no se refleja en la facturación.»</dd>
+          <dt>C · Problema profundo</dt><dd>La conversión del tramo consulta → firma está entre el 4% y el 8% y nadie la mide. El marketing genera demanda que la operación no está armada para trabajar. Se compra volumen para tapar un problema de conversión, y eso convierte un problema de una sola vez en un costo mensual permanente.</dd>
+          <dt>D · Costo de no resolverlo</dt><dd>Pasar del 6% al 9% de conversión —tres puntos, no el doble— aumenta las ventas un 50% con la misma inversión en captación. En una empresa de $60 M/mes son $30 M mensuales que hoy no se facturan. La pauta desperdiciada es lo de menos.</dd>
+          <dt>E · Qué lo activa</dt><dd>Una factura de pauta que subió. Un mes flojo con la mayor inversión de la historia. La renovación del contrato con la agencia. La salida de la persona que mejor atendía. La apertura de una sede nueva que no arranca.</dd>
+          <dt>F · Objeciones</dt><dd>«Ya tengo agencia» · «Esto lo tendría que resolver mi equipo» · «¿Cuánto sale?» en el primer mensaje.</dd>
+          <dt>G · Mensaje que responde</dt><dd>La cuenta de R2, dicha sobre su empresa: <em>«Antes de subir la pauta, ¿sabés cuál es tu conversión hoy?»</em></dd>
+          <dt>H · Servicio</dt><dd>Sistema Comercial 90.</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head"><span class="code">ICP-B</span><h3>El negocio con equipo comercial donde cada uno vende a su manera</h3></div>
+      <div class="card-body">
+        <dl class="deflist">
+          <dt>Perfil</dt><dd>Distribuidoras, mayoristas, industria liviana, servicios B2B, constructoras, concesionarias, empresas de tecnología. <strong>$60-250 M/mes · 20-80 empleados · 3 a 10 vendedores · frecuentemente familiar, con segunda generación entrando.</strong></dd>
+          <dt>A · Situación</dt><dd>Hay vendedores, hay cartera y hay historia. No hay proceso escrito. Cada vendedor tiene su método, sus precios y su criterio de descuento. Se revisan los números del mes, nunca las conversaciones.</dd>
+          <dt>B · Problema visible</dt><dd>«Las ventas dependen de dos personas» · «No puedo hacer crecer el equipo comercial, los que entran no funcionan.»</dd>
+          <dt>C · Problema profundo</dt><dd>El conocimiento comercial es tácito y no transferible. No existe un estándar contra el cual entrenar, ni una revisión de conversaciones que permita corregir. Contratar más gente multiplica la improvisación en lugar de multiplicar la venta.</dd>
+          <dt>D · Costo de no resolverlo</dt><dd>Cada vendedor nuevo tarda entre 6 y 9 meses en producir y la mitad se va antes. Se paga la curva de aprendizaje completa varias veces. Y la facturación queda rehén de dos personas que, el día que se van, se llevan la cartera.</dd>
+          <dt>E · Qué lo activa</dt><dd>Se fue un vendedor clave. Se incorporaron dos y no funcionaron. La segunda generación entró y pide números que nadie tiene.</dd>
+          <dt>F · Objeciones</dt><dd>«Mis vendedores no van a aceptar un libreto» · «Ya probamos con un capacitador y duró tres semanas.»</dd>
+          <dt>G · Mensaje que responde</dt><dd><em>«Tu cliente no vive la experiencia de tu marca. Vive la experiencia de quien lo atendió ese día.»</em></dd>
+          <dt>H · Servicio</dt><dd>Sistema Comercial 90, con continuidad natural en Dirección Comercial Externa.</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head"><span class="code">ICP-C</span><h3>El dueño que se convirtió en el cuello de botella</h3></div>
+      <div class="card-body">
+        <dl class="deflist">
+          <dt>Perfil</dt><dd>Cualquier rubro. <strong>$40-150 M/mes · 15-60 empleados · 8 a 25 años.</strong> Creció por demanda y nunca profesionalizó la gestión.</dd>
+          <dt>A · Situación</dt><dd>Doce o catorce horas por día. Todo pasa por él: aprueba, corrige, recuerda y destraba. No se toma vacaciones completas hace años. Contrató gente y la carga no bajó.</dd>
+          <dt>B · Problema visible</dt><dd>«Mi equipo no se compromete» · «No puedo delegar, cuando delego sale mal.»</dd>
+          <dt>C · Problema profundo</dt><dd>El criterio nunca salió de su cabeza. Nadie sabe hasta dónde puede decidir solo. No hay roles con límites ni una instancia donde se revise cómo se decidió, solo cuánto se vendió.</dd>
+          <dt>D · Costo de no resolverlo</dt><dd>La empresa no puede crecer más rápido de lo que él puede contestar mensajes: es un techo duro, no una molestia. Y el día que quiera vender o dar un paso al costado, descubre que lo que se vende vale bastante menos sin él adentro.</dd>
+          <dt>E · Qué lo activa</dt><dd>Un problema de salud. Una oferta de compra. El ingreso de un hijo o hija a la empresa. Agotamiento puro. Casi nunca un mal mes: el dolor es crónico, y eso alarga el ciclo de venta.</dd>
+          <dt>F · Objeciones</dt><dd>«Esto lleva mucho tiempo y yo no lo tengo» · «Ya intenté delegar y salió mal» · «Ahora no es el momento.»</dd>
+          <dt>G · Mensaje que responde</dt><dd><em>«Si te vas quince días, ¿tu empresa vende?»</em></dd>
+          <dt>H · Servicio</dt><dd>Autonomía 120.</dd>
+        </dl>
+      </div>
+    </article>
+
+  </div>
+
+  <h4 style="margin-top:44px">El perfil elegido para este mes</h4>
+  <div class="note gain">
+    <p><strong>ICP-A, con el sesgo hacia estética y salud premium que ya trae el manual.</strong> No es el que más duele — ese es el C — sino el que decide más rápido, y en 30 días eso es lo único que importa.</p>
+    <p>Seis razones concretas: <strong>(1)</strong> el presupuesto está probado, no estimado: alguien que paga pauta todos los meses ya tiene una línea de inversión en crecimiento abierta. <strong>(2)</strong> El dolor es medible en pesos y llega con fecha: la factura de la agencia entra el 1 de cada mes. <strong>(3)</strong> Es el único perfil que se puede listar desde afuera sin conocer a nadie, gracias a la Biblioteca de Anuncios de Meta. <strong>(4)</strong> La decisión es una reasignación, no un gasto nuevo — «dejá de subir la pauta y arreglá la conversión» compite contra un presupuesto que ya existe, y eso acorta el ciclo. <strong>(5)</strong> Los reels R1, R2 y R6 ya le hablan directamente. <strong>(6)</strong> Estética y salud premium aparece dos veces en el manual con más detalle que ningún otro rubro: es territorio conocido.</p>
+  </div>
+  <div class="note hot"><strong>El riesgo del perfil, dicho de frente.</strong> Una empresa en el piso de $30 M mensuales puede no tener espacio para un ticket de USD 7.500. Por eso el piso funciona como criterio de descarte, no como objetivo: la lista de prospección se arma apuntando al tramo de $60 M en adelante, y lo que está entre $30 y $60 M se trabaja solo si tiene varias sedes o una inversión publicitaria alta, que son las dos señales de que hay caja.</div>
+</section>
+
+<!-- ============ 04 ============ -->
+<section id="dolores">
+  <div class="sec-head"><span class="sec-num">04</span><h2>Quince problemas que justifican una inversión alta</h2></div>
+  <p class="sec-intro">Alpha no vende consultoría. Vende la resolución de estos problemas. Los cuatro primeros son los que más rápido se convierten en venta, por una razón concreta: se pueden poner en pesos en la misma reunión en que aparecen.</p>
+
+  <ol class="probs">
+    <li><span class="num">01</span><div>
+      <h3>Entran consultas todos los días y nadie las sigue</h3>
+      <div class="pgrid">
+        <div><b>Causa profunda</b>Nadie es responsable de que una consulta no se pierda, y no queda registro de ninguna. El seguimiento depende de quién se acuerde.</div>
+        <div><b>Impacto</b>Conversión del 5% donde podría haber 10%. Duplicar las ventas sin gastar un peso adicional en captación.</div>
+        <div><b>Urgencia</b>Cada mes que pasa se pierde el equivalente a un mes de facturación potencial, y no queda rastro de que se perdió.</div>
+        <div><b>Oportunidad Alpha</b>Rediseño del circuito de seguimiento con dueño, secuencia y fechas. Es el corazón del Sistema Comercial 90.</div>
+      </div></div></li>
+
+    <li><span class="num">02</span><div>
+      <h3>La inversión publicitaria sube y la facturación no</h3>
+      <div class="pgrid">
+        <div><b>Causa profunda</b>Marketing y ventas desconectados. Se compra volumen para tapar un problema de conversión que nadie midió.</div>
+        <div><b>Impacto</b>El costo de adquisición sube todos los meses y no baja nunca. El día que se corta la pauta, la facturación se corta con ella.</div>
+        <div><b>Urgencia</b>La factura llega el 1 de cada mes y es el gasto que el dueño mira primero cuando el mes viene flojo.</div>
+        <div><b>Oportunidad Alpha</b>Auditoría del tramo consulta-firma <em>antes</em> de tocar la pauta. Es el argumento de entrada del ICP-A.</div>
+      </div></div></li>
+
+    <li><span class="num">03</span><div>
+      <h3>El equipo comercial vende cada uno a su manera</h3>
+      <div class="pgrid">
+        <div><b>Causa profunda</b>No hay un estándar escrito ni una instancia donde se revisen conversaciones reales. Solo se revisan números.</div>
+        <div><b>Impacto</b>La facturación depende del talento individual. El mes que se va la mejor vendedora, se cae el número y no hay forma de reemplazarlo.</div>
+        <div><b>Urgencia</b>Se agrava con cada incorporación: más gente improvisando en paralelo, no más venta.</div>
+        <div><b>Oportunidad Alpha</b>Estándar comercial, entrenamiento sobre conversaciones propias y revisión semanal.</div>
+      </div></div></li>
+
+    <li><span class="num">04</span><div>
+      <h3>Nadie mide nada del área comercial</h3>
+      <div class="pgrid">
+        <div><b>Causa profunda</b>Se mide facturación, que es el resultado, y no oportunidades, que es la causa. Cuando el resultado es malo ya es tarde.</div>
+        <div><b>Impacto</b>Se decide sobre sensaciones: «estuvo flojo el mes». Es imposible saber dónde intervenir, así que se interviene en lo más visible, que casi nunca es lo que falla.</div>
+        <div><b>Urgencia</b>Las decisiones de contratación e inversión se están tomando a ciegas ahora mismo.</div>
+        <div><b>Oportunidad Alpha</b>Tablero de cuatro números y ritmo de reunión semanal. Es el entregable más barato de instalar y el que más rápido se nota.</div>
+      </div></div></li>
+
+    <li><span class="num">05</span><div>
+      <h3>Todo vuelve al dueño</h3>
+      <div class="pgrid">
+        <div><b>Causa profunda</b>Nunca se escribieron los criterios de decisión ni los límites de cada rol. Preguntar es lo razonable cuando nadie sabe hasta dónde puede decidir.</div>
+        <div><b>Impacto</b>La empresa crece al ritmo de lo que el dueño puede contestar. Techo duro, no molestia.</div>
+        <div><b>Urgencia</b>Cada contratación nueva agrava el problema en lugar de aliviarlo: una persona más que pregunta.</div>
+        <div><b>Oportunidad Alpha</b>Criterios escritos, roles con límite de decisión, reunión donde se revisa cómo se decidió.</div>
+      </div></div></li>
+
+    <li><span class="num">06</span><div>
+      <h3>Precio y descuento sin criterio</h3>
+      <div class="pgrid">
+        <div><b>Causa profunda</b>No hay política de precios ni tramos de descuento autorizados. Cada vendedor negocia con el margen del dueño.</div>
+        <div><b>Impacto</b>Erosión silenciosa del margen: se vende más y se gana menos. Es el problema más caro y el menos visible de la lista.</div>
+        <div><b>Urgencia</b>En un contexto de costos que se mueven, un mal criterio de precio deja de ser ineficiencia y pasa a ser pérdida.</div>
+        <div><b>Oportunidad Alpha</b>Política de precios, tramos de descuento por rol y argumentario de valor.</div>
+      </div></div></li>
+
+    <li><span class="num">07</span><div>
+      <h3>Más volumen, más errores</h3>
+      <div class="pgrid">
+        <div><b>Causa profunda</b>Procesos que servían para cinco personas siendo usados por veinticinco. Nunca se rediseñaron, se estiraron.</div>
+        <div><b>Impacto</b>Costo de retrabajo, postventa y reputación. La calidad cae justo en el momento de mayor exposición.</div>
+        <div><b>Urgencia</b>Los errores empiezan a llegarles a los clientes grandes, que son los que sostienen el margen.</div>
+        <div><b>Oportunidad Alpha</b>Mapeo y rediseño de los tres procesos críticos, no de todos.</div>
+      </div></div></li>
+
+    <li><span class="num">08</span><div>
+      <h3>El CRM comprado y vacío</h3>
+      <div class="pgrid">
+        <div><b>Causa profunda</b>Se instaló la herramienta antes de definir el criterio. Un CRM no decide a quién llamar primero.</div>
+        <div><b>Impacto</b>Licencia mensual más horas de implementación sin retorno. Y algo peor: la conclusión de que «esto no funciona» bloquea el próximo intento por años.</div>
+        <div><b>Urgencia</b>La renovación anual de la licencia es una fecha concreta y una conversación abierta.</div>
+        <div><b>Oportunidad Alpha</b>Definir el proceso primero y recién después configurar. Quien ya compró un CRM tiene presupuesto y tiene el problema: es el prospecto mejor calificado del set.</div>
+      </div></div></li>
+
+    <li><span class="num">09</span><div>
+      <h3>Dependencia total de un solo canal o una sola persona</h3>
+      <div class="pgrid">
+        <div><b>Causa profunda</b>El canal que funcionó nunca fue acompañado por un segundo. Se optimizó lo que ya andaba.</div>
+        <div><b>Impacto</b>Riesgo existencial: un cambio de algoritmo, una salida o un cambio de hábito de compra borra la facturación de un trimestre.</div>
+        <div><b>Urgencia</b>La concentración siempre se descubre tarde, cuando el canal ya cayó.</div>
+        <div><b>Oportunidad Alpha</b>Diversificación ordenada del circuito de captación, con prioridades y plazos.</div>
+      </div></div></li>
+
+    <li><span class="num">10</span><div>
+      <h3>Se contrató gente y los resultados no mejoraron</h3>
+      <div class="pgrid">
+        <div><b>Causa profunda</b>Se sumó capacidad sin sumar sistema. La estructura creció sobre procesos que ya estaban al límite.</div>
+        <div><b>Impacto</b>Estructura de costos más pesada con la misma facturación. El margen se comprime justo cuando parecía que la empresa estaba creciendo.</div>
+        <div><b>Urgencia</b>La nómina se paga todos los meses, con resultado o sin él.</div>
+        <div><b>Oportunidad Alpha</b>Revisión de estructura, roles y aporte por posición antes de la próxima contratación.</div>
+      </div></div></li>
+
+    <li><span class="num">11</span><div>
+      <h3>El cliente compra una vez y no vuelve</h3>
+      <div class="pgrid">
+        <div><b>Causa profunda</b>Nadie es responsable del cliente después de la firma. La postventa no está en el circuito de nadie.</div>
+        <div><b>Impacto</b>Se paga adquisición para reemplazar clientes que se podían haber retenido. El valor de vida del cliente queda muy por debajo del potencial.</div>
+        <div><b>Urgencia</b>Cuanto más grande es la base histórica, más caro es el problema: la recompra ya movería la aguja sola.</div>
+        <div><b>Oportunidad Alpha</b>Circuito de postventa, recompra y pedido sistemático de referidos.</div>
+      </div></div></li>
+
+    <li><span class="num">12</span><div>
+      <h3>Los socios no están alineados sobre hacia dónde va la empresa</h3>
+      <div class="pgrid">
+        <div><b>Causa profunda</b>Nunca se explicitaron las prioridades ni quién decide qué. El acuerdo original era tácito y la empresa cambió.</div>
+        <div><b>Impacto</b>Decisiones que se demoran meses y un equipo que recibe señales contradictorias de las dos cabezas.</div>
+        <div><b>Urgencia</b>Hay una decisión grande sobre la mesa: invertir, abrir, contratar, comprar.</div>
+        <div><b>Oportunidad Alpha</b>Facilitación estratégica y acuerdo escrito de prioridades a 90 días.</div>
+      </div></div></li>
+
+    <li><span class="num">13</span><div>
+      <h3>La sucursal nueva no replica los resultados de la original</h3>
+      <div class="pgrid">
+        <div><b>Causa profunda</b>El modelo nunca se documentó: vivía en la gente del local original.</div>
+        <div><b>Impacto</b>Inversión hundida y, peor, la atención del dueño desviada de la unidad que sí funciona.</div>
+        <div><b>Urgencia</b>La unidad nueva drena caja todos los meses mientras no se resuelve.</div>
+        <div><b>Oportunidad Alpha</b>Documentación y transferencia del modelo operativo y comercial.</div>
+      </div></div></li>
+
+    <li><span class="num">14</span><div>
+      <h3>Reuniones que consumen horas y no cambian nada</h3>
+      <div class="pgrid">
+        <div><b>Causa profunda</b>Sin agenda fija, sin números y sin decisiones registradas. Se informa, no se decide.</div>
+        <div><b>Impacto</b>Costo directo en las horas de la gente más cara, y la sensación instalada de que acá las cosas no avanzan.</div>
+        <div><b>Urgencia</b>Es la fuga más fácil de demostrar en la primera reunión con el dueño, porque él la sufre.</div>
+        <div><b>Oportunidad Alpha</b>Ritmo de gestión: una reunión semanal, cuatro números, decisiones registradas con responsable y fecha.</div>
+      </div></div></li>
+
+    <li><span class="num">15</span><div>
+      <h3>El dueño quiere dar un paso al costado y la empresa no vale sin él</h3>
+      <div class="pgrid">
+        <div><b>Causa profunda</b>Todo el criterio es tácito. Lo que se vendería es una cartera y una marca, no un sistema que funciona solo.</div>
+        <div><b>Impacto</b>Valuación muy por debajo de lo esperado, o imposibilidad directa de vender o delegar.</div>
+        <div><b>Urgencia</b>Suele activarse por un evento personal —edad, salud, familia, una oferta— y entonces el plazo es corto y la urgencia máxima.</div>
+        <div><b>Oportunidad Alpha</b>Sistematización y transferencia de criterio. Es el problema con mayor disposición a invertir de toda la lista.</div>
+      </div></div></li>
+  </ol>
+
+  <div class="note accent"><strong>Los cuatro que venden más rápido: 01, 02, 03 y 04.</strong> No porque duelan más, sino porque se pueden cuantificar en pesos durante la misma reunión en que aparecen, y porque el que decide es una sola persona. Los problemas 05, 12 y 15 duelen más y pagan más, pero tienen ciclos de venta de dos a cuatro meses: van al contenido de este mes y al pipeline del mes 3.</div>
+</section>
+
+<!-- ============ 05 ============ -->
+<section id="oferta">
+  <div class="sec-head"><span class="sec-num">05</span><h2>La oferta high ticket</h2></div>
+  <p class="sec-intro">El manual describe nueve servicios y nunca dice qué le pasa concretamente al que contrata. Nueve servicios comunicados es cero servicios comprados. Estas son tres ofertas empaquetadas; la primera es la del mes.</p>
+
+  <div class="stack">
+
+    <article class="card pick">
+      <div class="card-head"><span class="code">OFERTA 1 · PRINCIPAL</span><h3>Sistema Comercial 90</h3></div>
+      <div class="card-body">
+        <dl class="deflist">
+          <dt>Problema que resuelve</dt><dd>Entra demanda y se pierde entre la consulta y la firma.</dd>
+          <dt>Para quién</dt><dd>ICP-A y ICP-B. Empresas que ya venden, con equipo propio y consultas diarias por más de un canal.</dd>
+          <dt>Resultado buscado</dt><dd>Duplicar la tasa de conversión del circuito comercial sin aumentar la inversión en captación, y dejar el sistema instalado, medido y funcionando sin Alpha adentro.</dd>
+          <dt>Proceso</dt><dd><strong>Días 1-30 · Diagnóstico y diseño.</strong> Radiografía extendida, escucha de 30 a 50 conversaciones comerciales reales, mapeo de las cinco etapas, medición de la línea de base y diseño del paso a paso.<br><br><strong>Días 31-60 · Instalación.</strong> Paso a paso escrito, criterio de precios y descuentos, secuencia de seguimiento con fechas, configuración de la herramienta que ya tengan, tablero de cuatro números, dos entrenamientos con el equipo.<br><br><strong>Días 61-90 · Rodaje y transferencia.</strong> Revisión semanal de conversaciones reales, ajuste sobre lo que no funcionó, ritmo de reunión instalado y un responsable interno designado y entrenado para sostenerlo.</dd>
+          <dt>Duración</dt><dd>90 días. Doce reuniones.</dd>
+          <dt>Entregables</dt><dd>Mapa de puntos de fuga con línea de base medida · manual del circuito comercial (paso a paso, criterios y respuestas tipo) · política de precios y descuentos · secuencia de seguimiento con fechas · tablero de cuatro números · dos entrenamientos grabados y reutilizables · agenda de la reunión comercial semanal · informe de cierre con el antes y el después medidos.</dd>
+          <dt>Involucramiento</dt><dd>Una reunión semanal de 90 minutos con el dueño y el responsable comercial, revisión asincrónica de conversaciones reales entre reunión y reunión, y canal directo con las socias en horario laboral.</dd>
+          <dt>Diferencial</dt><dd>Dos cosas que casi nadie hace. La primera: Alpha escucha conversaciones comerciales reales de la empresa, no da talleres sobre conversaciones hipotéticas. La segunda: se mide la línea de base el día 1, así que al día 90 el resultado se discute con números y no con sensaciones — <strong>de las dos partes</strong>.</dd>
+          <dt>Por qué vale</dt><dd>Ver la aritmética abajo.</dd>
+          <dt>Ticket</dt><dd><strong>USD 7.500</strong> en el tramo medio ($60-150 M/mes). USD 4.500 en el tramo de entrada, USD 12.000 en empresas de más de $150 M o con más de una sede. Pago sugerido 40/30/30, no tres tercios iguales.</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head"><span class="code">OFERTA 2 · CONTINUIDAD</span><h3>Dirección Comercial Externa</h3></div>
+      <div class="card-body">
+        <dl class="deflist">
+          <dt>Problema que resuelve</dt><dd>La empresa necesita una dirección comercial y no puede —o no quiere todavía— pagar una full time con cargas sociales y variable.</dd>
+          <dt>Proceso</dt><dd>Reunión semanal con el equipo comercial, revisión de conversaciones reales, gestión del tablero, acompañamiento en las incorporaciones, revisión trimestral de precios.</dd>
+          <dt>Duración</dt><dd>Mínimo 6 meses, renovable.</dd>
+          <dt>Ticket</dt><dd>USD 2.000 a 3.500 por mes.</dd>
+          <dt>Rol este mes</dt><dd><strong>No es la oferta de entrada.</strong> Se ofrece en el día 75 del Sistema Comercial 90, cuando ya hay resultados medidos y la relación está construida. Es donde está el valor de vida del cliente, pero venderla en frío exige una confianza que en 30 días no se construye.</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head"><span class="code">OFERTA 3 · ORGANIZACIONAL</span><h3>Autonomía 120</h3></div>
+      <div class="card-body">
+        <dl class="deflist">
+          <dt>Problema que resuelve</dt><dd>La empresa no puede crecer más rápido de lo que el dueño puede contestar mensajes.</dd>
+          <dt>Para quién</dt><dd>ICP-C.</dd>
+          <dt>Proceso</dt><dd>Mapa de decisiones que hoy pasan por el dueño · roles con límites explícitos de decisión · criterios escritos por área · delegación por etapas con revisión · ritmo de gestión instalado.</dd>
+          <dt>Duración</dt><dd>120 días.</dd>
+          <dt>Ticket</dt><dd>USD 12.000 a 15.000.</dd>
+          <dt>Rol este mes</dt><dd>No es la oferta del mes: el dolor es crónico y el ciclo de venta es de dos a cuatro meses. Pero el contenido del ICP-C se publica igual, porque es el que llena el pipeline del mes 3.</dd>
+        </dl>
+      </div>
+    </article>
+  </div>
+
+  <h4 style="margin-top:44px">Por qué el Sistema Comercial 90 es la oferta del mes</h4>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Criterio</th><th>Sistema Comercial 90</th><th>Dirección Externa</th><th>Autonomía 120</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Ciclo de venta</td><td class="n">14-35 días</td><td class="n">30-60 días</td><td class="n">60-120 días</td></tr>
+        <tr><td class="k">Tipo de dolor</td><td>Agudo y con fecha</td><td>Ninguno propio: se apoya en el anterior</td><td>Crónico</td></tr>
+        <tr><td class="k">¿Se cuantifica en la reunión?</td><td><strong>Sí, con una cuenta de dos minutos</strong></td><td>Indirectamente</td><td>Difícil: el costo es de oportunidad</td></tr>
+        <tr><td class="k">¿Le habla el contenido ya producido?</td><td><strong>R1, R2, R5, R6, R7</strong></td><td>No</td><td>R3, R4</td></tr>
+        <tr><td class="k">¿Genera el caso con números que falta?</td><td><strong>Sí, a los 90 días</strong></td><td>A los 6 meses</td><td>A los 120 días</td></tr>
+        <tr><td class="k">Riesgo de entrega</td><td>Medio: depende del equipo del cliente</td><td>Bajo</td><td>Alto: es cambio cultural</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note gain">
+    <p><strong>La escalera.</strong> Radiografía Comercial (1 hora, 5 por mes, sin costo pero nunca «gratis») → Sistema Comercial 90 (USD 7.500) → Dirección Comercial Externa (USD 2.500/mes). Cada escalón vende el siguiente sin que haya que venderlo.</p>
+  </div>
+
+  <div class="note accent">
+    <p><strong>La aritmética que justifica la inversión, y que se hace en la reunión.</strong></p>
+    <p>Una empresa que factura $60 millones por mes y convierte el 6% de sus consultas. Llevar la conversión al 9% —tres puntos, no el doble— significa 50% más ventas con la misma inversión en captación: <strong>$30 millones mensuales adicionales</strong>. El programa cuesta el equivalente a los primeros quince días de ese diferencial.</p>
+    <p>La cuenta no la hace Alpha. Se la hace hacer al cliente con sus propios números, en el bloque de cuantificación de la Radiografía. Un número que dice el cliente pesa cinco veces más que uno que dice el consultor, y además es imposible de discutir después, cuando aparece la objeción de precio.</p>
+  </div>
+</section>
+
+<!-- ============ 06 ============ -->
+<section id="canales">
+  <div class="sec-head"><span class="sec-num">06</span><h2>Los canales, priorizados por velocidad</h2></div>
+  <p class="sec-intro">El criterio de prioridad de este mes es uno solo: cuántos días tarda el canal en producir una conversación comercial. No cuánto potencial tiene. Un canal excelente que rinde en el mes 4 es, para este plan, un canal de prioridad baja — y hay que sembrarlo igual.</p>
+
+  <div class="prio">
+    <div class="p-row"><span class="p-tag a">🔥 Alta</span><div><h3>Reactivación de la base propia</h3><p>El activo más barato y más rápido que tiene Alpha, y probablemente el más desaprovechado. Ex clientes, presupuestos que no cerraron, prospectos dormidos, red empresarial directa. Ya saben quién es Alpha, así que no hay que construir confianza desde cero: hay que dar un motivo para retomar. <strong>Es el único canal capaz de producir un cierre antes del día 20.</strong> Se agota — por eso se usa completo en las primeras dos semanas.</p></div></div>
+
+    <div class="p-row"><span class="p-tag a">🔥 Alta</span><div><h3>Referidos pedidos activamente</h3><p>La tasa de calificación más alta de todo el sistema (60% contra 22% del frío) y el ciclo más corto. La diferencia entre recibir referidos y pedirlos es enorme: pedirlos significa un guion, veinte pedidos en el mes y un nombre propuesto en cada uno. «Si conocés a alguien, avisame» no produce nada; «¿te parece que a [nombre] le puede servir?» produce.</p></div></div>
+
+    <div class="p-row"><span class="p-tag a">🔥 Alta</span><div><h3>Prospección directa · WhatsApp, LinkedIn y llamada</h3><p>El único canal escalable y bajo control total: no depende de un algoritmo ni de que alguien tenga ganas de escribir. Es el motor que sostiene los meses 2 y 3, aunque este mes rinda poco. En Argentina, para dueños de PyME, WhatsApp convierte mejor que LinkedIn; LinkedIn sirve para que cuando escriban el nombre de Alpha no encuentren un perfil vacío.</p></div></div>
+
+    <div class="p-row"><span class="p-tag a">🔥 Alta</span><div><h3>Instagram, como superficie de conversión</h3><p>Con una aclaración importante: <strong>no es un canal de descubrimiento en 30 días, es donde se convierte lo que el contenido levanta.</strong> La cuenta ya tiene audiencia y los ocho reels salen este mes. El trabajo de alta prioridad está en el DM, en las respuestas a historias y en la primera hora de respuesta — no en producir más contenido.</p></div></div>
+
+    <div class="p-row"><span class="p-tag m">🟡 Media</span><div><h3>Alianzas estratégicas</h3><p>Contadores, estudios jurídicos, agencias de marketing sin brazo comercial, consultoras de RR.HH., proveedores de software de gestión. Calidad de referencia altísima y costo cero, pero tarda entre 45 y 90 días en producir la primera. Se siembra este mes con seis conversaciones y se cosecha después. Vale cuatro horas semanales, no más. <em>La alianza con agencias es la mejor de todas: no compiten con Alpha, se complementan — ellas traen consultas, Alpha las convierte, y el resultado hace quedar bien a las dos.</em></p></div></div>
+
+    <div class="p-row"><span class="p-tag m">🟡 Media</span><div><h3>LinkedIn como contenido</h3><p>El dueño de PyME argentina vive más en Instagram y WhatsApp, pero el gerente general y el director sí están en LinkedIn, y son decisores en el ICP-B. Con dos publicaciones por semana reciclando los reels alcanza. No produce reuniones solo: hace que el mensaje en frío aterrice sobre un perfil creíble.</p></div></div>
+
+    <div class="p-row"><span class="p-tag m">🟡 Media</span><div><h3>Email</h3><p>Sirve para dos cosas concretas: la secuencia a la base propia y el envío formal de la propuesta después de presentarla. No sirve para frío: en Argentina, a dueños de PyME, el email frío rinde una fracción de lo que rinde un WhatsApp bien escrito.</p></div></div>
+
+    <div class="p-row"><span class="p-tag m">🟡 Media</span><div><h3>Networking presencial y cámaras</h3><p>Calidad alta, volumen bajo y un calendario que Alpha no controla. La regla del mes: ir a lo que ya está agendado y que reúna dueños del ICP; no organizar nada nuevo. Dos eventos en el mes, con el objetivo explícito de salir con cinco contactos y una Radiografía agendada, no con veinte tarjetas.</p></div></div>
+
+    <div class="p-row"><span class="p-tag b">⚪ Baja</span><div><h3>Eventos propios · webinar, desayuno, masterclass</h3><p>Buena herramienta, mal mes. Organizar y llenar un evento consume entre 20 y 30 horas que rinden mucho más en prospección directa, y en el mejor caso produce reuniones recién en el mes 2. Se agenda para el mes 2, con la base que se construya ahora.</p></div></div>
+
+    <div class="p-row"><span class="p-tag b">⚪ Baja</span><div><h3>Contenido nuevo de atracción</h3><p>Los ocho reels ya están escritos: publicarlos y punto. Producir contenido adicional este mes es la forma más elegante de no vender. El crecimiento de audiencia es una apuesta a 90-180 días y no está en discusión su valor — está en discusión su lugar en <em>este</em> mes.</p></div></div>
+
+    <div class="p-row"><span class="p-tag b">⚪ Baja</span><div><h3>Publicidad paga a tráfico frío</h3><p>Sin un caso real con números y sin un embudo probado, es quemar presupuesto para aprender lo que la prospección directa enseña gratis. La única excepción que sí vale: <strong>remarketing barato a quienes vieron más del 50% de un reel</strong>, con la pieza de la Radiografía. Público chico, costo bajo, intención alta.</p></div></div>
+  </div>
+</section>
+
+<!-- ============ 07 ============ -->
+<section id="prospeccion">
+  <div class="sec-head"><span class="sec-num">07</span><h2>El sistema de prospección</h2></div>
+  <p class="sec-intro">Un sistema, no una lista de tácticas: a quién buscar, dónde encontrarlo, cómo saber si califica, qué investigar, qué decir, qué no decir y cuándo dejarlo ir.</p>
+
+  <div class="split">
+    <div class="panel">
+      <h4>A quién buscar</h4>
+      <p class="small">Dueño, socio o gerente general. En empresas de más de 40 empleados puede aparecer un gerente comercial, y es un buen aliado — pero la regla del manual no se toca: <strong>la Radiografía no se hace sin el dueño en la sala.</strong> Si no se sienta, no funciona; ya está dicho en R8 y hay que sostenerlo aunque cueste una reunión.</p>
+    </div>
+    <div class="panel">
+      <h4>Dónde encontrarlo</h4>
+      <p class="small"><strong>Biblioteca de Anuncios de Meta</strong>, filtro Argentina, por rubro: la lista de empresas que están pagando publicidad <em>ahora mismo</em>. Presupuesto probado y el problema exacto que Alpha resuelve, en una lista pública. Es el mejor yacimiento disponible y casi nadie lo usa para prospección B2B.<br><br>Después: LinkedIn filtrado por país, tamaño 11-200 y cargo dueño/socio/director; cuentas de Instagram del rubro con 5.000 a 80.000 seguidores y más de una sede; padrones de cámaras sectoriales; expositores de ferias del rubro; y quién mira las historias de Alpha varias veces por semana.</p>
+    </div>
+  </div>
+
+  <h4 style="margin-top:36px">Cómo saber si califica · seis señales, con cuatro alcanza</h4>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Señal</th><th>Cómo se verifica desde afuera</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Factura más de $30 M/mes</td><td>Proxy: cantidad de empleados en LinkedIn, cantidad de sedes, antigüedad, precio del servicio multiplicado por capacidad instalada visible.</td></tr>
+        <tr><td class="k">Tiene equipo atendiendo</td><td>Al menos dos personas contestando consultas. Se ve en el tiempo y la forma de respuesta, y en las publicaciones de búsqueda de personal.</td></tr>
+        <tr><td class="k">Recibe consultas a diario</td><td>Comentarios y actividad en redes, reseñas de Google recientes, volumen de reservas visible.</td></tr>
+        <tr><td class="k">Invierte hoy en captación</td><td>Anuncios activos en la Biblioteca de Anuncios. Es la señal más fuerte de las seis.</td></tr>
+        <tr><td class="k">El dueño sigue decidiendo</td><td>Aparece en el contenido, contesta él los comentarios importantes, su nombre está en el perfil.</td></tr>
+        <tr><td class="k">Hay un evento reciente</td><td>Apertura, lanzamiento, incorporación, cambio de agencia, aniversario, nota en prensa local.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small" style="margin-top:16px;color:var(--muted)">Se descarta de entrada: menos de tres años de operación, sin equipo, sin consultas diarias, o que pida precio antes de contar qué le pasa. Descartar rápido es la habilidad más rentable de este sistema — cada Radiografía mal dada cuesta tres horas entre las dos socias y desplaza a un prospecto real.</p>
+
+  <h4 style="margin-top:40px">Qué investigar antes de escribir · cinco minutos, no treinta</h4>
+  <div class="note">
+    <p>Cinco datos y se cierra la pestaña: <strong>(1)</strong> si tiene anuncios activos y desde cuándo; <strong>(2)</strong> cuántas sedes; <strong>(3)</strong> si hubo una apertura, un lanzamiento o una incorporación reciente; <strong>(4)</strong> quién contesta el Instagram; <strong>(5)</strong> <strong>cómo responde su WhatsApp.</strong></p>
+    <p>Ese último dato es el más potente que existe para abrir una conversación con un dueño, y se consigue escribiéndole a la empresa como cualquier interesado: cuánto tarda la primera respuesta, si preguntan algo antes de mandar el precio, si vuelven a escribir. Es una consulta genuina de cliente incógnito y se cuenta con total transparencia en el primer mensaje —<em>«el martes escribí a tu WhatsApp como un cliente más»</em>— que es justamente lo que le da fuerza. Tres reglas para que sea impecable: nunca mentir si preguntan quién es, nunca agendar un turno o reservar algo que después no se usa, y nunca contactar así a una empresa a la que no se le va a escribir después.</p>
+  </div>
+
+  <h4 style="margin-top:40px">Las tres reglas del primer mensaje</h4>
+  <div class="split">
+    <div class="panel"><h3>1 · No pide nada</h3><p class="small">El primer mensaje entrega un dato. No pide una reunión, ni quince minutos, ni permiso para mandar información. Pedir algo en el primer contacto es lo que activa el reflejo de defensa.</p></div>
+    <div class="panel"><h3>2 · Habla de su empresa</h3><p class="small">La palabra «Alpha» aparece una vez y al final, en una línea. Todo lo demás es sobre el negocio del otro. Si el mensaje se pudiera enviar a otra empresa sin cambiar nada, hay que reescribirlo.</p></div>
+    <div class="panel"><h3>3 · Termina en una pregunta contestable</h3><p class="small">Una pregunta que se responde con una frase, no con una decisión. «¿Alguien mide hoy cuántas consultas entran?» se contesta en diez segundos. «¿Agendamos una reunión?» exige un compromiso que todavía nadie está listo para dar.</p></div>
+    <div class="panel"><h3>Lo que nunca va</h3><p class="small">«Ayudamos a empresas a mejorar sus resultados» · «¿Tenés 15 minutos?» · cualquier adjetivo sobre Alpha (líderes, expertos, especialistas) · «Te dejo nuestra presentación» · el precio · audios · «Espero que estés muy bien» · emojis en el primer mensaje a un dueño de 50 años.</p></div>
+  </div>
+
+  <div class="split" style="margin-top:20px">
+    <div class="panel">
+      <h4>Cinco señales de oportunidad real</h4>
+      <p class="small">1 · Cuenta un detalle del problema que no le pediste.<br>2 · Habla en plural sobre el problema: «no <em>estamos</em> midiendo».<br>3 · Menciona un número, cualquiera.<br>4 · Pregunta «¿y ustedes cómo trabajan?».<br>5 · Pregunta si puede sumar a alguien a la conversación. <strong>Esta última es la más fuerte de todas.</strong></p>
+    </div>
+    <div class="panel">
+      <h4>Cinco señales de que no lo es</h4>
+      <p class="small">1 · Pide precio en el primer mensaje sin contar nada.<br>2 · Pide «info» o «una propuesta» sin conversación previa.<br>3 · «Lo vemos el año que viene» sin fecha.<br>4 · Responde solo con emojis o con «ok, gracias».<br>5 · Delega la conversación en alguien que no decide, antes de haber conversado él.</p>
+    </div>
+  </div>
+
+  <h4 style="margin-top:40px">De conversación a reunión</h4>
+  <div class="note accent"><p>La transición se hace nombrando la Radiografía como un <strong>entregable</strong>, no como una reunión. Es la diferencia entre pedir tiempo y ofrecer algo:</p>
+  <p style="border-left:2px solid var(--accent);padding-left:16px;color:var(--ink);margin-top:14px">«Mirá, lo que me contás lo vemos seguido y tiene una causa bastante identificable. Nosotras hacemos una cosa que se llama Radiografía Comercial: es una hora, con las dos, y salís con el mapa de dónde se te está yendo —captación, atención, seguimiento, cierre y postventa— y las tres prioridades de los próximos noventa días. Tomamos cinco por mes. ¿Te sirve que veamos si tiene sentido en tu caso?»</p></div>
+
+  <h4 style="margin-top:40px">La cadencia de seguimiento · cinco toques en dieciocho días</h4>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Toque</th><th>Día</th><th>Canal</th><th>Contenido</th></tr></thead>
+      <tbody>
+        <tr><td class="k">T1</td><td class="n">0</td><td>El del primer contacto</td><td>El dato propio sobre su empresa + la pregunta contestable.</td></tr>
+        <tr><td class="k">T2</td><td class="n">3</td><td>Mismo canal</td><td>Un segundo dato o un recurso concreto y específico. Nunca un PDF genérico.</td></tr>
+        <tr><td class="k">T3</td><td class="n">7</td><td><strong>Canal distinto</strong></td><td>Si el primero fue LinkedIn, ahora WhatsApp o llamada. El cambio de canal recupera entre el 10% y el 15% de los que no respondieron.</td></tr>
+        <tr><td class="k">T4</td><td class="n">12</td><td>Mismo canal</td><td>La pregunta de descarte (mensaje 05 abajo). Es el toque con mejor tasa de respuesta de los cinco.</td></tr>
+        <tr><td class="k">T5</td><td class="n">18</td><td>Mismo canal</td><td>Cierre elegante y puerta abierta con fecha: «te escribo en noventa días salvo que me digas que no».</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small" style="margin-top:14px;color:var(--muted)">Después del T5, el contacto va al banco de reactivación con fecha de vuelta agendada. No se borra, no se insiste y no se lo vuelve a tocar hasta esa fecha. <strong>Ninguno de los cinco toques dice «¿viste mi mensaje?».</strong> Cada uno aporta algo nuevo o no se manda.</p>
+</section>
+
+<!-- ============ 08 ============ -->
+<section id="mensajes">
+  <div class="sec-head"><span class="sec-num">08</span><h2>Siete mensajes, escritos</h2></div>
+  <p class="sec-intro">Para copiar, adaptar y usar. Todos abren desde un problema real y ninguno pide una reunión en la primera línea. Lo que va entre corchetes se reemplaza; si no se puede reemplazar con algo cierto, no se manda el mensaje.</p>
+
+  <div class="stack">
+
+    <article class="msg">
+      <div class="msg-head"><span class="code">M01</span><h3>Primer contacto en frío</h3><span class="ch">WhatsApp · dueño de ICP-A</span></div>
+      <div class="msg-body">
+        <p class="say">Hola [Nombre], soy [X], de Alpha. Te escribo por algo puntual, no es una propuesta.
+
+Vi que [Empresa] tiene anuncios activos hace unas semanas. El martes escribí al WhatsApp de ustedes como un cliente más, preguntando por [servicio]: me contestaron a las tres horas y lo primero que recibí fue el precio, sin que nadie me preguntara qué necesitaba.
+
+No te lo digo como crítica. Pasa en la mayoría de las empresas que miramos y casi nunca es que el equipo atienda mal: es que nadie definió el paso a paso. Pero es plata que ya pagaste en publicidad y se está yendo justo ahí.
+
+Una pregunta, por curiosidad profesional: ¿alguien mide hoy cuántas consultas entran por mes y cuántas terminan en venta?</p>
+        <p class="why"><b>Por qué funciona</b><br>El dato es suyo, verificable y reciente: es imposible confundirlo con un mensaje masivo. La frase «no te lo digo como crítica» desactiva la defensa antes de que aparezca. Y la pregunta final se contesta con un número o con un «no, la verdad que no» — que es exactamente la respuesta que abre la conversación.</p>
+      </div>
+    </article>
+
+    <article class="msg">
+      <div class="msg-head"><span class="code">M02</span><h3>Contacto que ya conoce a Alpha</h3><span class="ch">WhatsApp · base tibia</span></div>
+      <div class="msg-body">
+        <p class="say">[Nombre], ¿cómo va? Te escribo por un motivo concreto.
+
+Estuve viendo cómo quedó [Empresa] después de [la apertura / la incorporación del equipo / lo del año pasado]. Cuando hablamos en [mes] me habías comentado que [problema que mencionó él, textual si se puede]. Me quedé con eso.
+
+Armamos algo nuevo: una Radiografía Comercial de una hora donde revisamos las cinco etapas del circuito —captación, atención, seguimiento, cierre y postventa— y salís con el mapa de dónde se está yendo y las tres prioridades de los próximos noventa días. Tomamos cinco por mes.
+
+Guardé una para vos si te sirve. ¿Esta semana o la que viene?</p>
+        <p class="why"><b>Por qué funciona</b><br>Citar textualmente algo que él dijo hace meses demuestra atención real, que es la moneda más escasa en ventas. «Guardé una para vos» es un gesto concreto, no una técnica de escasez: solo se dice si es cierto. Y acá sí se puede cerrar fecha en el primer mensaje, porque la confianza ya existe.</p>
+      </div>
+    </article>
+
+    <article class="msg">
+      <div class="msg-head"><span class="code">M03</span><h3>Contacto que interactuó con el contenido</h3><span class="ch">DM de Instagram · secuencia de 3</span></div>
+      <div class="msg-body">
+        <p class="say">— Mensaje 1, dentro de la hora —
+
+Gracias por escribir CONVERSIÓN.
+
+Antes de mandarte nada, dos preguntas rápidas para no hacerte perder el tiempo: ¿cuántas consultas te entran por mes, más o menos, y quién las contesta?</p>
+        <p class="say">— Mensaje 2, cuando responde —
+
+Te leo. Con [X] consultas y [Y] personas atendiendo entre otras cosas, lo que suele pasar es [lectura específica de su caso, en dos líneas].
+
+Te paso el mapa de las cinco etapas para que ubiques dónde te está pasando a vos: [recurso].</p>
+        <p class="say">— Mensaje 3, un día después —
+
+Cuando lo mires, decime en cuál de las cinco te reconociste más.
+
+Ahí te digo si tiene sentido que hagamos una Radiografía o si te alcanza con dos o tres ajustes que podés hacer solo. Las dos cosas me sirven.</p>
+        <p class="why"><b>Por qué funciona</b><br>Sigue la regla del manual: calificar antes de ofrecer, y la Radiografía recién en el tercer o cuarto mensaje. La última línea —«o te alcanza con dos o tres ajustes que podés hacer solo»— es un descarte genuino, y es lo que hace que el que sí califica confíe. Una consultora dispuesta a decirte que no la necesitás es una consultora creíble.</p>
+      </div>
+    </article>
+
+    <article class="msg">
+      <div class="msg-head"><span class="code">M04</span><h3>Contacto referido</h3><span class="ch">WhatsApp · dentro de las 48 h del referido</span></div>
+      <div class="msg-body">
+        <p class="say">Hola [Nombre], soy [X], de Alpha Consulting. [Referente] me pasó tu contacto — estuvimos trabajando con [él/ella/ellos] en [lo que hicieron] y me comentó que estabas con [tema].
+
+No te escribo para venderte nada por acá. Le dije que te iba a escribir y que, si te servía, coordinábamos una hora para mirar tu circuito comercial de punta a punta.
+
+¿Querés que te cuente en dos líneas qué es eso, o preferís que hablemos directamente?</p>
+        <p class="why"><b>Por qué funciona</b><br>Nombra al referente en la primera línea, que es lo que hace que el mensaje se lea entero. «No te escribo para venderte nada por acá» dice la verdad y baja la guardia. Y la pregunta final ofrece dos caminos, los dos hacia adelante: no hay opción de «no».<br><br>Antes de mandarlo: pedirle al referente que avise. Un mensaje del referente veinticuatro horas antes multiplica la tasa de respuesta.</p>
+      </div>
+    </article>
+
+    <article class="msg">
+      <div class="msg-head"><span class="code">M05</span><h3>Seguimiento después de no responder</h3><span class="ch">Toque 4 · día 12</span></div>
+      <div class="msg-body">
+        <p class="say">[Nombre], te escribí hace un par de semanas por el tema de [X] y no tuve respuesta, que puede querer decir dos cosas: que no es prioridad ahora, o que se te perdió entre mil mensajes. Las dos me sirven.
+
+Si es lo primero, decime «ahora no» y te dejo tranquilo, sin insistir.
+
+Si es lo segundo, avisame y retomamos.</p>
+        <p class="why"><b>Por qué funciona</b><br>Es el mensaje con mejor tasa de respuesta de los cinco toques, por dos motivos: le da al otro una salida digna, y ofrecer irse es lo único que distingue a un consultor de un vendedor insistente. La promesa de «sin insistir» hay que cumplirla — es el motivo por el que el que dice «ahora no» acepta que le escriban en noventa días.</p>
+      </div>
+    </article>
+
+    <article class="msg">
+      <div class="msg-head"><span class="code">M06</span><h3>Seguimiento después de la Radiografía</h3><span class="ch">Mismo día · antes de las 24 h</span></div>
+      <div class="msg-body">
+        <p class="say">[Nombre], gracias por la hora de hoy. Te dejo por escrito lo que vimos, para que te quede aunque no hagamos nada juntos:
+
+Los tres puntos donde se te está yendo: 1) [...] 2) [...] 3) [...]
+El número que acordamos mirar primero: [X].
+Lo que dijiste que más te preocupa de cara a [plazo]: [Y].
+
+Como quedamos, el [día] te mando la propuesta con el alcance para [Empresa] y los números del punto de equilibrio. Va a tener dos páginas, no veinte.
+
+Una cosa antes: me dijiste que esto lo ibas a conversar con [socio]. ¿Preferís que se la mande también a [él/ella], o que la presentemos los tres juntos en veinte minutos? Lo segundo suele ahorrar tres semanas de idas y vueltas.</p>
+        <p class="why"><b>Por qué funciona</b><br>Cumple la promesa de la Radiografía en el mismo día: se lleva el mapa, haya negocio o no. Devuelve sus propias palabras y su propio número, que es lo que después vuelve inútil la objeción de precio. Y el último párrafo desactiva la objeción del socio <em>antes</em> de que aparezca, que es el único momento en que se puede desactivar de verdad.</p>
+      </div>
+    </article>
+
+    <article class="msg">
+      <div class="msg-head"><span class="code">M07</span><h3>Reactivación de un contacto antiguo</h3><span class="ch">WhatsApp · base dormida</span></div>
+      <div class="msg-body">
+        <p class="say">[Nombre], hace [tiempo] que no hablamos. Te escribo sin agenda: me acordé de vos porque [motivo real y específico — vi la nota, pasé por la sucursal nueva, me lo mencionó alguien].
+
+La última vez que hablamos, [Empresa] estaba [situación]. ¿En qué quedó eso?
+
+Si sirve de contexto: este año estuvimos bastante metidas en [tema], y varias de las empresas con las que trabajamos estaban exactamente en ese punto. Pero primero contame cómo viene lo tuyo.</p>
+        <p class="why"><b>Por qué funciona</b><br>«Te escribo sin agenda» solo se puede decir si es cierto, y por eso hay que aguantar la respuesta sin ofrecer nada. La pregunta sobre en qué quedó aquello demuestra memoria real. Y cerrar con «primero contame cómo viene lo tuyo» invierte el orden habitual: la mayoría de las reactivaciones fracasan porque cuentan las novedades del que escribe.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 09 ============ -->
+<section id="contenido">
+  <div class="sec-head"><span class="sec-num">09</span><h2>Treinta ideas de contenido que trabajan para la venta</h2></div>
+  <p class="sec-intro">Ocho de estas ya están escritas y guionadas en la fase 1: son las que llevan la referencia del reel. Las otras veintidós son el banco para los meses siguientes. <strong>Este mes no se produce contenido nuevo</strong> — están acá para que exista el mapa, no para agregar trabajo a estos 30 días.</p>
+
+  <h4 style="margin-top:36px">A · Atracción <span style="font-weight:400;text-transform:none;letter-spacing:0">— para empresarios que todavía no conocen Alpha</span></h4>
+  <div class="ideas">
+    <div class="idea"><span class="id">A1</span><div><p class="hook">«Tu empresa está creciendo y algo se está empezando a romper. Casi siempre es lo mismo.»</p><p class="meta"><strong>Problema:</strong> el crecimiento trae desorden y nadie lo nombra hasta que duele. <strong>Insight:</strong> el desorden no aparece cuando la empresa es chica, aparece cuando empieza a funcionar.</p><div class="chips"><span class="chip">Reel 50s</span><span class="chip">Alcance calificado</span><span class="chip cta">CTA: «¿cuál de los cinco reconocés?» en el copy</span></div></div></div>
+    <div class="idea"><span class="id">A2</span><div><p class="hook">«Facturás más que nunca y trabajás peor que nunca.»</p><p class="meta"><strong>Problema:</strong> crecer no mejoró ni el margen ni el calendario del dueño. <strong>Insight:</strong> la complejidad crece más rápido que la facturación, y nadie presupuesta para eso.</p><div class="chips"><span class="chip">Reel</span><span class="chip">Alcance calificado</span><span class="chip cta">CTA: pregunta abierta</span></div></div></div>
+    <div class="idea"><span class="id">A3</span><div><p class="hook">«El día que tu empresa dejó de ser manejable fue un martes cualquiera y no te diste cuenta.»</p><p class="meta"><strong>Problema:</strong> no hay un punto de quiebre visible, hay acumulación. <strong>Insight:</strong> por eso nunca es «el momento» de ordenar: no hay una crisis que lo obligue, hasta que la hay.</p><div class="chips"><span class="chip">Carrusel 6 slides</span><span class="chip">Guardados</span><span class="chip cta">CTA: «guardalo y contá cuántas te pasan»</span></div></div></div>
+    <div class="idea"><span class="id">A4</span><div><p class="hook">«Nadie te avisa el día que dejás de ser dueño y pasás a ser el empleado más caro de tu empresa.»</p><p class="meta"><strong>Problema:</strong> el dueño operando a tiempo completo. <strong>Insight:</strong> el costo no es su cansancio, es lo que no hace nadie mientras él resuelve.</p><div class="chips"><span class="chip">Reel</span><span class="chip">Compartidos</span><span class="chip cta">CTA: pregunta abierta</span></div></div></div>
+    <div class="idea"><span class="id">A5</span><div><p class="hook">«Tres cosas que funcionaban con ocho personas y dejan de funcionar con veinticinco.»</p><p class="meta"><strong>Problema:</strong> los procesos no se rediseñaron, se estiraron. <strong>Insight:</strong> lo que rompe no es el volumen, es que el criterio dejó de caber en una conversación de pasillo.</p><div class="chips"><span class="chip">Carrusel</span><span class="chip">Guardados</span><span class="chip cta">CTA: «mandáselo a tu socio»</span></div></div></div>
+    <div class="idea"><span class="id">A6</span><div><p class="hook">«Si contratás gente para resolver un problema de proceso, terminás con dos problemas.»</p><p class="meta"><strong>Problema:</strong> se suma nómina donde falta sistema. <strong>Insight:</strong> la contratación es la solución más cara y más lenta a un problema de criterio.</p><div class="chips"><span class="chip">Reel</span><span class="chip">Identificación</span><span class="chip cta">CTA: escribinos SISTEMA</span></div></div></div>
+  </div>
+
+  <h4 style="margin-top:40px">B · Identificación <span style="font-weight:400;text-transform:none;letter-spacing:0">— para que reconozcan el problema como propio</span></h4>
+  <div class="ideas">
+    <div class="idea"><span class="id">B1</span><div><p class="hook">«Una consulta no se pierde el día que te dice que no.»</p><p class="meta"><strong>Problema:</strong> consultas sin seguimiento ni registro. <strong>Insight:</strong> se perdió cuatro horas antes, cuando nadie contestó. <em>Ya guionado: R1.</em></p><div class="chips"><span class="chip">Reel · R1</span><span class="chip">DMs</span><span class="chip cta">CTA: escribinos CONVERSIÓN</span></div></div></div>
+    <div class="idea"><span class="id">B2</span><div><p class="hook">«La cuenta que nadie hace antes de duplicar la pauta.»</p><p class="meta"><strong>Problema:</strong> se compra volumen para tapar un problema de conversión. <strong>Insight:</strong> mismo resultado, dos economías completamente distintas. <em>Ya guionado: R2.</em></p><div class="chips"><span class="chip">Reel · R2</span><span class="chip">Compartidos</span><span class="chip cta">CTA: escribinos CONVERSIÓN</span></div></div></div>
+    <div class="idea"><span class="id">B3</span><div><p class="hook">«Tu equipo no tiene un problema de compromiso. Tiene un problema de criterio.»</p><p class="meta"><strong>Problema:</strong> todo vuelve al dueño. <strong>Insight:</strong> preguntan porque nadie definió hasta dónde pueden decidir. <em>Ya guionado: R3.</em></p><div class="chips"><span class="chip">Reel · R3</span><span class="chip">Compartidos por DM</span><span class="chip cta">CTA: escribinos ORDEN</span></div></div></div>
+    <div class="idea"><span class="id">B4</span><div><p class="hook">«Si te vas quince días, ¿tu empresa vende?»</p><p class="meta"><strong>Problema:</strong> dependencia total del dueño. <strong>Insight:</strong> el criterio comercial nunca salió de su cabeza, y eso baja el valor de la empresa. <em>Ya guionado: R4.</em></p><div class="chips"><span class="chip">Reel · R4</span><span class="chip">Retención</span><span class="chip cta">CTA: escribinos ORDEN</span></div></div></div>
+    <div class="idea"><span class="id">B5</span><div><p class="hook">«Uno manda precio, otro manda tres audios.»</p><p class="meta"><strong>Problema:</strong> cada vendedor con su método. <strong>Insight:</strong> el cliente no vive la experiencia de la marca, vive la de quien lo atendió. <em>Ya guionado: R5.</em></p><div class="chips"><span class="chip">Reel · R5</span><span class="chip">Guardados</span><span class="chip cta">CTA: escribinos VENTAS</span></div></div></div>
+    <div class="idea"><span class="id">B6</span><div><p class="hook">«Publicar en Instagram no es tener una estrategia digital.»</p><p class="meta"><strong>Problema:</strong> marketing desconectado de la venta. <strong>Insight:</strong> la empresa está partida en dos y el cliente cae en la grieta. <em>Ya guionado: R6.</em></p><div class="chips"><span class="chip">Reel · R6</span><span class="chip">DMs calificados</span><span class="chip cta">CTA: escribinos CONVERSIÓN</span></div></div></div>
+    <div class="idea"><span class="id">B7</span><div><p class="hook">«Tu cliente no desapareció. Cambió de lugar.»</p><p class="meta"><strong>Problema:</strong> caída de ventas atribuida al mercado. <strong>Insight:</strong> casi nunca es la demanda, es que el canal que funcionaba dejó de funcionar y no se buscó el segundo.</p><div class="chips"><span class="chip">Reel</span><span class="chip">Identificación</span><span class="chip cta">CTA: escribinos CONVERSIÓN</span></div></div></div>
+    <div class="idea"><span class="id">B8</span><div><p class="hook">«Si tus ventas bajaron, quizás el problema no sea el consumo.»</p><p class="meta"><strong>Problema:</strong> la explicación externa que impide mirar adentro. <strong>Insight:</strong> el contexto explica una parte; la otra está en el circuito, y esa sí se puede tocar.</p><div class="chips"><span class="chip">Reel</span><span class="chip">Identificación</span><span class="chip cta">CTA: escribinos CONVERSIÓN</span></div></div></div>
+    <div class="idea"><span class="id">B9</span><div><p class="hook">«Cinco preguntas que si no podés contestar en treinta segundos, tu área comercial no está medida.»</p><p class="meta"><strong>Problema:</strong> ausencia total de métricas comerciales. <strong>Insight:</strong> se mide el resultado y no la causa, así que cuando el número es malo ya es tarde.</p><div class="chips"><span class="chip">Carrusel checklist</span><span class="chip">Alta calificación</span><span class="chip cta">CTA: «escribí CHECK y te mando las cinco»</span></div></div></div>
+    <div class="idea"><span class="id">B10</span><div><p class="hook">«Cuánto te cuesta, en pesos, una consulta que se contesta cuatro horas tarde.»</p><p class="meta"><strong>Problema:</strong> tiempo de primera respuesta. <strong>Insight:</strong> el costo no es la consulta perdida, es que se pagó dos veces por ella: en pauta y en reputación.</p><div class="chips"><span class="chip">Reel con pizarra</span><span class="chip">Compartidos</span><span class="chip cta">CTA: escribinos CONVERSIÓN</span></div></div></div>
+  </div>
+
+  <h4 style="margin-top:40px">C · Autoridad <span style="font-weight:400;text-transform:none;letter-spacing:0">— para mostrar cómo piensa Alpha</span></h4>
+  <div class="ideas">
+    <div class="idea"><span class="id">C1</span><div><p class="hook">«Cómo miramos una empresa el primer día: las cinco etapas del circuito.»</p><p class="meta"><strong>Insight:</strong> mostrar el método completo no regala nada — el que puede hacerlo solo no era cliente, y el que no, entiende por qué necesita ayuda.</p><div class="chips"><span class="chip">Carrusel</span><span class="chip">Consideración</span><span class="chip cta">CTA: escribinos DIAGNÓSTICO</span></div></div></div>
+    <div class="idea"><span class="id">C2</span><div><p class="hook">«Lo primero que hacemos cuando nos dicen "necesitamos más clientes": escuchamos cuarenta conversaciones de WhatsApp.»</p><p class="meta"><strong>Insight:</strong> el diferencial de Alpha no es una metodología con nombre, es escuchar conversaciones reales en vez de dar talleres.</p><div class="chips"><span class="chip">Reel proceso</span><span class="chip">Diferenciación</span><span class="chip cta">CTA: escribinos DIAGNÓSTICO</span></div></div></div>
+    <div class="idea"><span class="id">C3</span><div><p class="hook">«Con quién no trabajamos.»</p><p class="meta"><strong>Insight:</strong> filtrar en voz alta es la forma más creíble de posicionarse. <em>Ya guionado: R8.</em></p><div class="chips"><span class="chip">Reel · R8</span><span class="chip">Radiografías agendadas</span><span class="chip cta">CTA: escribinos DIAGNÓSTICO</span></div></div></div>
+    <div class="idea"><span class="id">C4</span><div><p class="hook">«Los cuatro números de la reunión comercial semanal. Solo cuatro.»</p><p class="meta"><strong>Insight:</strong> la simplicidad del método es el argumento, no su sofisticación. Cuatro números caben en una hoja y se sostienen en el tiempo.</p><div class="chips"><span class="chip">Carrusel</span><span class="chip">Guardados</span><span class="chip cta">CTA: «escribí TABLERO»</span></div></div></div>
+    <div class="idea"><span class="id">C5</span><div><p class="hook">«Por qué no hacemos capacitaciones de ventas.»</p><p class="meta"><strong>Insight:</strong> una capacitación cambia lo que la gente sabe; un sistema cambia lo que la gente hace el lunes. Marca territorio frente a capacitadores y motivadores sin nombrar a ninguno.</p><div class="chips"><span class="chip">Reel</span><span class="chip">Posicionamiento</span><span class="chip cta">CTA: escribinos VENTAS</span></div></div></div>
+    <div class="idea"><span class="id">C6</span><div><p class="hook">«El CRM vacío.»</p><p class="meta"><strong>Insight:</strong> la herramienta solo muestra el desorden con más claridad. Marca territorio frente a los implementadores. <em>Ya guionado: R7.</em></p><div class="chips"><span class="chip">Reel · R7</span><span class="chip">Alta calificación</span><span class="chip cta">CTA: escribinos SISTEMA</span></div></div></div>
+    <div class="idea"><span class="id">C7</span><div><p class="hook">«[Rubro], del 6% al 11% de conversión en 74 días. Qué hicimos.»</p><p class="meta"><strong>Insight:</strong> un solo caso con números vale más que veinte piezas de identificación. Es lo único que mueve a un dueño de «qué buen contenido» a «esto le funcionó a alguien como yo».</p><div class="chips"><span class="chip">Carrusel o reel</span><span class="chip">Consideración</span><span class="chip blocked">BLOQUEADO: requiere caso real</span></div></div></div>
+  </div>
+
+  <h4 style="margin-top:40px">D · Consideración <span style="font-weight:400;text-transform:none;letter-spacing:0">— para que empiecen a evaluar trabajar con Alpha</span></h4>
+  <div class="ideas">
+    <div class="idea"><span class="id">D1</span><div><p class="hook">«Qué pasa en los noventa días, semana por semana.»</p><p class="meta"><strong>Insight:</strong> el miedo del dueño no es al precio, es a no saber en qué se mete. Mostrar el calendario completo elimina la incertidumbre, que es la objeción real.</p><div class="chips"><span class="chip">Carrusel</span><span class="chip">Consideración</span><span class="chip cta">CTA: escribinos DIAGNÓSTICO</span></div></div></div>
+    <div class="idea"><span class="id">D2</span><div><p class="hook">«Lo que sí y lo que no incluye trabajar con nosotras.»</p><p class="meta"><strong>Insight:</strong> decir explícitamente qué no se hace genera más confianza que ampliar la lista de lo que sí. Y desactiva tres objeciones antes de la reunión.</p><div class="chips"><span class="chip">Carrusel</span><span class="chip">Consideración</span><span class="chip cta">CTA: escribinos DIAGNÓSTICO</span></div></div></div>
+    <div class="idea"><span class="id">D3</span><div><p class="hook">«Cuánto tiempo tuyo va a llevar esto: noventa minutos por semana.»</p><p class="meta"><strong>Insight:</strong> «no tengo tiempo» es la objeción número uno del dueño saturado, y se desactiva antes de la reunión con un número honesto.</p><div class="chips"><span class="chip">Reel</span><span class="chip">Consideración</span><span class="chip cta">CTA: escribinos DIAGNÓSTICO</span></div></div></div>
+    <div class="idea"><span class="id">D4</span><div><p class="hook">«Tres cosas que tienen que estar antes de contratarnos. Si no están, no funciona.»</p><p class="meta"><strong>Insight:</strong> poner condiciones invierte la relación de poder y califica solo. Es el mismo mecanismo de R8, aplicado al momento de decidir.</p><div class="chips"><span class="chip">Reel</span><span class="chip">Filtro</span><span class="chip cta">CTA: escribinos DIAGNÓSTICO</span></div></div></div>
+    <div class="idea"><span class="id">D5</span><div><p class="hook">«Así es una reunión de revisión nuestra por dentro.»</p><p class="meta"><strong>Insight:</strong> mostrar el trabajo real, con permiso y sin datos del cliente, vale más que describirlo. La textura de lo cotidiano es lo que hace creíble un servicio intangible.</p><div class="chips"><span class="chip">Historias · serie</span><span class="chip">Consideración</span><span class="chip cta">CTA: caja de preguntas</span></div></div></div>
+  </div>
+
+  <h4 style="margin-top:40px">E · Conversión <span style="font-weight:400;text-transform:none;letter-spacing:0">— para generar consultas y reuniones</span></h4>
+  <div class="ideas">
+    <div class="idea"><span class="id">E1</span><div><p class="hook">«Radiografía Comercial: qué es, cuánto dura y qué te llevás.»</p><p class="meta"><strong>Insight:</strong> la oferta necesita una pieza propia, fijada en el perfil. Hoy no existe en ningún lado y es lo que hace que un visitante interesado se vaya sin próximo paso.</p><div class="chips"><span class="chip">Reel fijado</span><span class="chip">Radiografías agendadas</span><span class="chip cta">CTA: escribinos DIAGNÓSTICO</span></div></div></div>
+    <div class="idea"><span class="id">E2</span><div><p class="hook">«Quedan tres de las cinco Radiografías de [mes].»</p><p class="meta"><strong>Insight:</strong> escasez real, dicha sin dramatismo. Si se toman ocho, se dice ocho: la escasez inventada se nota y cuesta más de lo que rinde.</p><div class="chips"><span class="chip">Historia con encuesta</span><span class="chip">Microconversión</span><span class="chip cta">Encuesta: «¿Querés una? / Todavía no»</span></div></div></div>
+    <div class="idea"><span class="id">E3</span><div><p class="hook">«Contame en una línea qué es lo que más te cuesta de tu área comercial. Contesto todas.»</p><p class="meta"><strong>Insight:</strong> abre conversaciones privadas sin pedir una reunión. Cada respuesta es un prospecto que se autoidentificó y contó su problema con sus palabras.</p><div class="chips"><span class="chip">Caja de preguntas</span><span class="chip">Conversaciones</span><span class="chip cta">CTA: respuesta uno a uno por DM</span></div></div></div>
+    <div class="idea"><span class="id">E4</span><div><p class="hook">«¿Sabés cuántas consultas entraron a tu empresa el mes pasado?»</p><p class="meta"><strong>Insight:</strong> es la mejor herramienta de prospección de todo el sistema disfrazada de encuesta. Los que votan «No» o «Ni idea» son una lista calificada, con nombre y apellido, para escribirles al día siguiente.</p><div class="chips"><span class="chip">Encuesta en historia</span><span class="chip">Lista de prospección</span><span class="chip cta">DM a cada «No»</span></div></div></div>
+    <div class="idea"><span class="id">E5</span><div><p class="hook">«Si llegaste hasta acá, probablemente te pase alguna de estas tres.»</p><p class="meta"><strong>Insight:</strong> pieza de cierre de mes que recoge a todos los que vieron el contenido y no escribieron. Cada problema con su palabra clave.</p><div class="chips"><span class="chip">Reel</span><span class="chip">DMs</span><span class="chip cta">CTA: CONVERSIÓN / ORDEN / VENTAS</span></div></div></div>
+  </div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="rutas">
+  <div class="sec-head"><span class="sec-num">10</span><h2>Qué pasa exactamente cuando alguien reacciona</h2></div>
+  <p class="sec-intro">Cada acción tiene una respuesta definida, un plazo y una microconversión. Ninguna termina en «contactanos»: todas terminan en algo pequeño que el otro pueda hacer sin comprometerse a una reunión.</p>
+
+  <div class="route">
+    <div class="r-row"><div class="r-act">Comenta<span>intención baja · público</span></div><div class="r-body">Responder en el hilo con una pregunta genuina, dentro de las dos horas. A los que se identificaron con el problema (no a los que felicitan), abrirles el DM al día siguiente: «Vi tu comentario en el reel de las consultas. Curiosidad: ¿te pasa con todas o solo con las que entran por WhatsApp?»<span class="cta">Microconversión: abrir el DM</span></div></div>
+
+    <div class="r-row"><div class="r-act">Responde una historia<span>intención media-alta · privado</span></div><div class="r-body">Es el canal con mejor tasa de conversión a reunión de todo Instagram, porque es privado y voluntario. Contestar en menos de treinta minutos, siempre con una pregunta de calificación adentro de la respuesta.<span class="cta">Microconversión: «¿cuántas personas atienden las consultas en tu empresa?»</span></div></div>
+
+    <div class="r-row"><div class="r-act">Manda un DM con palabra clave<span>intención declarada</span></div><div class="r-body">Respuesta humana en menos de una hora, nunca un bot vendiendo. Secuencia de tres mensajes (M03): calificar, leer su caso, invitar. <strong>La Radiografía no se nombra antes del tercer mensaje.</strong> Un automatizador puede acusar recibo; la conversación la lleva una persona.<span class="cta">Microconversión: «decime en cuál de las cinco etapas te reconociste»</span></div></div>
+
+    <div class="r-row"><div class="r-act">Guarda<span>señal agregada</span></div><div class="r-body">No genera acción individual, genera decisión de contenido. Los dos temas más guardados del mes definen los carruseles de la fase 2. Es la única métrica de vanidad que sí sirve, porque predice qué problema está instalado en la audiencia.<span class="cta">Microconversión: ninguna. Es información.</span></div></div>
+
+    <div class="r-row"><div class="r-act">Comparte<span>la señal más valiosa</span></div><div class="r-body">Alguien se lo mandó a su socio o a su responsable comercial: hay un problema reconocido y una conversación interna ya abierta. Si lo comparte en historias y se puede ver quién es, responder a esa historia agradeciendo y con una línea de valor, nunca con una oferta.<span class="cta">Microconversión: responder a la historia</span></div></div>
+
+    <div class="r-row"><div class="r-act">Visita el perfil<span>seis segundos</span></div><div class="r-body">La bio tiene que decir tres cosas: para quién es, qué se resuelve y cuál es el próximo paso. Destacadas: «Radiografía», «Cómo trabajamos», «Con quién no». Reels fijados: R7 y R8. Es la superficie que hoy más rinde por hora de trabajo invertida y probablemente la más descuidada.<span class="cta">Microconversión: abrir la destacada de Radiografía</span></div></div>
+
+    <div class="r-row"><div class="r-act">Completa un formulario<span>máxima intención</span></div><div class="r-body"><strong>Llamada telefónica en menos de quince minutos.</strong> La probabilidad de contacto cae drásticamente después de la primera hora. Si no atiende: WhatsApp inmediato y un segundo intento en otra franja horaria el mismo día. Nunca esperar al día siguiente.<span class="cta">Microconversión: agendar la Radiografía en la misma llamada</span></div></div>
+
+    <div class="r-row"><div class="r-act">Escribe por WhatsApp<span>la más caliente</span></div><div class="r-body">Respuesta en menos de una hora en horario laboral. <strong>Regla que no se rompe: nunca mandar precio en el primer mensaje.</strong> Preguntar primero — es exactamente el error que Alpha le señala a sus clientes, y hacerlo destruiría la credibilidad de todo el discurso.<span class="cta">Microconversión: «¿cuántas consultas te entran por mes y quién las contesta?»</span></div></div>
+  </div>
+
+  <div class="note accent"><strong>El banco de microconversiones.</strong> «Decime en cuál de las cinco etapas te reconociste» · «Escribí CHECK y te mando el checklist» · «Guardalo y contá cuántas de las siete te pasan» · «Mandáselo a tu responsable comercial y preguntale cuál nos falta» · «Respondé esta historia con cuántas personas atienden consultas» · «¿Sabés cuántas consultas entraron el mes pasado? Sí / No / Ni idea» · «Quedan tres Radiografías de este mes, ¿reservás una?» — siete escalones distintos, ninguno es «contactanos».</div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="reunion">
+  <div class="sec-head"><span class="sec-num">11</span><h2>La Radiografía Comercial, minuto a minuto</h2></div>
+  <p class="sec-intro">Cuarenta y cinco minutos. El objetivo no es vender: es que el dueño termine la hora con un número propio en la cabeza que antes no tenía. Si eso pasa, la propuesta se vende sola tres días después. Si no pasa, ninguna propuesta lo va a arreglar.</p>
+
+  <div class="mt">
+    <div class="mt-row"><div class="mt-t">0-3</div><div><h3>Encuadre</h3><p class="small">Se dice en voz alta lo que va a pasar, y se pide permiso para incomodar.</p><p class="small" style="border-left:2px solid var(--accent);padding-left:14px;margin-top:10px;color:var(--ink)">«Esta hora no es una reunión de ventas. Es un diagnóstico: al final te vas con el mapa de dónde se te está yendo y las tres prioridades de los próximos noventa días, trabajes con nosotras o no. Para que sirva necesito preguntarte cosas incómodas sobre tus números, y si alguna no la sabés está perfecto — eso también es información. ¿Vamos?»</p></div></div>
+
+    <div class="mt-row"><div class="mt-t">3-15</div><div><h3>Diagnóstico · qué pasa hoy</h3><ul>
+      <li>«Contame el recorrido de una consulta desde que entra hasta que se firma. Quién la toca y en qué orden.»</li>
+      <li>«¿Cuántas consultas entraron el mes pasado?» <em>— si no lo sabe, ese ya es el primer hallazgo, y hay que nombrarlo sin juzgar.</em></li>
+      <li>«¿Cuántas terminaron en venta? ¿Cuánto es el ticket promedio?»</li>
+      <li>«¿Cuánto invertís por mes en captación, entre pauta, agencia y contenido?»</li>
+      <li>«¿Cuánto tarda hoy la primera respuesta a un mensaje nuevo?»</li>
+      <li>«¿Quién es el responsable de que una consulta no se pierda?» <em>— la pregunta que más silencios produce.</em></li>
+    </ul></div></div>
+
+    <div class="mt-row"><div class="mt-t">15-27</div><div><h3>Profundización · por qué pasa</h3><ul>
+      <li>«¿Cuándo empezó a pasar esto?» <em>— distingue dolor agudo (compra este trimestre) de crónico (compra el año que viene).</em></li>
+      <li>«¿Qué probaron ya para resolverlo? ¿Por qué creés que no funcionó?» <em>— revela cuánto ya gastó y qué propuesta NO hay que hacerle.</em></li>
+      <li><strong>«Si mañana entraran el doble de consultas, ¿qué pasaría?»</strong> <em>— la mejor pregunta del set. Revela el cuello de botella real en una frase, y casi siempre la respuesta es «no las podríamos atender».</em></li>
+      <li>«¿Qué pasa hoy cuando un cliente dice "lo pienso"?»</li>
+      <li>«De todo esto, ¿qué parte seguís haciendo vos personalmente?»</li>
+    </ul></div></div>
+
+    <div class="mt-row"><div class="mt-t">27-33</div><div><h3>Cuantificación · cuánto cuesta</h3><p class="small">El bloque que convierte una molestia en una decisión. La regla es absoluta: <strong>el número lo dice el cliente, no Alpha.</strong></p><ul>
+      <li>«Con [X] consultas y [Y]% de conversión, si esto se moviera tres puntos, ¿cuánto sería en pesos por mes?» <em>— y después se hace silencio hasta que lo calcule.</em></li>
+      <li>«¿Cuánto hace que estás así?» → multiplicar. «Entonces en el último año fueron alrededor de [Z].»</li>
+      <li>«Si seguimos igual doce meses más, ¿dónde termina esto?»</li>
+    </ul></div></div>
+
+    <div class="mt-row"><div class="mt-t">33-40</div><div><h3>Lectura Alpha · las tres prioridades</h3><p class="small">Reinterpretar: no es lo que parecía, es esto otro. Después, las tres prioridades de los noventa días en orden y con su justificación. Se entregan completas, sin reservarse nada — es lo que se prometió, y es lo que demuestra criterio. <strong>Acá no se menciona el precio ni el programa.</strong></p></div></div>
+
+    <div class="mt-row"><div class="mt-t">40-45</div><div><h3>Siguiente paso</h3><p class="small">Un solo camino, con fecha: «Te mando esto por escrito hoy mismo. Y si querés, el [día] te presento en veinte minutos cómo lo haríamos nosotras, con números. ¿Te reservo ese rato?» Nunca «cualquier cosa me escribís».</p></div></div>
+  </div>
+
+  <div class="split" style="margin-top:32px">
+    <div class="panel">
+      <h4>Cómo se detecta la urgencia</h4>
+      <p class="small"><strong>Alta:</strong> hay un evento con fecha — apertura, temporada, incorporación, renovación del contrato con la agencia, un socio que se va, una decisión de inversión sobre la mesa.<br><br><strong>Pregunta directa:</strong> «¿Hay algo en el calendario que haga que esto tenga que estar resuelto antes de una fecha?»<br><br><strong>Baja:</strong> «sí, es un tema que tenemos que ver en algún momento». Sin fecha no hay urgencia, y sin urgencia no hay cierre este mes: va al pipeline del mes 2, no a la lista de propuestas.</p>
+    </div>
+    <div class="panel">
+      <h4>Cómo se detecta el presupuesto</h4>
+      <p class="small">Nunca preguntando «¿cuánto tenés para invertir?».<br><br><strong>Proxy fuerte:</strong> «¿Cuánto estás invirtiendo hoy por mes en captación?» Alguien que pone USD 2.000 mensuales en pauta tiene presupuesto.<br><br><strong>Historial:</strong> «¿Contrataron alguna vez a alguien de afuera para algo así? ¿Cómo les fue?»<br><br><strong>Anclaje invertido:</strong> «Si esto se resuelve y te agrega [el número que él dijo] por mes, ¿qué orden de inversión te parecería razonable?» Que ancle él.</p>
+    </div>
+    <div class="panel">
+      <h4>Cómo se detecta la autoridad</h4>
+      <p class="small">«¿Esta decisión la tomás vos o la conversás con alguien?»<br><br>«¿Quién más tendría que estar de acuerdo para que esto arranque?»<br><br><strong>La mejor:</strong> «¿Cómo tomaron la última decisión de este tamaño?» — describe el proceso real, no el que dirían de manual.<br><br><strong>Regla dura:</strong> si el dueño no está en la Radiografía, no hay Radiografía. Se reprograma, aunque duela.</p>
+    </div>
+    <div class="panel">
+      <h4>Cuándo califica de verdad</h4>
+      <p class="small">Las cuatro condiciones, juntas: cumple cuatro de las seis señales del § 7 · dijo en voz alta un número de impacto · hay una fecha o un evento que obliga · el que decide estuvo en la sala.<br><br><strong>Si falta la fecha:</strong> se agenda un seguimiento, no se manda propuesta. Una propuesta sin urgencia es la forma más común de arruinar la tasa de cierre y de quedar esperando tres semanas.</p>
+    </div>
+  </div>
+
+  <h4 style="margin-top:40px">Cómo se presenta la propuesta</h4>
+  <div class="note gain">
+    <p><strong>Nunca se manda por mail y se espera.</strong> Se presenta en vivo en veinte minutos y recién al terminar se manda el PDF. Una propuesta enviada sin presentar tiene la mitad de tasa de cierre y produce tres semanas de silencio que después hay que remontar.</p>
+    <p><strong>Dos páginas, no veinte.</strong> Página 1: qué encontramos, con el número que dijo él y las tres prioridades. Página 2: qué hacemos, en qué plazo, con qué entregables, cuánto sale y cuándo se paga.</p>
+    <p><strong>El precio va en la última línea</strong>, después del punto de equilibrio expresado en días. <strong>Una opción principal y una alternativa reducida</strong>, nunca tres planes tipo página de precios — tres opciones invitan a elegir la más barata o a no elegir ninguna. Fecha de validez real de catorce días y cupo real. Si el cupo no es cierto, no se menciona.</p>
+  </div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="objeciones">
+  <div class="sec-head"><span class="sec-num">12</span><h2>Nueve objeciones</h2></div>
+  <p class="sec-intro">Ninguna respuesta busca ganar la discusión. Todas buscan entender qué hay realmente detrás, porque la objeción que se dice casi nunca es la que frena. La estructura es siempre la misma: validar, preguntar, reencuadrar, ofrecer una salida.</p>
+
+  <div class="stack">
+    <article class="obj">
+      <p class="q">«Es muy caro.»</p>
+      <p class="means">Casi nunca es sobre el precio. Es sobre el riesgo de que no funcione.</p>
+      <p class="say">«Puede ser. ¿Caro comparado con qué? Te lo pregunto en serio: si es comparado con otra consultora, es una conversación; si es comparado con no hacer nada, es otra distinta.
+
+Vos me dijiste que hoy se te están yendo alrededor de [su número] por mes. Esto cuesta [X], una sola vez. Si en noventa días no movemos ese número, es un mal negocio y vas a tener razón.
+
+¿Qué te haría falta ver para estar razonablemente seguro de que lo vamos a mover?»</p>
+      <p class="why">La última pregunta convierte una objeción cerrada en una lista de requisitos que Alpha puede cumplir. Es la única forma de avanzar sin bajar el precio.</p>
+    </article>
+
+    <article class="obj">
+      <p class="q">«Lo tengo que pensar.»</p>
+      <p class="means">Es un «no» con buenos modales, o una objeción real que todavía no se dijo.</p>
+      <p class="say">«Perfecto, es una decisión que merece pensarse. Ayudame con una cosa: ¿qué es lo que vas a estar pensando?
+
+Lo pregunto porque si es la plata, es una conversación; si es si va a funcionar en tu caso, es otra; y si es el momento, es otra distinta. Cualquiera de las tres la puedo trabajar con vos ahora en cinco minutos y te ahorro la semana de vueltas.»</p>
+      <p class="why">No presiona: ofrece resolver hoy lo que igual va a haber que resolver. Y casi siempre revela la objeción verdadera, que es la que se podía trabajar.</p>
+    </article>
+
+    <article class="obj">
+      <p class="q">«Ahora no es el momento.»</p>
+      <p class="means">A veces es cierto. A veces es que el problema todavía no duele lo suficiente.</p>
+      <p class="say">«Te creo, y a veces es verdad. ¿Qué tendría que pasar para que sí lo sea?
+
+[escuchar]
+
+Te hago la contra, y después lo dejamos: lo que me contaste no mejora solo con el tiempo, se acumula. Si en [mes+3] estás con lo mismo pero con dos personas más contratadas encima, el arreglo es más caro, no más barato.
+
+Igual, si me decís que el momento es [fecha], lo agendo y te escribo ese día. ¿Te parece?»</p>
+      <p class="why">Aceptar el no con una fecha concreta convierte una pérdida en un prospecto del mes 3, y hace que el «no» de hoy sea sincero en lugar de una salida elegante.</p>
+    </article>
+
+    <article class="obj">
+      <p class="q">«Primero quiero probar internamente.»</p>
+      <p class="means">Razonable, y casi siempre termina en nada — no por falta de capacidad, por falta de horas.</p>
+      <p class="say">«Me parece bien y te lo digo en serio: si lo pueden resolver adentro, es más barato y más rápido para vos.
+
+Dos preguntas: ¿quién lo va a llevar adelante, y cuántas horas por semana le va a poder dedicar de verdad?
+
+[escuchar]
+
+Lo pregunto porque casi siempre esa persona ya tiene un trabajo a tiempo completo y el proyecto queda tercero en la lista. Hagamos esto: probá tres semanas. Si al [fecha] arrancó y está caminando, buenísimo, mejor para vos. Si sigue en la misma foja, retomamos y no perdimos nada.»</p>
+      <p class="why">No discute la decisión: le pone una fecha de revisión. En el 80% de los casos el proyecto interno no arrancó, y esa fecha es el mejor momento de venta que va a existir.</p>
+    </article>
+
+    <article class="obj">
+      <p class="q">«Ya tenemos alguien que hace esto.»</p>
+      <p class="means">Normalmente tienen a alguien que hace <em>la mitad</em> de esto: la mitad de arriba.</p>
+      <p class="say">«Buenísimo. ¿Qué parte cubre?
+
+[escuchar]
+
+Te pregunto porque suele haber una diferencia importante: una agencia trabaja de la consulta para atrás —que entren más— y nosotras de la consulta para adelante —qué pasa con las que ya entraron.
+
+Si tu persona ya cubre las dos, no tenés un problema que resolver y te lo digo de frente. Si cubre una sola, la otra es exactamente donde se te está yendo la plata.»</p>
+      <p class="why">Divide el territorio en vez de competir, y ofrece irse si de verdad está cubierto. Además abre la puerta a una alianza con esa agencia, que es un canal de § 6.</p>
+    </article>
+
+    <article class="obj">
+      <p class="q">«Necesito hablarlo con mi socio.»</p>
+      <p class="means">Legítimo. El error es dejar que lo presente él: no va a poder contestar las preguntas.</p>
+      <p class="say">«Claro. ¿Qué es lo que a [nombre] le va a preocupar más de esto?
+
+[escuchar]
+
+Te propongo algo mejor que que se lo cuentes vos: hagamos veinte minutos los tres. No para que yo le venda, sino para que pueda preguntar lo que quiera preguntar.
+
+Si se lo contás vos, el 80% de las preguntas te las va a hacer a vos, y las que no puedas contestar te dejan mal parado a vos, no a mí. ¿Cuándo pueden los dos?»</p>
+      <p class="why">Se previene mucho antes: la pregunta «¿quién más tendría que estar de acuerdo?» va en la Radiografía, y el ofrecimiento de la reunión de a tres va en el mensaje M06, el mismo día.</p>
+    </article>
+
+    <article class="obj">
+      <p class="q">«No estoy seguro de que funcione.»</p>
+      <p class="means">La objeción más honesta de todas, y la que Alpha debería agradecer.</p>
+      <p class="say">«Es la objeción correcta, y es la que yo haría en tu lugar.
+
+No te puedo garantizar el resultado, y desconfiá de quien te lo garantice: depende también de lo que haga tu equipo. Lo que sí te puedo garantizar es cómo lo vamos a saber.
+
+El día uno medimos tres cosas: conversión, tiempo de primera respuesta y seguimientos efectivamente hechos. Al día treinta esos números se movieron o no se movieron, y si no se movieron lo revisamos juntos antes de gastar dos meses más.
+
+¿Qué evidencia te haría falta al día treinta para decir "esto va bien"?»</p>
+      <p class="why">Cambia la promesa de resultado por una promesa de transparencia, que sí se puede cumplir. Es coherente con la posición del manual: nada de milagros en treinta días.</p>
+    </article>
+
+    <article class="obj">
+      <p class="q">«Mandame información.»</p>
+      <p class="means">Es una forma cortés de terminar la conversación sin decir que no.</p>
+      <p class="say">«Te la mando. Pero si te mando lo genérico no te va a servir para nada y los dos lo sabemos: es un PDF que dice lo mismo que dicen todos.
+
+Dame quince minutos por teléfono para entender tres cosas de cómo funciona hoy tu área comercial y te mando algo que hable de tu empresa, con tus números.
+
+Si después de leerlo no te interesa, listo, no te vuelvo a escribir.»</p>
+      <p class="why">Nombra el juego sin acusar a nadie, y ofrece una salida limpia. Si aun así insiste con el genérico, es un descarte y hay que tomarlo como tal.</p>
+    </article>
+
+    <article class="obj">
+      <p class="q">«¿Cuánto sale?» <span style="font-family:var(--f-body);font-weight:400;font-size:.9rem;color:var(--muted)">— en el primer mensaje</span></p>
+      <p class="means">Prueba de honestidad. Esquivarlo cuesta más que contestarlo.</p>
+      <p class="say">«Te lo digo, no te lo voy a esquivar. Los programas van de [rango] según el tamaño del equipo y según si hay que meter mano en una sola etapa del circuito o en todo.
+
+Lo que no puedo es decirte cuál de esos números es el tuyo sin saber qué te está pasando. Tirarte el más caro o el más barato al azar sería igual de inútil para los dos.
+
+¿Te molesta si te hago tres preguntas y te lo acoto?»</p>
+      <p class="why">Dar un rango real es lo que hace creíble todo lo demás, y además califica: quien se va con el rango no era cliente y se ahorraron tres horas. Esquivar el precio es exactamente lo que Alpha critica en el contenido — no se puede hacer las dos cosas.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 13 ============ -->
+<section id="plan">
+  <div class="sec-head"><span class="sec-num">13</span><h2>El plan, semana por semana</h2></div>
+  <p class="sec-intro">Veinte días hábiles. La lógica de la secuencia es una sola: la base tibia se trabaja primero porque es la única que puede cerrar dentro del mes, y el frío arranca en paralelo porque es lo que va a sostener el mes siguiente.</p>
+
+  <div class="stack">
+
+    <article class="week">
+      <div class="week-head"><span class="wn">Semana 1</span><h3>Cargar el arma</h3><span class="wd">días 1-5</span></div>
+      <div class="week-body">
+        <dl class="deflist">
+          <dt>Día 1</dt><dd><strong>Revisar qué hay hoy en el pipeline</strong> antes de escribirle a un solo desconocido. Cerrar las tres decisiones abiertas: precio por tramo, alcance del programa y cupo real de Radiografías. Armar la lista de reactivación (objetivo: 120 contactos) en una planilla con columnas de origen, último contacto y motivo de reapertura.</dd>
+          <dt>Día 2</dt><dd>Construir la Radiografía como <strong>entregable</strong>: la plantilla del informe de una página, con las cinco etapas y el espacio de las tres prioridades. Sin esa plantilla, cada radiografía cuesta tres horas en lugar de cuarenta y cinco minutos, y dieciséis radiografías se vuelven imposibles.</dd>
+          <dt>Día 3</dt><dd>Construir la lista fría: 160 empresas desde la Biblioteca de Anuncios de Meta, filtradas por rubro y por las seis señales. Cliente incógnito a las primeras 40.</dd>
+          <dt>Día 4</dt><dd>Bio, destacadas y reels fijados. Plantilla de propuesta de dos páginas. Definir el pipeline en una herramienta simple con seis etapas y la regla de la próxima acción con fecha.</dd>
+          <dt>Día 5</dt><dd>Arranca la reactivación: 40 contactos de la base.</dd>
+          <dt>Contenido</dt><dd>Martes R1 · Jueves R4 · dos carruseles. Historia con la encuesta E4 para armar lista.</dd>
+          <dt>Prospección</dt><dd>40 reactivaciones enviadas · 35 primeros contactos en frío desde el día 3.</dd>
+          <dt>Reuniones</dt><dd>1 o 2 Radiografías, las que salgan de la base más caliente.</dd>
+        </dl>
+        <div class="wkpi">
+          <div><div class="v">75</div><div class="l">Contactos enviados</div></div>
+          <div><div class="v">12</div><div class="l">Conversaciones abiertas</div></div>
+          <div class="key"><div class="v">4</div><div class="l">Radiografías agendadas</div></div>
+          <div><div class="v">2</div><div class="l">Radiografías hechas</div></div>
+          <div><div class="v">0</div><div class="l">Propuestas</div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="week">
+      <div class="week-head"><span class="wn">Semana 2</span><h3>Volumen de conversación</h3><span class="wd">días 6-10</span></div>
+      <div class="week-body">
+        <dl class="deflist">
+          <dt>Foco</dt><dd>Terminar la reactivación completa (los 80 restantes) y llevar el frío a ritmo pleno. Esta es la semana que decide el mes: si el volumen de conversación no aparece acá, no hay forma de recuperarlo en la 3.</dd>
+          <dt>Referidos</dt><dd><strong>20 pedidos de referido, cuatro por día</strong>, con guion y con un nombre propuesto en cada uno. A clientes actuales, ex clientes, proveedores, el contador y la red personal.</dd>
+          <dt>Alianzas</dt><dd>6 conversaciones: dos agencias de marketing sin brazo comercial, dos estudios contables, un estudio jurídico, un proveedor de software de gestión.</dd>
+          <dt>Contenido</dt><dd>Martes R2 · Jueves R3 · dos carruseles. DM uno a uno a todos los que votaron «No» o «Ni idea» en la encuesta de la semana 1.</dd>
+          <dt>Seguimiento</dt><dd>Arrancan los T2 y T3 de la semana 1. El cambio de canal del T3 empieza a recuperar contactos.</dd>
+          <dt>Reuniones</dt><dd>4 a 5 Radiografías. Informe entregado dentro de las 24 horas, sin excepción.</dd>
+        </dl>
+        <div class="wkpi">
+          <div><div class="v">115</div><div class="l">Contactos acumulados</div></div>
+          <div><div class="v">25</div><div class="l">Conversaciones activas</div></div>
+          <div class="key"><div class="v">9</div><div class="l">Radiografías agendadas</div></div>
+          <div><div class="v">6</div><div class="l">Radiografías hechas</div></div>
+          <div><div class="v">2</div><div class="l">Propuestas</div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="week">
+      <div class="week-head"><span class="wn">Semana 3</span><h3>Reuniones y propuestas</h3><span class="wd">días 11-15</span></div>
+      <div class="week-body">
+        <dl class="deflist">
+          <dt>Foco</dt><dd>Pico de Radiografías: 6 esta semana. Cada una con informe en 24 horas y propuesta presentada en vivo dentro de las 72. El riesgo de esta semana es dejar que la entrega de diagnósticos desplace a la prospección — no puede pasar: el frío tiene que seguir corriendo aunque rinda el mes que viene.</dd>
+          <dt>Prospección</dt><dd>Ritmo sostenido de 7 contactos fríos por día. Ya no hay base tibia: se acabó en la semana 2.</dd>
+          <dt>Contenido</dt><dd>Martes R5 · Jueves R6 · carruseles C1 y C4, que son los de autoridad y sostienen las propuestas que están circulando.</dd>
+          <dt>Seguimiento</dt><dd>El T4 de descarte limpia la lista y devuelve la mejor tasa de respuesta del mes. Todo lo que dice «ahora no» se agenda con fecha, no se descarta.</dd>
+          <dt>Revisión</dt><dd><strong>Día 15: regla de diagnóstico del embudo</strong> (abajo). Se corrige una sola cosa, no cuatro.</dd>
+        </dl>
+        <div class="wkpi">
+          <div><div class="v">150</div><div class="l">Contactos acumulados</div></div>
+          <div><div class="v">40</div><div class="l">Conversaciones activas</div></div>
+          <div><div class="v">16</div><div class="l">Radiografías agendadas</div></div>
+          <div><div class="v">12</div><div class="l">Radiografías hechas</div></div>
+          <div class="key"><div class="v">6</div><div class="l">Propuestas</div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="week">
+      <div class="week-head"><span class="wn">Semana 4</span><h3>Cierres y reactivación</h3><span class="wd">días 16-20</span></div>
+      <div class="week-body">
+        <dl class="deflist">
+          <dt>Foco</dt><dd><strong>Cada propuesta abierta tiene una conversación de cierre agendada</strong>, no un «quedo a la espera». Es la diferencia entre nueve propuestas y tres cierres, o nueve propuestas y uno.</dd>
+          <dt>Reactivación corta</dt><dd>Todo lo que dijo «ahora no» en las semanas 1 y 2 se vuelve a tocar con el argumento de cierre de mes y el cupo real de Radiografías. No es presión: es una fecha que existe.</dd>
+          <dt>Contenido</dt><dd>Martes R7 · Jueves R8 — el reel de oferta va última, como marca el calendario de la fase 1. Historias con las Radiografías que quedan del cupo.</dd>
+          <dt>Reuniones</dt><dd>4 Radiografías más, que ya son pipeline del mes 2.</dd>
+          <dt>Cierre del mes</dt><dd>Revisión completa del embudo etapa por etapa contra lo proyectado, y traspaso ordenado de las 8 oportunidades vivas al mes siguiente, cada una con próxima acción y fecha.</dd>
+        </dl>
+        <div class="wkpi">
+          <div><div class="v">185</div><div class="l">Contactos acumulados</div></div>
+          <div><div class="v">50</div><div class="l">Conversaciones totales</div></div>
+          <div><div class="v">16</div><div class="l">Radiografías hechas</div></div>
+          <div><div class="v">9</div><div class="l">Propuestas</div></div>
+          <div class="key"><div class="v">3</div><div class="l">Cierres</div></div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="note hot" style="margin-top:32px">
+    <p><strong>Regla de diagnóstico del día 15.</strong> Es la misma lógica de la fase 1, aplicada al embudo comercial completo. Cada síntoma tiene un arreglo distinto y hay que tocar uno solo, porque si se cambian cuatro cosas a la vez después no se sabe cuál funcionó.</p>
+    <p style="margin-top:12px">Contactos enviados según plan pero <strong>pocas respuestas</strong> → el problema es el primer mensaje: no lleva un dato propio de esa empresa.<br>
+    Respuestas sí, pero <strong>ninguna califica</strong> → el problema es la lista: hay que subir el piso de facturación y afinar el rubro.<br>
+    Conversaciones calificadas pero <strong>pocas Radiografías agendadas</strong> → el problema es la transición: se está pidiendo una reunión en vez de ofrecer un entregable.<br>
+    Radiografías sí, pero <strong>pocas propuestas</strong> → el problema es el bloque de cuantificación: el cliente no está diciendo su número en voz alta.<br>
+    Propuestas sí, pero <strong>ningún cierre</strong> → el problema es la presentación: se están mandando por mail en vez de presentarse en vivo, o falta la conversación de cierre agendada.</p>
+  </div>
+</section>
+
+<!-- ============ 14 ============ -->
+<section id="rutina">
+  <div class="sec-head"><span class="sec-num">14</span><h2>El día comercial de Alpha</h2></div>
+  <p class="sec-intro">Todo lo anterior se sostiene o se cae acá. Los números salen de dividir el embudo del § 2 por veinte días hábiles y repartirlos entre dos socias. Están calculados sobre el supuesto de tres horas diarias por socia; si son menos, lo primero que se recorta es el frío, nunca la base ni los referidos.</p>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>Bloque</th><th>Cuándo</th><th>Qué se hace</th><th>Tiempo</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Prospección</td><td class="n">9:00 - 10:30</td><td>8 empresas nuevas investigadas y cargadas · 7 primeros contactos en frío, cada uno con su dato propio · 8 reactivaciones (solo semanas 1 y 2). Sin celular y sin mail abierto.</td><td class="n">90 min<br>× 2 socias</td></tr>
+        <tr><td class="k">Radiografía</td><td class="n">10:30 - 12:00</td><td>Una Radiografía por día en promedio, más los 45 minutos del informe. La toma una socia; las dos solo en las que ya vienen calientes.</td><td class="n">105 min</td></tr>
+        <tr><td class="k">Respuesta</td><td class="n">12:00 - 12:30</td><td>Todos los DM, WhatsApp y comentarios pendientes. <strong>Regla: nada espera más de una hora en horario laboral.</strong> Una consultora que tarda seis horas en contestar un DM está contradiciendo su propio contenido.</td><td class="n">30 min</td></tr>
+        <tr><td class="k">Seguimiento</td><td class="n">16:00 - 17:00</td><td>25 a 35 seguimientos según la cadencia de cinco toques · 1 pedido de referido · actualizar el pipeline. <strong>Ninguna oportunidad queda sin próxima acción con fecha.</strong></td><td class="n">60 min<br>× 2 socias</td></tr>
+        <tr><td class="k">Revisión</td><td class="n">Viernes 17:00</td><td>Los seis números de la semana, contra el plan. Una hora, con agenda fija y decisiones anotadas — el mismo ritmo que Alpha le instala a sus clientes.</td><td class="n">60 min</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tiles">
+    <div class="tile"><div class="v">13</div><div class="l">Contactos nuevos por día</div></div>
+    <div class="tile"><div class="v">30</div><div class="l">Seguimientos por día</div></div>
+    <div class="tile"><div class="v">2,5</div><div class="l">Conversaciones nuevas por día</div></div>
+    <div class="tile"><div class="v">1</div><div class="l">Radiografía por día</div></div>
+    <div class="tile"><div class="v">1</div><div class="l">Pedido de referido por día</div></div>
+    <div class="tile hi"><div class="v">3 h</div><div class="l">Por socia, por día</div></div>
+  </div>
+
+  <div class="note accent"><strong>La única regla que hay que auditar.</strong> Ninguna oportunidad en el pipeline sin una próxima acción con fecha. Si el viernes hay una sola fila sin fecha, el sistema ya empezó a filtrar plata. Todo lo demás de este documento son recomendaciones; esto es la regla.</div>
+
+  <h4 style="margin-top:40px">Los seis números del viernes</h4>
+  <div class="tw">
+    <table>
+      <thead><tr><th>#</th><th>Número</th><th>Meta semanal</th><th>Qué diagnostica si falla</th></tr></thead>
+      <tbody>
+        <tr><td class="n">1</td><td class="k">Contactos nuevos</td><td class="n">65</td><td>Disciplina. Es el único número enteramente bajo control de Alpha: si falla, no falló el mercado.</td></tr>
+        <tr><td class="n">2</td><td class="k">Conversaciones calificadas abiertas</td><td class="n">12</td><td>Calidad del mensaje y calidad de la lista.</td></tr>
+        <tr><td class="n">3</td><td class="k">Radiografías agendadas</td><td class="n">5</td><td>La transición de conversación a reunión.</td></tr>
+        <tr><td class="n">4</td><td class="k">Radiografías realizadas</td><td class="n">4</td><td>Confirmación previa y calidad del agendamiento.</td></tr>
+        <tr><td class="n">5</td><td class="k">Propuestas presentadas</td><td class="n">2-3</td><td><strong>El número del mes.</strong> Mide si las Radiografías están cuantificando el problema.</td></tr>
+        <tr><td class="n">6</td><td class="k">Cierres y USD contratados</td><td class="n">0-1</td><td>Consecuencia de los cinco anteriores. Es el único que no se puede forzar.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small" style="margin-top:14px;color:var(--muted)">Alcance, seguidores, likes y engagement no están en esta lista, igual que en la fase 1 y por el mismo motivo: una consultora puede duplicar seguidores y no vender nada.</p>
+</section>
+
+<!-- ============ 15 ============ -->
+<section id="prioridades">
+  <div class="sec-head"><span class="sec-num">15</span><h2>Cinco cosas sí, cinco cosas no</h2></div>
+
+  <div class="dd">
+    <div class="panel">
+      <h4 style="color:var(--gain)">Sí o sí este mes</h4>
+      <ol class="yes">
+        <li><b>Cerrar el precio antes del día 3.</b> Sin precio no hay propuesta, y sin propuesta no hay cierre. Es la decisión que bloquea todo lo demás de este documento, y lleva dos horas de conversación entre las socias, no dos semanas.</li>
+        <li><b>Contactar los 120 de la base en los primeros diez días.</b> Es el único canal capaz de producir un cierre antes del día 20. Se agota, así que se usa entero y temprano.</li>
+        <li><b>Pedir veinte referidos con nombre y apellido.</b> No «si conocés a alguien, avisame». Sino «¿te parece que a [nombre] le puede servir? ¿Se lo comentás vos o le escribo yo de tu parte?».</li>
+        <li><b>Presentar cada propuesta en vivo.</b> Veinte minutos, y recién después el PDF. Mandarla por mail y esperar es la forma más común de perder un cierre que ya estaba ganado.</li>
+        <li><b>Conseguir el primer caso con números.</b> Aunque sea de un cliente actual y anónimo, aunque el número sea modesto. Es lo que destraba el mes 2, el mes 3 y todo el contenido de autoridad. Sigue siendo el mismo pedido pendiente desde la fase 1.</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h4 style="color:var(--hot)">No este mes</h4>
+      <ol class="no">
+        <li><b>No producir contenido nuevo.</b> Los ocho reels ya están escritos y guionados. Cada hora de producción adicional es una hora que no se prospecta, y el contenido no cierra clientes en treinta días.</li>
+        <li><b>No organizar un webinar, un desayuno ni una masterclass.</b> Entre 20 y 30 horas para llenar una sala que, en el mejor de los casos, produce reuniones en el mes 2. Va agendado para el mes que viene, con la base que se construya ahora.</li>
+        <li><b>No dar Radiografías a quien no califica.</b> Ni «por las dudas», ni «total ya está agendado». Cada una cuesta tres horas entre las dos socias y desplaza a un prospecto real.</li>
+        <li><b>No perseguir seguidores, alcance ni engagement.</b> Ninguno de esos números aparece en el tablero del viernes. Si sube, bien; si no sube y las propuestas están, el mes fue bueno igual.</li>
+        <li><b>No mandar precio por WhatsApp antes de la Radiografía.</b> Es exactamente el error que Alpha le señala a sus clientes en R1. Hacerlo destruye la credibilidad de todo el discurso, y el que solo quería el precio no era cliente.</li>
+      </ol>
+      <p class="small" style="margin-top:20px;color:var(--muted)">Y tres más que consumen semanas enteras sin producir un solo cliente: rediseñar la web, armar un lead magnet nuevo, y contratar publicidad a tráfico frío sin un caso real que mostrar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 16 ============ -->
+<section id="resumen">
+  <div class="sec-head"><span class="sec-num">16</span><h2>Las trece respuestas, juntas</h2></div>
+
+  <dl class="final">
+    <div class="final-row"><dt>1 · Cliente ideal</dt><dd>Servicios con ticket medio-alto y demanda entrante —estética y salud premium, clínicas, educación privada, inmobiliarias, turismo, estudios profesionales—, de $30 a $120 millones mensuales, 12 a 45 empleados, <strong>con inversión publicitaria activa</strong> y el dueño todavía decidiendo en lo comercial.</dd></div>
+    <div class="final-row"><dt>2 · Problema principal</dt><dd>Entra demanda todos los días y se pierde entre la consulta y la firma. Se convierte entre el 4% y el 8% y nadie lo mide, así que se compra más volumen para tapar un problema de conversión.</dd></div>
+    <div class="final-row"><dt>3 · Oferta</dt><dd><strong>Sistema Comercial 90.</strong> Noventa días, tres fases, doce reuniones. Duplicar la conversión del circuito sin aumentar la inversión en captación y dejar el sistema instalado. USD 7.500 en el tramo medio, 40/30/30.</dd></div>
+    <div class="final-row"><dt>4 · Mensaje central</dt><dd><strong>«No te falta demanda. Se te está yendo entre la consulta y la firma.»</strong> Y su versión operativa, la que abre conversaciones: <em>antes de comprar más consultas, mirá qué pasa con las que ya llegan.</em></dd></div>
+    <div class="final-row"><dt>5 · Canales prioritarios</dt><dd>Reactivación de base propia · referidos pedidos activamente · prospección directa por WhatsApp y LinkedIn · Instagram como superficie de conversión, no de descubrimiento.</dd></div>
+    <div class="final-row"><dt>6 · Captación</dt><dd>260 primeros contactos en 20 días: 120 de base, 140 en frío desde la Biblioteca de Anuncios de Meta, 20 pedidos de referido y 6 conversaciones de alianza. Cada mensaje en frío lleva un dato propio de esa empresa, casi siempre el tiempo de respuesta de su WhatsApp.</dd></div>
+    <div class="final-row"><dt>7 · Conversión</dt><dd>Cadencia de cinco toques en dieciocho días, con cambio de canal en el tercero y pregunta de descarte en el cuarto. Ocho rutas definidas desde redes, cada una con su microconversión. Ninguna termina en «contactanos».</dd></div>
+    <div class="final-row"><dt>8 · Contenido</dt><dd>Los ocho reels de la fase 1, publicados según el calendario ya definido. Treinta ideas mapeadas en cinco etapas del embudo para los meses siguientes. <strong>Cero producción nueva este mes.</strong></dd></div>
+    <div class="final-row"><dt>9 · Prospección</dt><dd>Siete guiones escritos: frío, tibio, inbound de contenido, referido, seguimiento sin respuesta, post-reunión y reactivación. Todos abren desde un problema real y ninguno pide una reunión en la primera línea.</dd></div>
+    <div class="final-row"><dt>10 · Reunión</dt><dd>Radiografía Comercial de 45 minutos en seis bloques: encuadre, diagnóstico, profundización, cuantificación, lectura Alpha y siguiente paso. La regla que la sostiene: el número del impacto lo dice el cliente, no Alpha.</dd></div>
+    <div class="final-row"><dt>11 · Plan</dt><dd>Semana 1 cargar el arma · semana 2 volumen de conversación · semana 3 reuniones y propuestas · semana 4 cierres y reactivación. Con regla de diagnóstico del embudo al día 15.</dd></div>
+    <div class="final-row"><dt>12 · KPIs</dt><dd>Seis números, revisados todos los viernes: contactos nuevos, conversaciones calificadas, Radiografías agendadas, Radiografías realizadas, <strong>propuestas presentadas</strong> y cierres. Alcance y seguidores no están en la lista.</dd></div>
+    <div class="final-row"><dt>13 · Objetivo</dt><dd><strong>3 cierres · USD 22.500 contratados · USD 7.500 de caja este mes · 8 oportunidades vivas traspasadas al mes 2.</strong> Piso aceptable: 2 cierres y el pipeline armado. Un mes con 9 propuestas presentadas y 1 solo cierre no es un mal mes: es un problema de presentación, y se arregla en el mes 2 con el mismo pipeline.</dd></div>
+  </dl>
+
+  <div class="note gain" style="margin-top:36px">
+    <p><strong>Lo primero, mañana.</strong> Sentarse las dos, dos horas, y cerrar tres cosas: cuánto sale el Sistema Comercial 90 en cada tramo, cuántos clientes pueden entregar en simultáneo, y quiénes son los 120 de la base. Nada del resto de este documento se puede ejecutar sin esas tres respuestas, y ninguna de las tres necesita información que Alpha no tenga ya.</p>
+  </div>
+</section>
+
+<footer>
+  <span>Alpha Consulting · Plan comercial de 30 días</span>
+  <span>Sobre el manual base y la estrategia de contenido fase 1</span>
+</footer>
+
+</div>
