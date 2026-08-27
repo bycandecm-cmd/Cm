@@ -1,0 +1,808 @@
+<title>La Factura Invisible</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+
+<style>
+:root{
+  --bg:#E9EBEF;
+  --surface:#FFFFFF;
+  --surface-2:#F2F3F7;
+  --sunk:#DDE0E7;
+  --ink:#12141A;
+  --ink-2:#343A47;
+  --muted:#6C7386;
+  --line:#CFD4DE;
+  --line-soft:#E2E5EC;
+  --blue:#27408B;
+  --blue-bg:#E4E8F5;
+  --red:#B23227;
+  --red-bg:#F7E7E4;
+  --green:#0D6650;
+  --green-bg:#E0EFE9;
+  --amber:#8A5A0B;
+  --amber-bg:#F6EEDC;
+  --shadow:0 1px 1px rgba(18,20,26,.04), 0 10px 28px -16px rgba(18,20,26,.30);
+  --f-d:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --f-b:"Newsreader",Georgia,"Times New Roman",serif;
+  --f-m:"IBM Plex Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0C0E13;--surface:#151922;--surface-2:#1B2029;--sunk:#0F131A;
+    --ink:#E8EBF1;--ink-2:#BAC0CC;--muted:#8A92A3;
+    --line:#2A303C;--line-soft:#20262F;
+    --blue:#93A9EC;--blue-bg:#1A2137;
+    --red:#F0897A;--red-bg:#2C1A17;
+    --green:#4FBF9C;--green-bg:#0F2620;
+    --amber:#DCA94F;--amber-bg:#2A2013;
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 34px -18px rgba(0,0,0,.85);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0C0E13;--surface:#151922;--surface-2:#1B2029;--sunk:#0F131A;
+  --ink:#E8EBF1;--ink-2:#BAC0CC;--muted:#8A92A3;
+  --line:#2A303C;--line-soft:#20262F;
+  --blue:#93A9EC;--blue-bg:#1A2137;
+  --red:#F0897A;--red-bg:#2C1A17;
+  --green:#4FBF9C;--green-bg:#0F2620;
+  --amber:#DCA94F;--amber-bg:#2A2013;
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 34px -18px rgba(0,0,0,.85);
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-b);font-size:17.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:900px;margin:0 auto;padding:0 22px 110px}
+p{margin:0 0 .95em}
+p:last-child{margin-bottom:0}
+strong{font-weight:600;color:var(--ink)}
+em{font-style:italic}
+a{color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:3px}
+
+h1,h2,h3,h4,.eyebrow,.tag,.secnum,.mono,.stat-n,.amt,th,.kw,.btn{font-family:var(--f-d)}
+h1{font-size:clamp(2.3rem,6.4vw,4.05rem);line-height:1.0;font-weight:800;letter-spacing:-.04em;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.45rem,3.6vw,2.05rem);line-height:1.08;font-weight:700;letter-spacing:-.03em;margin:0;text-wrap:balance}
+h3{font-size:1.16rem;line-height:1.22;font-weight:700;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h4{font-family:var(--f-m);font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.mono,.kw,.tag,.amt,.stat-n{font-family:var(--f-m)}
+.num{font-variant-numeric:tabular-nums}
+
+/* header */
+.masthead{padding:64px 0 0}
+.rule{height:1px;background:var(--line);border:0;margin:0}
+.eyebrow{font-family:var(--f-m);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:26px}
+.eyebrow b{color:var(--ink);font-weight:600}
+.lede{font-size:1.24rem;line-height:1.5;color:var(--ink-2);margin-top:22px;max-width:63ch}
+.lede b{color:var(--ink)}
+
+.statbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:34px 0 0}
+.stat{background:var(--surface);padding:14px 16px 15px}
+.stat-k{font-family:var(--f-m);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.stat-n{font-size:1.5rem;font-weight:700;letter-spacing:-.03em;margin-top:3px;font-variant-numeric:tabular-nums}
+
+/* index */
+.idx{margin:40px 0 0;border-top:1px solid var(--line);padding-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:2px 26px}
+.idx a{display:flex;gap:10px;text-decoration:none;color:var(--ink-2);padding:5px 0;font-size:.93rem;border-bottom:1px solid var(--line-soft)}
+.idx a:hover{color:var(--blue)}
+.idx span{font-family:var(--f-m);font-size:.72rem;color:var(--muted);padding-top:3px}
+
+/* sections */
+.sec{margin-top:78px;scroll-margin-top:20px}
+.sechead{display:flex;gap:16px;align-items:baseline;border-top:2px solid var(--ink);padding-top:14px;margin-bottom:8px}
+.secnum{font-family:var(--f-m);font-size:.74rem;font-weight:600;letter-spacing:.1em;color:var(--muted);padding-top:5px;flex:none}
+.sub{color:var(--muted);font-size:1.02rem;margin:10px 0 26px;max-width:62ch}
+
+/* cards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px 24px;box-shadow:var(--shadow)}
+.stack{display:flex;flex-direction:column;gap:16px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:16px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(212px,1fr));gap:14px}
+.card p{font-size:.99rem;color:var(--ink-2)}
+.card h3+p{margin-top:9px}
+
+.tag{display:inline-block;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;padding:4px 8px;border-radius:5px;background:var(--surface-2);color:var(--muted);border:1px solid var(--line-soft)}
+.t-red{background:var(--red-bg);color:var(--red);border-color:transparent}
+.t-blue{background:var(--blue-bg);color:var(--blue);border-color:transparent}
+.t-green{background:var(--green-bg);color:var(--green);border-color:transparent}
+.t-amber{background:var(--amber-bg);color:var(--amber);border-color:transparent}
+
+/* la factura */
+.doc{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden;position:relative}
+.doc-head{padding:20px 24px 16px;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.doc-title{font-family:var(--f-d);font-weight:800;font-size:1.28rem;letter-spacing:-.02em}
+.doc-meta{font-family:var(--f-m);font-size:.72rem;color:var(--muted);line-height:1.7;text-align:right}
+.doc-body{padding:6px 0 0}
+.doc-row{display:grid;grid-template-columns:1fr auto;gap:18px;padding:11px 24px;border-bottom:1px solid var(--line-soft);align-items:baseline}
+.doc-row .cpt{font-size:.98rem;color:var(--ink-2)}
+.doc-row .cpt b{display:block;font-family:var(--f-d);font-weight:700;font-size:1rem;color:var(--ink);letter-spacing:-.01em}
+.amt{font-variant-numeric:tabular-nums;font-size:1.02rem;font-weight:500;white-space:nowrap;color:var(--red)}
+.doc-total{display:grid;grid-template-columns:1fr auto;gap:18px;padding:16px 24px;background:var(--sunk);align-items:baseline;border-top:1px solid var(--line)}
+.doc-total .cpt{font-family:var(--f-d);font-weight:800;letter-spacing:-.02em;font-size:1.05rem}
+.doc-total .amt{font-size:1.7rem;font-weight:600;letter-spacing:-.02em}
+.doc-foot{padding:14px 24px 18px;font-family:var(--f-m);font-size:.76rem;color:var(--muted);line-height:1.65}
+.stamp{position:absolute;right:16px;bottom:56px;transform:rotate(-11deg);border:2.5px solid var(--red);color:var(--red);font-family:var(--f-m);font-weight:600;font-size:.74rem;letter-spacing:.14em;padding:6px 12px;border-radius:4px;opacity:.72;pointer-events:none}
+
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:11px;background:var(--surface);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;min-width:600px;font-size:.93rem}
+th{font-size:.64rem;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);font-weight:600;background:var(--surface-2);white-space:nowrap}
+td{padding:12px 14px;border-bottom:1px solid var(--line-soft);vertical-align:top;color:var(--ink-2)}
+tr:last-child td{border-bottom:0}
+td b{color:var(--ink);font-family:var(--f-d);font-weight:600;letter-spacing:-.01em}
+td.n{font-family:var(--f-m);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+
+/* callouts */
+.note{border-left:3px solid var(--blue);background:var(--blue-bg);padding:15px 18px;border-radius:0 10px 10px 0;font-size:.99rem;color:var(--ink-2)}
+.note b{color:var(--ink)}
+.warn{border-left:3px solid var(--red);background:var(--red-bg);padding:15px 18px;border-radius:0 10px 10px 0;font-size:.99rem;color:var(--ink-2)}
+.warn b{color:var(--ink)}
+
+/* guiones */
+.script{background:var(--sunk);border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-family:var(--f-m);font-size:.85rem;line-height:1.72;color:var(--ink-2);white-space:pre-wrap}
+.script b{color:var(--ink);font-weight:600}
+.hooks{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.hooks li{font-family:var(--f-b);font-size:1rem;color:var(--ink);padding-left:26px;position:relative;line-height:1.45}
+.hooks li::before{content:"❝";position:absolute;left:0;top:-2px;color:var(--muted);font-size:1.05rem}
+
+/* listas */
+ul.tick{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+ul.tick li{position:relative;padding-left:24px;font-size:.99rem;color:var(--ink-2)}
+ul.tick li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--blue)}
+ul.tick.no li::before{background:var(--red)}
+ul.tick.yes li::before{background:var(--green)}
+ul.tick li b{color:var(--ink)}
+
+.kw{display:inline-block;background:var(--ink);color:var(--surface);font-size:.72rem;font-weight:600;letter-spacing:.1em;padding:3px 9px;border-radius:4px}
+
+.foot{margin-top:80px;border-top:2px solid var(--ink);padding-top:18px;font-family:var(--f-m);font-size:.76rem;color:var(--muted);line-height:1.8}
+
+@media (max-width:620px){
+  body{font-size:16.5px}
+  .wrap{padding:0 16px 80px}
+  .doc-row,.doc-total,.doc-head,.doc-foot{padding-left:16px;padding-right:16px}
+  .stamp{right:10px;bottom:auto;top:14px;font-size:.62rem}
+  .sechead{gap:11px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+
+<header class="masthead">
+  <div class="eyebrow">
+    <b>Servicios para pymes</b><span>·</span><span>Estrategia de redes y pauta</span><span>·</span><span>Objetivo: high ticket</span>
+  </div>
+  <h1>Tu cliente paga todos los meses una factura que nadie le emitió.</h1>
+  <p class="lede">Esa es la idea. Todo lo que sigue —el contenido, los anuncios, el embudo, el guion de la llamada— existe para hacer una sola cosa: <b>convertir un costo invisible en un número que el dueño pueda ver</b>. Un dueño no compra servicios. Compra dejar de pagar esa factura.</p>
+
+  <div class="statbar">
+    <div class="stat"><div class="stat-k">Concepto</div><div class="stat-n">1</div></div>
+    <div class="stat"><div class="stat-k">Ángulos de pauta</div><div class="stat-n">5</div></div>
+    <div class="stat"><div class="stat-k">Piezas fase 1</div><div class="stat-n">18</div></div>
+    <div class="stat"><div class="stat-k">Escalones</div><div class="stat-n">3</div></div>
+    <div class="stat"><div class="stat-k">Plan</div><div class="stat-n">90 d</div></div>
+  </div>
+
+  <nav class="idx">
+    <a href="#s1"><span>01</span>Por qué hoy no vende</a>
+    <a href="#s2"><span>02</span>El concepto creativo</a>
+    <a href="#s3"><span>03</span>La oferta en tres escalones</a>
+    <a href="#s4"><span>04</span>A quién le hablamos</a>
+    <a href="#s5"><span>05</span>Los cinco ángulos</a>
+    <a href="#s6"><span>06</span>Los creativos, uno por uno</a>
+    <a href="#s7"><span>07</span>Contenido orgánico</a>
+    <a href="#s8"><span>08</span>La estructura de pauta</a>
+    <a href="#s9"><span>09</span>El camino del lead</a>
+    <a href="#s10"><span>10</span>La llamada de 45 minutos</a>
+    <a href="#s11"><span>11</span>Tablero y diagnóstico</a>
+    <a href="#s12"><span>12</span>Los 90 días</a>
+  </nav>
+</header>
+
+<section class="sec" id="s1">
+  <div class="sechead"><span class="secnum">01</span><h2>Por qué hoy no vende</h2></div>
+  <p class="sub">Cuando una marca de servicios B2B no factura, casi nunca es por falta de contenido. Es por una de estas cinco roturas. Conviene identificar cuál antes de grabar un solo video, porque cada una se arregla en un lugar distinto.</p>
+
+  <div class="stack">
+    <div class="card">
+      <span class="tag t-red">Rotura 01</span>
+      <h3 style="margin-top:10px">«Servicios para empresas» no es algo que se pueda comprar</h3>
+      <p>Ninguna pyme tiene una línea de presupuesto que diga «servicios». Tiene presupuesto para <b>un resultado con nombre, alcance y fecha</b>. Mientras la marca se presente por lo que hace —consultoría, procesos, acompañamiento— y no por el problema que saca de encima, el dueño no tiene dónde archivarla mentalmente, y lo que no se archiva no se recuerda cuando aparece el dolor.</p>
+    </div>
+
+    <div class="card">
+      <span class="tag t-red">Rotura 02</span>
+      <h3 style="margin-top:10px">El problema no está cuantificado, entonces no es urgente</h3>
+      <p>El dueño sabe que «podría estar mejor». Eso no mueve un peso. Un ticket alto solo se justifica contra un costo alto, y el costo del desorden es invisible por definición: no aparece en ningún estado de resultados, no tiene un rubro, nadie lo firma. <b>Hacer visible ese número es el trabajo central del contenido.</b> Sin eso, todo lo demás es simpatía.</p>
+    </div>
+
+    <div class="card">
+      <span class="tag t-red">Rotura 03</span>
+      <h3 style="margin-top:10px">El salto de «vi un video» a «reunión» es demasiado grande</h3>
+      <p>Entre mirar un reel y sentarse una hora con un consultor hay un abismo de compromiso. Casi nadie lo salta. Y la respuesta habitual —ofrecer la reunión gratis— empeora las cosas: <b>gratis no baja la barrera, la sube</b>, porque lo que el dueño está evaluando no es la plata, es el tiempo y la incomodidad de que le vendan. Falta un escalón intermedio que dé valor sin pedir una hora.</p>
+    </div>
+
+    <div class="card">
+      <span class="tag t-red">Rotura 04</span>
+      <h3 style="margin-top:10px">Entra de todo, entonces «los leads son malos»</h3>
+      <p>Sin un filtro explícito, el DM se llena de emprendedores unipersonales, estudiantes y curiosos. Se atienden a mano, consumen las horas que deberían ir a vender, y la conclusión errónea es que el canal no sirve. <b>El canal sirve; falta el filtro.</b> Y el filtro tiene que estar adentro del mecanismo, no en la cabeza de quien contesta.</p>
+    </div>
+
+    <div class="card">
+      <span class="tag t-red">Rotura 05</span>
+      <h3 style="margin-top:10px">No hay prueba, entonces la única comparación posible es el precio</h3>
+      <p>En high ticket, la evidencia reemplaza al argumento. Sin un caso con números —aunque sea anónimo y en rangos— el dueño no tiene con qué comparar más que el presupuesto, y ahí siempre hay alguien más barato. <b>Un solo caso real cambia el rendimiento de todo lo demás</b>: contenido, pauta y llamada al mismo tiempo.</p>
+    </div>
+  </div>
+
+  <div class="note" style="margin-top:20px"><b>Cómo saber cuál te está pasando.</b> Si el contenido tiene buen alcance y nadie escribe → rotura 01 o 03. Si escriben pero no califican → rotura 04. Si califican, tienen la reunión y desaparecen → rotura 02. Si llegan a propuesta y se caen por precio → rotura 05. Casi nunca es una sola: pero hay un orden para arreglarlas, y es el de arriba.</div>
+</section>
+
+<section class="sec" id="s2">
+  <div class="sechead"><span class="secnum">02</span><h2>El concepto creativo</h2></div>
+  <p class="sub">Una plataforma creativa no es un eslogan: es un mecanismo que genera anuncios, contenido, oferta y conversación de venta desde una misma idea. Esta es la que propongo.</p>
+
+  <div class="card" style="margin-bottom:20px">
+    <h4>La idea</h4>
+    <h3 style="font-size:1.55rem">La Factura Invisible</h3>
+    <p style="margin-top:12px">Toda empresa desordenada emite todos los meses una factura que nadie escribe y que se paga igual. No llega por mail, no la firma nadie, no tiene CUIT. Se paga en consultas que nadie siguió, en descuentos que hubo que dar para cerrar, en horas del dueño resolviendo cosas que no le corresponden, en reprocesos. <b>Nuestro trabajo es emitírsela.</b></p>
+    <p>El concepto funciona porque hace las cinco cosas que necesitábamos a la vez: nombra el problema, lo cuantifica, es visualmente propietario, se convierte en un activo descargable, y le da a la llamada de venta un punto de partida que no es «contame de tu empresa».</p>
+  </div>
+
+  <div class="doc">
+    <div class="doc-head">
+      <div>
+        <div class="doc-title">Factura Invisible</div>
+        <div class="mono" style="font-size:.74rem;color:var(--muted);margin-top:4px">Distribuidora · 24 empleados · Factura $68.000.000 / mes</div>
+      </div>
+      <div class="doc-meta">Período: mensual<br>Emisor: ninguno<br>Estado: pagada</div>
+    </div>
+    <div class="doc-body">
+      <div class="doc-row">
+        <div class="cpt"><b>Consultas sin seguimiento</b>41 personas escribieron y nadie volvió a hablarles. Al 18% de cierre habitual, son 7,4 ventas perdidas.</div>
+        <div class="amt num">$ 6.270.000</div>
+      </div>
+      <div class="doc-row">
+        <div class="cpt"><b>Descuentos para poder cerrar</b>22 ventas cerradas con 9% promedio de descuento porque el equipo no sabe sostener precio.</div>
+        <div class="amt num">$ 1.680.000</div>
+      </div>
+      <div class="doc-row">
+        <div class="cpt"><b>Horas del dueño en decisiones ajenas</b>58 horas mensuales aprobando cosas que otro debería aprobar, valuadas a costo de oportunidad.</div>
+        <div class="amt num">$ 1.280.000</div>
+      </div>
+      <div class="doc-row">
+        <div class="cpt"><b>Reprocesos y errores de coordinación</b>Pedidos mal cargados, entregas rehechas, tareas duplicadas entre dos áreas.</div>
+        <div class="amt num">$ 740.000</div>
+      </div>
+    </div>
+    <div class="doc-total">
+      <div class="cpt">Total del mes</div>
+      <div class="amt num">$ 9.970.000</div>
+    </div>
+    <div class="doc-foot">Equivale al 14,7% de la facturación mensual · $ 119.640.000 al año<br>Nadie la emitió. Se pagó igual.</div>
+    <div class="stamp">Impaga · Nunca</div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card">
+      <h4>Por qué este concepto vende ticket alto</h4>
+      <p>Porque instala el precio antes de nombrarlo. Cuando el dueño ve $9.970.000 por mes, un programa de varios millones deja de ser «caro» y pasa a ser <b>más barato que un solo mes del problema</b>. Esa comparación es la que hace comprable un servicio de alto valor, y el contenido la hace por vos antes de la primera reunión.</p>
+    </div>
+    <div class="card">
+      <h4>Por qué es del cliente y no de la categoría</h4>
+      <p>Cualquiera puede decir «ordenamos tu empresa». Nadie más está emitiendo facturas. El artefacto —el documento con renglones, total y sello— es <b>reconocible en tres segundos en un feed</b>, se sostiene en estático, en video, en carrusel y en anuncio, y se puede repetir doce meses sin agotarse porque cada renglón es una campaña distinta.</p>
+    </div>
+  </div>
+
+  <div class="warn" style="margin-top:16px"><b>Lo que descarté, y por qué.</b> «Tips de gestión para pymes» genera guardados y cero conversaciones: educa al que no compra. «Casos de éxito» sin números todavía no se puede sostener. Y el formato consultor-hablando-a-cámara-sobre-liderazgo compite contra miles de cuentas iguales y no deja nada propio. La Factura no explica: acusa un número. Eso es lo que abre un DM.</div>
+</section>
+
+<section class="sec" id="s3">
+  <div class="sechead"><span class="secnum">03</span><h2>La oferta en tres escalones</h2></div>
+  <p class="sub">El error más caro es tener un solo escalón —la reunión— y esperar que la gente salte. Estos tres bajan la barrera sin bajar el precio, y cada uno califica más que el anterior.</p>
+
+  <div class="stack">
+    <div class="card">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="tag t-blue">Escalón 1 · Sin fricción</span><span class="kw">FACTURA</span></div>
+      <h3 style="margin-top:12px">Calculadora de la Factura Invisible</h3>
+      <p>Una página con seis preguntas que devuelve, en pantalla y al instante, la factura invisible de esa empresa con sus propios números. Tarda cuatro minutos. No pide reunión, no pide llamada, no dice «gratis»: da un resultado.</p>
+      <p><b>Las seis preguntas hacen doble trabajo</b> —calculan y califican al mismo tiempo: facturación mensual aproximada (rangos), consultas o presupuestos por mes, porcentaje que cierra, personas en el área comercial, horas semanales del dueño resolviendo temas operativos, y rol de quien completa. Con eso ya sabés si califica antes de hablarle.</p>
+      <p style="margin-top:10px"><b>Por qué esto y no un PDF.</b> Un ebook lo descarga cualquiera y no dice nada de quien lo bajó. La calculadora obliga a entregar los números que definen si es cliente, y lo hace a cambio de algo que el dueño quiere de verdad: su número.</p>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="tag t-amber">Escalón 2 · Compromiso medio</span><span class="kw">AUDITORÍA</span></div>
+      <h3 style="margin-top:12px">Auditoría de Fuga · 90 minutos · 6 por mes</h3>
+      <p>Es la reunión, pero con nombre, duración, entregable y cupo. Se sale de ahí con un documento de una página: los tres renglones más caros de su factura, ordenados por cuánto se recupera y en cuánto tiempo. <b>Nunca se la llama «gratuita»</b> —se la llama «sin costo para empresas que califican», que comunica exactamente lo contrario.</p>
+      <p>El cupo tiene que ser real. Seis por mes es sostenible para un equipo chico y es un número que se puede decir en público sin mentir.</p>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="tag t-green">Escalón 3 · High ticket</span></div>
+      <h3 style="margin-top:12px">El programa de 90 días</h3>
+      <p>Un solo programa con nombre, no un menú de nueve servicios. Un menú obliga al cliente a elegir y el que duda no compra. El alcance se define en la auditoría, pero <b>el envase es siempre el mismo</b>: 90 días, tres entregables concretos, una reunión semanal, y un número objetivo acordado al inicio.</p>
+      <p><b>El precio se ancla contra la factura, no contra el mercado.</b> «El programa cuesta menos que dos meses de lo que ya estás pagando sin verlo» es una frase que se puede decir con la factura del cliente sobre la mesa. Sin esa factura, es una frase de vendedor.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="s4">
+  <div class="sechead"><span class="secnum">04</span><h2>A quién le hablamos</h2></div>
+  <p class="sub">Un piso explícito no se publica nunca, pero decide todo: a quién se le escribe, qué se segmenta en pauta y qué se descarta sin culpa.</p>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>Criterio</th><th>Piso</th><th>Por qué importa</th></tr></thead>
+      <tbody>
+        <tr><td><b>Facturación</b></td><td class="n">≥ USD 15.000 / mes</td><td>Debajo de ese piso, un programa de alto ticket es un porcentaje impagable de la facturación. No es que no lo necesiten: es que no lo pueden comprar.</td></tr>
+        <tr><td><b>Equipo</b></td><td class="n">≥ 8 personas</td><td>Sin equipo no hay procesos que ordenar. El problema del unipersonal es otro y no se resuelve con esto.</td></tr>
+        <tr><td><b>Demanda</b></td><td class="n">≥ 40 consultas / mes</td><td>Es la condición para que la fuga sea grande. Con 5 consultas mensuales, el renglón más caro de la factura no existe.</td></tr>
+        <tr><td><b>Interlocutor</b></td><td>Dueño, socio o director</td><td>Un gerente medio no firma un contrato así. Si el que consulta no decide, la venta se muere en el reenvío.</td></tr>
+        <tr><td><b>Evento disparador</b></td><td>Deseable, no obligatorio</td><td>Cayó la conversión, renunció el mejor vendedor, entra la segunda generación, se abre una sucursal. Multiplica la tasa de cierre por tres.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="g2" style="margin-top:18px">
+    <div class="card">
+      <h4>El perfil que compra más rápido</h4>
+      <p><b>La empresa con equipo comercial que no rinde.</b> Ya invierte en captación, ya tiene volumen, y su dolor se convierte en pesos durante la primera conversación. Es el único perfil que se identifica desde afuera sin conocer a nadie: si pauta, si busca vendedores, si tiene showroom o equipo visible, califica.</p>
+    </div>
+    <div class="card">
+      <h4>El perfil de mayor ticket, pero lento</h4>
+      <p><b>La empresa familiar que creció sin profesionalizar.</b> Ticket más alto y ciclo de seis a doce semanas, porque la decisión es existencial. Se trabaja cuando aparece, pero no se organiza la pauta alrededor de él: fundiría el presupuesto esperando cierres que llegan en el trimestre siguiente.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="s5">
+  <div class="sechead"><span class="secnum">05</span><h2>Los cinco ángulos</h2></div>
+  <p class="sub">Cada renglón de la factura es un ángulo de pauta. Se testean los cinco en paralelo con el mismo presupuesto, y a los siete días el mercado decide cuál escala. No se elige de antemano: se elige con datos.</p>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>#</th><th>Ángulo</th><th>Dolor que activa</th><th>Formato base</th><th>Escalón al que lleva</th></tr></thead>
+      <tbody>
+        <tr><td class="n">A1</td><td><b>La factura completa</b></td><td>«No sé por qué gano menos si vendo lo mismo»</td><td>Video 35" + estático del documento</td><td>Calculadora</td></tr>
+        <tr><td class="n">A2</td><td><b>Las 41 consultas</b></td><td>«Entran consultas y no cerramos»</td><td>Video 30" primera persona</td><td>Calculadora</td></tr>
+        <tr><td class="n">A3</td><td><b>El descuento como síntoma</b></td><td>«Tenemos que bajar precio para competir»</td><td>Carrusel 5 placas</td><td>Calculadora</td></tr>
+        <tr><td class="n">A4</td><td><b>Las 58 horas del dueño</b></td><td>«Trabajo más que nunca y no avanzo»</td><td>Video 45" a cámara</td><td>Auditoría (directo)</td></tr>
+        <tr><td class="n">A5</td><td><b>El que se va con el método</b></td><td>«Todo depende de una persona»</td><td>Video 30" + estático</td><td>Auditoría (directo)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note" style="margin-top:18px"><b>Regla de oro del testeo.</b> Un ángulo es una <em>tesis sobre el dolor</em>, no una variación estética. Cambiar el color del fondo no es un test. Los cinco de arriba son cinco hipótesis distintas sobre qué le duele lo suficiente a un dueño como para dejar sus números en un formulario. Por eso se testean ángulos primero, y recién después, dentro del ganador, se testean hooks.</div>
+</section>
+
+<section class="sec" id="s6">
+  <div class="sechead"><span class="secnum">06</span><h2>Los creativos, uno por uno</h2></div>
+  <p class="sub">Listos para producir. Cada uno tiene tres hooks porque el hook es lo primero que se agota: cuando el CPL sube un 40% sin que cambie nada más, se rota el hook y se deja el resto intacto.</p>
+
+  <div class="stack">
+
+    <div class="card">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="tag t-blue">A1</span><span class="tag">Video 35" · Frío</span><span class="tag">Anuncio principal</span></div>
+      <h3 style="margin-top:12px">La factura completa</h3>
+      <p><b>A quién.</b> Dueño de empresa consolidada que siente que el resultado no acompaña al esfuerzo, sin poder señalar dónde se pierde.</p>
+      <h4 style="margin-top:16px">Hooks</h4>
+      <ul class="hooks">
+        <li>Tu empresa emite una factura por mes que vos nunca firmaste.</li>
+        <li>Facturás 68 millones y se te van 10 sin que aparezcan en ningún lado.</li>
+        <li>No es el mercado. Es una factura que estás pagando hace años y no ves.</li>
+      </ul>
+      <h4 style="margin-top:16px">Guion</h4>
+      <div class="script"><b>0–3"</b>  Hook, a cámara, sin música, sin intro de marca.
+<b>3–10"</b>  «No aparece en el balance, no la firma nadie, no tiene CUIT. Pero se paga todos los meses.»
+<b>10–24"</b>  Aparece el documento en pantalla y se van escribiendo los renglones, uno por uno, con el número a la derecha. Voz en off enumerando.
+<b>24–30"</b>  El total aparece de golpe. Silencio de un segundo. «Nueve millones novecientos setenta mil. Por mes.»
+<b>30–35"</b>  <b>CTA:</b> «Si querés ver la tuya, escribime FACTURA y te paso la calculadora. Cuatro minutos, con tus números.»</div>
+      <p style="margin-top:14px"><b>Señal de éxito.</b> Retención al segundo 3 por encima del 70% y CTR de salida por encima del 1,2%. Si retiene y no clickea, el problema es el CTA, no el hook.</p>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="tag t-blue">A2</span><span class="tag">Video 30" · Frío</span></div>
+      <h3 style="margin-top:12px">Las 41 consultas</h3>
+      <p><b>A quién.</b> Dueño que ya invierte en marketing y cree que el problema es la calidad de los contactos.</p>
+      <h4 style="margin-top:16px">Hooks</h4>
+      <ul class="hooks">
+        <li>Cuarenta y una personas te escribieron este mes y nadie les volvió a hablar.</li>
+        <li>No te faltan consultas. Te sobran consultas que nadie sigue.</li>
+        <li>Antes de gastar un peso más en publicidad, contá cuántos de los que te escribieron el mes pasado recibieron un segundo mensaje.</li>
+      </ul>
+      <h4 style="margin-top:16px">Guion</h4>
+      <div class="script"><b>0–4"</b>  Hook sobre una escena concreta: un teléfono con conversaciones sin responder.
+<b>4–12"</b>  «Le pasa a casi toda empresa que crece: el que atiende también entrega, también cobra, también apaga incendios. La consulta no se pierde por mala: se enfría.»
+<b>12–22"</b>  La cuenta en pantalla: 41 consultas × 18% de cierre × ticket promedio = el número. Se muestra la multiplicación, no el resultado solo.
+<b>22–26"</b>  «Eso no es un problema de marketing. Es un renglón de tu factura invisible.»
+<b>26–30"</b>  <b>CTA:</b> «Escribime FACTURA y calculás el tuyo en cuatro minutos.»</div>
+      <p style="margin-top:14px"><b>Señal de éxito.</b> Es el ángulo con más probabilidad de ganar en pauta, porque el dolor ya está reconocido y el costo es aritmética simple. Si este pierde contra los otros cuatro, revisá la segmentación antes que el creativo.</p>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="tag t-blue">A3</span><span class="tag">Carrusel 5 placas · Frío</span></div>
+      <h3 style="margin-top:12px">El descuento como síntoma</h3>
+      <p><b>A quién.</b> Dueño con margen erosionado que cree que compite en un mercado de precio.</p>
+      <h4 style="margin-top:16px">Hooks (placa 1)</h4>
+      <ul class="hooks">
+        <li>Si tu equipo necesita descontar para cerrar, no está vendiendo: está negociando en tu contra.</li>
+        <li>Nueve por ciento de descuento promedio. Ese es tu margen, no tu estrategia comercial.</li>
+        <li>El cliente no te pide descuento porque sos caro. Te lo pide porque no entendió por qué valés más.</li>
+      </ul>
+      <h4 style="margin-top:16px">Placas</h4>
+      <div class="script"><b>01</b>  Hook, tipografía grande, fondo plano.
+<b>02</b>  «Un vendedor sin proceso tiene una sola herramienta para cerrar: el precio.»
+<b>03</b>  La cuenta: 22 ventas × 9% × ticket = $1.680.000 por mes. Con el formato del renglón de la factura.
+<b>04</b>  «Y es el renglón más silencioso de todos, porque la venta se cerró. Nadie audita una venta que salió bien.»
+<b>05</b>  <b>CTA:</b> «Calculá cuánto te cuesta el tuyo → escribí FACTURA»</div>
+      <p style="margin-top:14px"><b>Señal de éxito.</b> Guardados altos. Es el ángulo más compartido internamente entre socios: se manda por WhatsApp al otro dueño. Miralo en «compartidos», no en «me gusta».</p>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="tag t-amber">A4</span><span class="tag">Video 45" · Frío / Retargeting</span></div>
+      <h3 style="margin-top:12px">Las 58 horas del dueño</h3>
+      <p><b>A quién.</b> El dueño que es el cuello de botella y todavía lo interpreta como compromiso.</p>
+      <h4 style="margin-top:16px">Hooks</h4>
+      <ul class="hooks">
+        <li>Si tu empresa se frena cuando te vas tres días, no tenés una empresa: tenés un puesto de trabajo muy caro.</li>
+        <li>Cincuenta y ocho horas por mes aprobando cosas que no deberías estar aprobando.</li>
+        <li>La pregunta no es cuánto trabajás. Es cuánto de lo que hacés lo podría hacer otro si supiera con qué criterio.</li>
+      </ul>
+      <h4 style="margin-top:16px">Guion</h4>
+      <div class="script"><b>0–5"</b>  Hook a cámara. Tono bajo, sin energía de coach.
+<b>5–18"</b>  «No es falta de gente. Es que nadie sabe hasta dónde puede decidir sin preguntarte. Y como nadie lo sabe, todo vuelve.»
+<b>18–32"</b>  El costo: 58 horas mensuales × costo de oportunidad. Y el costo real, que no es plata: «la empresa crece al ritmo en que vos contestás mensajes».
+<b>32–40"</b>  «Se resuelve en semanas, no en años. Pero hay que escribir criterios, no contratar más gente.»
+<b>40–45"</b>  <b>CTA:</b> «Hacemos seis Auditorías de Fuga por mes. Si querés una, escribime AUDITORÍA.»</div>
+      <p style="margin-top:14px"><b>Señal de éxito.</b> Es el ángulo que va directo al escalón 2 porque el dolor es identitario y el que lo siente ya quiere hablar. Menos volumen de leads, mucho mejor tasa de agenda.</p>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="tag t-amber">A5</span><span class="tag">Video 30" · Retargeting</span></div>
+      <h3 style="margin-top:12px">El que se va con el método</h3>
+      <p><b>A quién.</b> Empresa donde una sola persona sostiene una parte grande de la facturación.</p>
+      <h4 style="margin-top:16px">Hooks</h4>
+      <ul class="hooks">
+        <li>El día que renuncie tu mejor vendedor, se va con el método adentro de la cabeza.</li>
+        <li>¿Qué porcentaje de tu facturación depende de una sola persona? Si tardás en contestar, ya sabés la respuesta.</li>
+        <li>No tenés un proceso comercial. Tenés a Marcelo.</li>
+      </ul>
+      <h4 style="margin-top:16px">Guion</h4>
+      <div class="script"><b>0–4"</b>  Hook seco, sin música.
+<b>4–14"</b>  «Y no es su culpa. Nadie le pidió nunca que escribiera lo que hace. Nadie escuchó una de sus llamadas para entender por qué él cierra y el resto no.»
+<b>14–24"</b>  «El riesgo no es que se vaya. Es que mientras esté, el resto del equipo nunca va a aprender, porque no hay nada que aprender: hay alguien que lo hace bien.»
+<b>24–30"</b>  <b>CTA:</b> «Documentar eso lleva tres semanas. Escribime AUDITORÍA y te muestro cómo.»</div>
+      <p style="margin-top:14px"><b>Señal de éxito.</b> Bajo volumen, altísima intención. Reservalo para retargeting: en frío no rinde porque el dolor solo se reconoce cuando ya pasó algo.</p>
+    </div>
+
+  </div>
+
+  <div class="warn" style="margin-top:20px"><b>Producción: la regla que más plata ahorra.</b> Nada de producción cara antes de tener un ganador. Los cinco se graban con teléfono, luz de ventana y micrófono de solapa, en una sola jornada. La calidad de imagen no mueve el CPL en B2B; el hook sí. Recién cuando un ángulo demuestre que convierte se lo vuelve a grabar bien, y esa versión suele rendir un poco menos —conviene saberlo de antemano y no matar la versión casera.</div>
+</section>
+
+<section class="sec" id="s7">
+  <div class="sechead"><span class="secnum">07</span><h2>Contenido orgánico</h2></div>
+  <p class="sub">La pauta compra atención; el orgánico compra confianza. Sin lo segundo, lo primero se vuelve carísimo, porque el que hace clic entra a un perfil que no le confirma nada. Tres tipos de contenido, cada uno con un trabajo y una métrica distinta.</p>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>Tipo</th><th>Trabajo</th><th>Proporción</th><th>Formato</th><th>Métrica que importa</th></tr></thead>
+      <tbody>
+        <tr><td><b>Espejo</b></td><td>Que se reconozca. Escenas específicas de su semana, sin diagnóstico ni consejo.</td><td class="n">40%</td><td>Reel 20–30", estático de frase</td><td>Retención · Compartidos</td></tr>
+        <tr><td><b>Número</b></td><td>Que le ponga precio al problema. Es el que produce DMs.</td><td class="n">35%</td><td>Reel con cuenta en pantalla, carrusel de factura</td><td>Guardados · DMs</td></tr>
+        <tr><td><b>Prueba</b></td><td>Que crea que se puede resolver, y que ustedes lo resolvieron antes.</td><td class="n">25%</td><td>Caso anónimo, proceso, tablero real, testimonio</td><td>Tasa de agenda · Cierre</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card">
+      <h4>El perfil es una página de venta</h4>
+      <ul class="tick">
+        <li><b>Bio:</b> a quién, qué problema, qué resultado. «Ordenamos la máquina comercial de pymes que ya venden. 90 días. Sin contratar más gente.» Nada de «apasionados por».</li>
+        <li><b>Destacadas, cuatro:</b> La Factura Invisible · Casos · Cómo trabajamos · Quiénes somos. En ese orden.</li>
+        <li><b>Link:</b> va directo a la calculadora. No a un árbol de enlaces, no a un calendario abierto. Un solo destino.</li>
+        <li><b>Primeras nueve piezas:</b> tres espejo, tres número, tres prueba. Es lo que ve alguien que llega desde un anuncio, y decide si escribe.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Prueba cuando todavía no hay casos con números</h4>
+      <p>Es el bloqueo más común y tiene salida. Cinco formatos que construyen evidencia sin necesitar un cliente que autorice cifras:</p>
+      <ul class="tick yes">
+        <li><b>El caso en rangos anónimos.</b> «Una distribuidora de 22 empleados, primer trimestre: la conversión pasó de 14% a 21%.» Sin nombre, sin logo.</li>
+        <li><b>El número del proceso, no del resultado.</b> «Escuchamos 40 llamadas de venta este mes. En 31 se mandó precio en los primeros cuatro minutos.»</li>
+        <li><b>El testimonio de mitad de camino.</b> No hace falta terminar el programa para que un cliente diga qué cambió en la semana tres.</li>
+        <li><b>La auditoría en vivo.</b> Sobre una empresa compuesta y declarada como tal. Muestra criterio, que es lo que se está comprando.</li>
+        <li><b>Lo que vimos este mes.</b> Un resumen mensual de patrones observados en las auditorías. Es prueba de volumen sin exponer a nadie.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h4>Reparto por canal</h4>
+    <div class="g3" style="margin-top:6px">
+      <div>
+        <h3 style="font-size:1rem">Instagram</h3>
+        <p style="font-size:.94rem;margin-top:6px">Identificación y disparo del DM. 3 piezas por semana + historias diarias. Es donde vive la palabra clave, no donde se cierra nada.</p>
+      </div>
+      <div>
+        <h3 style="font-size:1rem">LinkedIn</h3>
+        <p style="font-size:.94rem;margin-top:6px">Es donde está el decisor con la cabeza en el trabajo. Perfil personal, nunca página de empresa: distribuye diez veces más. 2 posteos de texto por semana, más comentarios en publicaciones de dueños del rubro.</p>
+      </div>
+      <div>
+        <h3 style="font-size:1rem">WhatsApp</h3>
+        <p style="font-size:.94rem;margin-top:6px">El canal olvidado con la audiencia más tibia que existe. Estados con el renglón del día y el link a la calculadora. Cero costo, contactos que ya te conocen.</p>
+      </div>
+    </div>
+    <p style="margin-top:14px"><b>Lo que no hacemos en los primeros 90 días:</b> TikTok, X, blog con SEO, podcast, YouTube largo. Todos pueden funcionar. Ninguno funciona cuando lo maneja un equipo que todavía no tiene el primer canal convirtiendo.</p>
+  </div>
+</section>
+
+<section class="sec" id="s8">
+  <div class="sechead"><span class="secnum">08</span><h2>La estructura de pauta</h2></div>
+  <p class="sub">Tres campañas, en este orden de encendido. El error clásico es arrancar por tráfico frío hacia la reunión: es el camino más caro para descubrir que la oferta no estaba lista.</p>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>Campaña</th><th>Objetivo</th><th>Público</th><th>Creativos</th><th>% del presupuesto</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>C1 · Fuga fría</b></td>
+          <td>Conversión (lead en la calculadora)</td>
+          <td>Amplio con exclusiones + intereses de dueños/administradores de empresa. Advantage+ con la lista de clientes cargada.</td>
+          <td>A1, A2, A3 · un conjunto por ángulo</td>
+          <td class="n">60%</td>
+        </tr>
+        <tr>
+          <td><b>C2 · Retargeting caliente</b></td>
+          <td>Conversión (agenda de auditoría)</td>
+          <td>Vio 50%+ de cualquier video (90 d) · Visitó la calculadora sin completar (30 d) · Interactuó con el perfil (90 d)</td>
+          <td>A4, A5 + prueba social + una pieza de objeciones</td>
+          <td class="n">30%</td>
+        </tr>
+        <tr>
+          <td><b>C3 · Llenado de audiencia</b></td>
+          <td>Reproducciones de video</td>
+          <td>Amplio, sin restricciones. Solo para alimentar los públicos de C2.</td>
+          <td>Las dos mejores piezas orgánicas del mes</td>
+          <td class="n">10%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card">
+      <h4>Cómo se testea</h4>
+      <ul class="tick">
+        <li><b>Semana 1–2:</b> cinco ángulos, mismo presupuesto por conjunto, sin tocar nada. Tocar una campaña antes de las 72 horas es la forma más común de nunca aprender.</li>
+        <li><b>Corte:</b> se mata un ángulo cuando gastó tres veces el CPL objetivo sin un solo lead, o cuando su CTR de salida está por debajo del 0,8%.</li>
+        <li><b>Semana 3:</b> el ganador se abre en tres hooks. Recién ahí se testea creatividad fina.</li>
+        <li><b>Semana 4:</b> se sube presupuesto de a 20% cada 48 horas sobre el conjunto ganador. Duplicar de golpe reinicia el aprendizaje y sube el costo.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Números de referencia</h4>
+      <p style="font-size:.94rem">Rangos para B2B pyme en Argentina, para tener con qué comparar la primera semana. <b>Son referencias, no promesas</b>: hay que reemplazarlas por los datos propios apenas existan.</p>
+      <ul class="tick">
+        <li><b>Costo por lead de calculadora:</b> USD 3 a 9.</li>
+        <li><b>Leads que califican:</b> 25% a 40% si el formulario está bien armado.</li>
+        <li><b>Calificados que agendan:</b> 30% a 45% con seguimiento en 24 h.</li>
+        <li><b>Costo por auditoría realizada:</b> USD 45 a 130.</li>
+        <li><b>Auditorías que cierran:</b> 20% a 35%.</li>
+      </ul>
+      <p style="margin-top:12px;font-size:.94rem">Con esos rangos, <b>un cliente cuesta entre USD 250 y USD 900 de pauta</b>. Contra un ticket de alto valor, el negocio cierra con margen aun en el peor escenario. Si no cierra, el problema no es la pauta: es el ticket.</p>
+    </div>
+  </div>
+
+  <div class="warn" style="margin-top:16px"><b>Presupuesto mínimo real.</b> Debajo de USD 25 por día no hay aprendizaje posible: cinco conjuntos necesitan datos suficientes para diferenciarse, y con menos presupuesto lo único que se compra es ruido. Si hoy no hay USD 750 mensuales para pauta, la decisión correcta es no pautar todavía y usar esos creativos en orgánico y en prospección directa hasta que haya.</div>
+</section>
+
+<section class="sec" id="s9">
+  <div class="sechead"><span class="secnum">09</span><h2>El camino del lead</h2></div>
+  <p class="sub">Desde el clic hasta la reunión agendada. Cada paso tiene una sola función y un plazo. Lo que rompe este camino casi siempre es el tiempo de respuesta, no el mensaje.</p>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>Paso</th><th>Qué pasa</th><th>Plazo</th><th>Qué se decide</th></tr></thead>
+      <tbody>
+        <tr><td><b>1 · Clic</b></td><td>Llega a la calculadora desde anuncio, bio o DM.</td><td class="n">—</td><td>Nada todavía.</td></tr>
+        <tr><td><b>2 · Seis preguntas</b></td><td>Completa. Ve su factura en pantalla, al instante.</td><td class="n">4 min</td><td>El sistema ya sabe si califica.</td></tr>
+        <tr><td><b>3 · Bifurcación</b></td><td>Califica → se le ofrece la Auditoría en la misma pantalla. No califica → recibe el informe y entra a la lista de contenido, sin llamada.</td><td class="n">Inmediato</td><td>Se protege la agenda. Esto es el filtro.</td></tr>
+        <tr><td><b>4 · Primer contacto humano</b></td><td>Mensaje de WhatsApp de una persona, con el número de esa empresa adentro del mensaje.</td><td class="n">&lt; 2 h</td><td>Es el paso de mayor caída de todo el embudo.</td></tr>
+        <tr><td><b>5 · Agenda</b></td><td>Se propone día y horario concreto, no un link de calendario.</td><td class="n">&lt; 24 h</td><td>Auditoría confirmada.</td></tr>
+        <tr><td><b>6 · Confirmación</b></td><td>Recordatorio 24 h antes y 2 h antes, con qué traer.</td><td class="n">—</td><td>Sube la asistencia del 55% al 80%.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <h4>El primer mensaje, que es el que más rinde</h4>
+    <div class="script">Hola [nombre], soy [X] de [marca]. Vi que calculaste tu factura invisible y te dio <b>$9.9 millones por mes</b>, y el renglón más grande fue el de consultas sin seguimiento.
+
+Ese renglón suele ser el más rápido de recuperar: no requiere invertir más en publicidad, requiere que alguien se haga cargo de los que ya escribieron.
+
+Hacemos seis Auditorías de Fuga por mes. Son 90 minutos y salís con las tres prioridades ordenadas por cuánto recuperás y en cuánto tiempo.
+
+¿Te sirve el <b>jueves 11 a las 10</b>, o preferís la semana que viene?</div>
+    <p style="margin-top:14px"><b>Por qué funciona.</b> Usa el número de él, no el de ustedes. Nombra su renglón más caro, lo que prueba que alguien miró. Da la oferta con formato y cupo. Y cierra con dos opciones concretas en vez de un link, que es lo que multiplica la tasa de respuesta. <b>Ningún «¿cómo estás?», ninguna presentación de la empresa, ningún PDF adjunto.</b></p>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h4>El que no califica</h4>
+    <div class="script">Gracias [nombre]. Te dejo tu informe completo.
+
+Con el tamaño que tenés hoy, meterte en un programa como el nuestro sería gastar de más: lo que tenés adelante se resuelve con orden propio antes que con acompañamiento externo.
+
+Te dejo los dos primeros pasos que le sirven a cualquier empresa en tu etapa: [1] y [2].
+
+Cuando pases las [X] consultas mensuales, escribime y lo miramos en serio.</div>
+    <p style="margin-top:14px">Este mensaje parece un costo y es una inversión. El que recibe una respuesta honesta que le dice «no me compres todavía» vuelve, y mientras tanto recomienda. <b>Es la fuente de referidos más subestimada que existe.</b></p>
+  </div>
+</section>
+
+<section class="sec" id="s10">
+  <div class="sechead"><span class="secnum">10</span><h2>La llamada de 45 minutos</h2></div>
+  <p class="sub">La Auditoría de Fuga dura 90 minutos, pero la venta se define en los primeros 45. Cinco bloques, en este orden. El orden importa más que las palabras.</p>
+
+  <div class="stack">
+    <div class="card">
+      <div style="display:flex;gap:12px;align-items:baseline"><span class="mono" style="color:var(--muted);font-size:.78rem">05'</span><h3>Encuadre</h3></div>
+      <p style="margin-top:8px">«Te cuento cómo funciona esto: te voy a hacer preguntas durante media hora, después te muestro dónde está la fuga más grande, y al final te digo si esto es algo que podemos resolver juntos o no. Si no lo es, te lo digo igual.» <b>Declarar que existe la posibilidad de un «no» baja la guardia más que cualquier otra frase.</b></p>
+    </div>
+    <div class="card">
+      <div style="display:flex;gap:12px;align-items:baseline"><span class="mono" style="color:var(--muted);font-size:.78rem">15'</span><h3>Los números</h3></div>
+      <p style="margin-top:8px">Consultas por mes. Cuántas cierran. Ticket promedio. Qué pasa con las que no cierran. Cuánta gente hay en el área comercial. Cuánto invierte en captación. <b>No se explica nada en este bloque, solo se pregunta.</b> El momento en que el dueño dice «la verdad que no lo tengo medido» es el momento en que la venta empieza.</p>
+    </div>
+    <div class="card">
+      <div style="display:flex;gap:12px;align-items:baseline"><span class="mono" style="color:var(--muted);font-size:.78rem">10'</span><h3>La factura, en voz alta</h3></div>
+      <p style="margin-top:8px">Se calcula delante de él, con sus números, compartiendo pantalla. No se muestra un resultado ya hecho: <b>se hace la cuenta juntos.</b> El número que sale de una multiplicación que el cliente vio hacer es incuestionable; el mismo número en una diapositiva es marketing.</p>
+    </div>
+    <div class="card">
+      <div style="display:flex;gap:12px;align-items:baseline"><span class="mono" style="color:var(--muted);font-size:.78rem">10'</span><h3>El camino</h3></div>
+      <p style="margin-top:8px">Las tres prioridades de los 90 días, en orden de retorno. <b>Se dice qué hay que hacer, nunca cómo se hace.</b> El «qué» genera deseo; el «cómo» regalado convierte la reunión en una capacitación gratis y termina en «lo intentamos internamente».</p>
+    </div>
+    <div class="card">
+      <div style="display:flex;gap:12px;align-items:baseline"><span class="mono" style="color:var(--muted);font-size:.78rem">05'</span><h3>Decisión</h3></div>
+      <p style="margin-top:8px">«Hay dos formas de seguir: te llevás este documento y lo hacés por tu cuenta, o lo hacemos juntos en 90 días. Si es lo segundo, te mando la propuesta mañana a la mañana y la vemos el viernes.» <b>Fecha de envío y fecha de revisión, siempre.</b> Una propuesta sin reunión de revisión agendada tiene la mitad de probabilidad de cerrar.</p>
+    </div>
+  </div>
+
+  <div class="tw" style="margin-top:22px">
+    <table>
+      <thead><tr><th>Objeción</th><th>Qué significa en realidad</th><th>Respuesta</th></tr></thead>
+      <tbody>
+        <tr><td><b>«Es caro»</b></td><td>No conectó el precio con la factura.</td><td>«¿Caro contra qué? Recién calculamos que estás pagando 9,9 por mes por esto. El programa cuesta menos que un mes de eso.»</td></tr>
+        <tr><td><b>«Ya vino un consultor y no pasó nada»</b></td><td>Miedo a un informe que nadie ejecuta.</td><td>«Tenés razón en desconfiar. Por eso el entregable no es un diagnóstico: son tres cosas funcionando, con responsable y fecha. Si a los 30 días no hay nada implementado, cortamos.»</td></tr>
+        <tr><td><b>«No es el momento»</b></td><td>El costo de esperar no está claro.</td><td>«Entiendo. Solo para tenerlo: esperar seis meses cuesta unos 60 millones a este ritmo. ¿Querés que lo miremos igual en marzo o preferís arrancar por el renglón más chico?»</td></tr>
+        <tr><td><b>«Lo tengo que hablar con mi socio»</b></td><td>Legítimo, o falta de convicción.</td><td>«Perfecto, es una decisión de los dos. ¿Qué te parece si lo vemos los tres media hora? Le explico lo mismo que vimos hoy y les queda a ambos.»</td></tr>
+        <tr><td><b>«Lo hacemos internamente»</b></td><td>Subestima el costo de la ejecución.</td><td>«Puede salir bien. La pregunta es quién lo va a hacer y de dónde saca las horas. Si la respuesta sos vos, ya sabemos qué pasa con las 58 horas.»</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec" id="s11">
+  <div class="sechead"><span class="secnum">11</span><h2>Tablero y diagnóstico</h2></div>
+  <p class="sub">Ocho números, revisados los lunes, en quince minutos. Ni seguidores ni «me gusta» están en la lista: no predicen facturación y consumen la atención que necesitan los que sí.</p>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>Métrica</th><th>Objetivo mes 1</th><th>Objetivo mes 3</th><th>Dónde se lee</th></tr></thead>
+      <tbody>
+        <tr><td><b>Calculadoras completadas</b></td><td class="n">60</td><td class="n">180</td><td>Formulario</td></tr>
+        <tr><td><b>% que califica</b></td><td class="n">25%</td><td class="n">35%</td><td>Formulario</td></tr>
+        <tr><td><b>Conversaciones calificadas</b></td><td class="n">15</td><td class="n">63</td><td>WhatsApp / DM</td></tr>
+        <tr><td><b>Auditorías agendadas</b></td><td class="n">6</td><td class="n">22</td><td>Agenda</td></tr>
+        <tr><td><b>Asistencia real</b></td><td class="n">70%</td><td class="n">80%</td><td>Agenda</td></tr>
+        <tr><td><b>Propuestas enviadas</b></td><td class="n">3</td><td class="n">11</td><td>Pipeline</td></tr>
+        <tr><td><b>Cierres</b></td><td class="n">1</td><td class="n">3</td><td>Pipeline</td></tr>
+        <tr><td><b>Costo por auditoría realizada</b></td><td class="n">&lt; USD 150</td><td class="n">&lt; USD 90</td><td>Administrador de anuncios</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p style="margin-top:16px;color:var(--muted);font-size:.95rem">Los números del mes 1 asumen USD 25 diarios de pauta y el equipo respondiendo en menos de dos horas. Con la mitad de presupuesto, se dividen; con respuesta a las 48 horas, se caen a la mitad aunque el presupuesto esté intacto.</p>
+
+  <div class="tw" style="margin-top:22px">
+    <table>
+      <thead><tr><th>Síntoma</th><th>Causa más probable</th><th>Qué tocar</th></tr></thead>
+      <tbody>
+        <tr><td>Buen alcance, pocos clics</td><td>El hook retiene pero el CTA no da una razón para ir</td><td>Solo el cierre del video. No el hook, no la segmentación.</td></tr>
+        <tr><td>Muchos clics, pocas calculadoras completadas</td><td>El formulario pide demasiado, o el anuncio prometió otra cosa</td><td>Reducir a seis preguntas. Verificar que el anuncio y la página digan lo mismo.</td></tr>
+        <tr><td>Calculadoras completadas, nadie califica</td><td>Segmentación demasiado amplia o ángulo que atrae al perfil equivocado</td><td>Excluir intereses de emprendedurismo. Revisar qué ángulo trae a los que no califican.</td></tr>
+        <tr><td>Califican pero no agendan</td><td>Tiempo de respuesta, casi siempre</td><td>Medir horas hasta el primer mensaje. Si supera 4, ese es el único problema.</td></tr>
+        <tr><td>Agendan y no asisten</td><td>Falta de confirmación y de costo percibido</td><td>Doble recordatorio. Y que la auditoría tenga preparación previa: lo que costó algo, se honra.</td></tr>
+        <tr><td>Asisten y no compran</td><td>No se cuantificó el dolor en la llamada, o se regaló el «cómo»</td><td>El bloque de la factura en voz alta. Grabar dos llamadas y escucharlas.</td></tr>
+        <tr><td>Propuestas que se enfrían</td><td>No hay reunión de revisión agendada</td><td>Nunca mandar propuesta sin fecha para verla juntos.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note" style="margin-top:18px"><b>Una regla para no romper el sistema.</b> Se toca <em>una</em> variable por semana. Cuando se cambian el creativo, la segmentación y el guion a la vez —que es lo que pasa cuando hay ansiedad— se pierde la única información valiosa que produce un embudo: cuál de los tres era el problema.</div>
+</section>
+
+<section class="sec" id="s12">
+  <div class="sechead"><span class="secnum">12</span><h2>Los 90 días</h2></div>
+  <p class="sub">Con lo que hay que tener listo antes de gastar el primer peso en pauta. La fase 0 es la que más se saltea y la que más caro sale saltearse.</p>
+
+  <div class="stack">
+    <div class="card">
+      <span class="tag">Fase 0 · Días 1 a 14</span>
+      <h3 style="margin-top:10px">Que exista adónde llevar a la gente</h3>
+      <ul class="tick">
+        <li>Cerrar el piso de cliente y escribirlo. Sin esto, todo lo demás se contamina.</li>
+        <li>Nombrar y empaquetar los tres escalones: calculadora, auditoría, programa.</li>
+        <li>Construir la calculadora. Puede ser un formulario simple con lógica condicional; no hace falta desarrollo a medida.</li>
+        <li>Grabar los cinco ángulos en una sola jornada.</li>
+        <li>Rehacer bio, destacadas y las primeras nueve piezas del perfil.</li>
+        <li>Conseguir un caso, aunque sea anónimo y en rangos. Es el pedido número uno.</li>
+      </ul>
+      <p style="margin-top:12px"><b>Nada de pauta en esta fase.</b> Publicar orgánico sí, para calentar públicos de retargeting.</p>
+    </div>
+
+    <div class="card">
+      <span class="tag t-blue">Fase 1 · Días 15 a 45</span>
+      <h3 style="margin-top:10px">Encontrar el ángulo ganador</h3>
+      <ul class="tick">
+        <li>Encender C1 con los cinco ángulos y presupuesto parejo. No tocar nada 72 horas.</li>
+        <li>Encender C2 de retargeting apenas haya públicos de 300 personas o más.</li>
+        <li>Ritmo orgánico completo: 3 piezas semanales en Instagram, 2 posteos en LinkedIn por socio, estados de WhatsApp diarios.</li>
+        <li>Responder todo en menos de 2 horas, siempre. Es la variable con mayor impacto y la única gratis.</li>
+        <li>Primeras auditorías. Grabarlas y escucharlas: ahí está el material de contenido de los próximos tres meses.</li>
+      </ul>
+      <p style="margin-top:12px"><b>Objetivo del período:</b> 6 auditorías realizadas y un ángulo con costo por lead claramente mejor que el resto.</p>
+    </div>
+
+    <div class="card">
+      <span class="tag t-green">Fase 2 · Días 46 a 90</span>
+      <h3 style="margin-top:10px">Escalar lo que ya funciona</h3>
+      <ul class="tick">
+        <li>Subir presupuesto sobre el ganador de a 20% cada 48 horas.</li>
+        <li>Producir tres variantes nuevas del ángulo ganador, no cinco ángulos nuevos.</li>
+        <li>Sumar el primer caso real con números a la campaña de retargeting. Suele ser el cambio individual de mayor impacto en la tasa de cierre.</li>
+        <li>Activar la lista de los que no calificaron: contenido cada 15 días. En 90 días, algunos ya califican.</li>
+        <li>Recién ahora, evaluar LinkedIn Ads por cargo. Es caro, y solo se justifica con un embudo que ya convierte.</li>
+      </ul>
+      <p style="margin-top:12px"><b>Objetivo del período:</b> 3 cierres acumulados, costo por auditoría por debajo de USD 90 y un pipeline vivo entrando al mes 4.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sechead"><span class="secnum">13</span><h2>Lo que hace fracasar esto</h2></div>
+  <p class="sub">Dijiste que querías una estrategia que funcione al cien por ciento. Ninguna funciona así, y la diferencia entre las que rinden y las que no está casi siempre en estas seis cosas, no en el plan.</p>
+  <div class="g2">
+    <div class="card"><h4>01</h4><h3>Contestar tarde</h3><p>Un lead de cuatro horas vale la mitad que uno de veinte minutos. Es la variable de mayor impacto de todo el sistema y no cuesta un peso.</p></div>
+    <div class="card"><h4>02</h4><h3>Atender a todos</h3><p>Sin filtro, la agenda se llena de reuniones que no cierran y en el mes dos alguien concluye que «las redes no sirven». Sirven: sirvieron para traer a los que ustedes no filtraron.</p></div>
+    <div class="card"><h4>03</h4><h3>Cambiar de plan en la semana dos</h3><p>Un embudo de ciclo largo no muestra cierres antes de los 45 días. Apagar la pauta en el día 12 porque «no vendió» es el error más caro y el más común.</p></div>
+    <div class="card"><h4>04</h4><h3>Vender y entregar con las mismas horas</h3><p>Cuando entra un cliente, la prospección se detiene, y dos meses después el pipeline está vacío. Esa es la montaña rusa de facturación de toda consultora chica. Hay que blindar horas de venta aunque haya trabajo.</p></div>
+    <div class="card"><h4>05</h4><h3>No conseguir nunca el primer caso con números</h3><p>Todo el sistema tiene un techo sin evidencia. Si en 90 días no hay un solo caso publicable, ese es el problema, no el creativo.</p></div>
+    <div class="card"><h4>06</h4><h3>Volver a decir «gratis»</h3><p>Bajo presión de resultados, la tentación es ofrecer más gratis. Cada vez que se dice, se baja el precio de todo lo demás y se llena la agenda de gente que no compra.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sechead"><span class="secnum">14</span><h2>Lo que necesito para arrancar</h2></div>
+  <p class="sub">Cinco cosas. Las tres primeras bloquean la producción; las otras dos ajustan los números del plan.</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Qué</th><th>Por qué</th><th>Bloquea</th></tr></thead>
+      <tbody>
+        <tr><td><b>Ticket y estructura de precios</b></td><td>Define cuántos cierres hacen falta, si conviene una oferta de entrada, y si el CAC de pauta cierra.</td><td><span class="tag t-red">Sí</span></td></tr>
+        <tr><td><b>Un caso real, aunque sea anónimo</b></td><td>Cambia el rendimiento del contenido, de la pauta y de la llamada al mismo tiempo.</td><td><span class="tag t-red">Sí</span></td></tr>
+        <tr><td><b>Presupuesto mensual de pauta</b></td><td>Debajo de USD 750 el plan es otro: todo orgánico y prospección directa.</td><td><span class="tag t-red">Sí</span></td></tr>
+        <tr><td><b>Capacidad de entrega real</b></td><td>Cuántos clientes nuevos se pueden atender a la vez. Un pipeline que no se puede entregar quema reputación.</td><td><span class="tag t-amber">Ajusta</span></td></tr>
+        <tr><td><b>Quién responde y en qué horario</b></td><td>El sistema depende de responder en menos de dos horas. Si no hay quién, hay que diseñarlo distinto.</td><td><span class="tag t-amber">Ajusta</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="foot">
+  Estrategia de redes, contenido y pauta · Servicios para pymes<br>
+  Concepto: La Factura Invisible · Fase 1 de 2 · Los números del ejemplo son ilustrativos y se reemplazan con los datos reales de cada empresa.
+</div>
+
+</div>
