@@ -134,6 +134,39 @@ a{color:var(--accent)}
   font-variant-numeric:tabular-nums;
 }
 
+/* ---------- tldr ---------- */
+.tldr{
+  margin-top:44px;border:1px solid var(--ink);border-radius:5px;overflow:hidden;
+  background:var(--surface);
+}
+.tldr-head{
+  padding:16px 26px;border-bottom:1px solid var(--line);background:var(--ink);
+}
+.tldr-head p{
+  margin:0;font-family:var(--f-display);font-size:.66rem;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--bg);
+}
+.tldr ol{list-style:none;padding:0;margin:0}
+.tldr li{
+  display:grid;grid-template-columns:34px 1fr 118px;gap:18px;align-items:start;
+  padding:18px 26px;border-bottom:1px solid var(--line-soft);
+}
+.tldr li:last-child{border-bottom:0}
+.tldr .tn{
+  font-family:var(--f-mono);font-size:.75rem;font-weight:700;color:var(--accent);
+  padding-top:4px;font-variant-numeric:tabular-nums;
+}
+.tldr h3{font-size:1.02rem;margin:0 0 5px}
+.tldr p{font-size:.94rem;color:var(--ink-2);margin:0}
+.tldr .ref{
+  font-family:var(--f-mono);font-size:.68rem;color:var(--muted);text-align:right;
+  padding-top:5px;line-height:1.4;
+}
+@media(max-width:660px){
+  .tldr li{grid-template-columns:34px 1fr;gap:14px}
+  .tldr .ref{grid-column:2;text-align:left;padding-top:8px}
+}
+
 /* ---------- sections ---------- */
 section{padding-top:64px}
 .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
@@ -459,6 +492,68 @@ footer{
     <div><dt>Palabras clave</dt><dd>7 → 5</dd></div>
   </dl>
 </header>
+
+<div class="tldr">
+  <div class="tldr-head"><p>Lo más importante, en un minuto</p></div>
+  <ol>
+    <li>
+      <span class="tn">01</span>
+      <div>
+        <h3>El cuello de botella es la oferta, no el contenido</h3>
+        <p>El manual está bien y el contenido va a mejorar con estos guiones. Pero mientras lo único que se ofrezca sea «una reunión gratis», los reels van a generar seguidores y no conversaciones. Nombrar y empaquetar el diagnóstico es el cambio con más impacto de toda la entrega.</p>
+      </div>
+      <span class="ref">→ 02 · 03</span>
+    </li>
+    <li>
+      <span class="tn">02</span>
+      <div>
+        <h3>Radiografía Comercial, 1 hora, 5 por mes</h3>
+        <p>Reemplaza a la sesión gratuita. Salís con el mapa de tus puntos de fuga sobre las cinco etapas del circuito y las tres prioridades de los noventa días. No hace falta cobrarla todavía: alcanza con nombrarla, ponerle cupo y no decir nunca la palabra «gratis».</p>
+      </div>
+      <span class="ref">→ 03</span>
+    </li>
+    <li>
+      <span class="tn">03</span>
+      <div>
+        <h3>Falta cerrar el piso de facturación</h3>
+        <p>La nota al margen del manual dice USD 15.000 por mes y quedó sin decidir. Es lo que separa un DM lleno de empresas que no pueden pagar de uno con diez conversaciones que sí. Hay que cerrarlo antes de publicar R8.</p>
+      </div>
+      <span class="ref">→ 03</span>
+    </li>
+    <li>
+      <span class="tn">04</span>
+      <div>
+        <h3>Siete palabras clave pasan a cinco</h3>
+        <p>CONVERSIÓN, ORDEN, VENTAS, SISTEMA y DIAGNÓSTICO: una por pilar más una para la oferta. GROWTH y ESTRUCTURA se retiran porque no significan nada distinto para quien las lee.</p>
+      </div>
+      <span class="ref">→ 03</span>
+    </li>
+    <li>
+      <span class="tn">05</span>
+      <div>
+        <h3>El costo oculto es el bloque que vende</h3>
+        <p>De los cinco pasos que define el manual, ese es el que convierte una molestia en una decisión, y el primero que se cae cuando hay que recortar segundos. En las ocho hojas de guion va etiquetado para que no desaparezca en la edición.</p>
+      </div>
+      <span class="ref">→ 04 · 07</span>
+    </li>
+    <li>
+      <span class="tn">06</span>
+      <div>
+        <h3>Sin un caso real, el techo llega rápido</h3>
+        <p>Los cinco casos del manual son verosímiles pero hipotéticos, y no hay un solo número en las 43 páginas. Un caso con cifras, aunque sea anónimo, cambia el rendimiento del set entero. Es el pedido número uno para la fase 2.</p>
+      </div>
+      <span class="ref">→ 02 · 11</span>
+    </li>
+    <li>
+      <span class="tn">07</span>
+      <div>
+        <h3>El número del mes son diez radiografías, no el alcance</h3>
+        <p>Diez agendadas, dos propuestas enviadas. Si a los quince días retienen pero no entran DMs, el problema es la oferta; si entran DMs sin calificar, es el destinatario; si no retienen, son los hooks. Cada síntoma tiene un arreglo distinto: no tocar los tres a la vez.</p>
+      </div>
+      <span class="ref">→ 10</span>
+    </li>
+  </ol>
+</div>
 
 <section id="manual">
   <div class="sec-head"><span class="sec-num">01</span><h2>Qué toma esta estrategia del manual</h2></div>
