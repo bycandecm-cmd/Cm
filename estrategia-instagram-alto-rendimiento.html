@@ -1,0 +1,1056 @@
+<title>Alto Rendimiento · Identidad de Contenido</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+
+<style>
+:root{
+  --bg:#EDF0F1;
+  --surface:#FFFFFF;
+  --surface-2:#E2E8EA;
+  --surface-3:#F5F8F8;
+  --ink:#111A1D;
+  --ink-2:#36464C;
+  --muted:#6C7B81;
+  --line:#D2DADD;
+  --line-soft:#E4EAEC;
+  --accent:#0B6E7F;
+  --accent-soft:#DCEEF1;
+  /* rampa térmica = etapa del embudo: frío -> templado -> caliente */
+  --t1:#0B6E7F; --t1-bg:#DCEEF1;
+  --t2:#8A6A16; --t2-bg:#F3ECD8;
+  --t3:#B0451F; --t3-bg:#F7E4DC;
+  --good:#146B4F; --good-bg:#DDEFE7;
+  --cover-bg:#111A1D; --cover-ink:#FFFFFF; --cover-ink-2:#C2D2D6; --cover-n:#8FA4AA;
+  --shadow:0 1px 2px rgba(17,26,29,.05), 0 10px 28px -14px rgba(17,26,29,.22);
+
+  --f-display:"Chivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Newsreader",Georgia,"Times New Roman",serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --surface-3:#101a1d;
+    --ink:#E7EEF0; --ink-2:#B2C1C6; --muted:#829298;
+    --line:#26343A; --line-soft:#1D272B;
+    --accent:#54C2D8; --accent-soft:#0F2C33;
+    --t1:#54C2D8; --t1-bg:#0F2C33;
+    --t2:#D7B255; --t2-bg:#2A2313;
+    --t3:#FF9C74; --t3-bg:#2E1A13;
+    --good:#5DC69F; --good-bg:#10271F;
+    --cover-bg:#06282F; --cover-ink:#EAFBFF; --cover-ink-2:#A7CBD3; --cover-n:#6D99A2;
+    --cover-bg:#06282F; --cover-ink:#EAFBFF; --cover-ink-2:#A7CBD3; --cover-n:#6D99A2;
+  --shadow:0 1px 2px rgba(0,0,0,.45), 0 12px 32px -16px rgba(0,0,0,.75);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1214; --surface:#131C1F; --surface-2:#1B2529; --surface-3:#101a1d;
+  --ink:#E7EEF0; --ink-2:#B2C1C6; --muted:#829298;
+  --line:#26343A; --line-soft:#1D272B;
+  --accent:#54C2D8; --accent-soft:#0F2C33;
+  --t1:#54C2D8; --t1-bg:#0F2C33;
+  --t2:#D7B255; --t2-bg:#2A2313;
+  --t3:#FF9C74; --t3-bg:#2E1A13;
+  --good:#5DC69F; --good-bg:#10271F;
+  --shadow:0 1px 2px rgba(0,0,0,.45), 0 12px 32px -16px rgba(0,0,0,.75);
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--f-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px 110px}
+
+h1,h2,h3,h4,h5,.eyebrow,.plate,.tag,.daytag,.slide-n,.frame-n,th,.stagename,.navlink,.pct{font-family:var(--f-display)}
+h1{font-size:clamp(2.4rem,6.4vw,4.1rem);line-height:.98;font-weight:900;letter-spacing:-.04em;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.06;font-weight:800;letter-spacing:-.03em;margin:0;text-wrap:balance}
+h3{font-size:1.22rem;line-height:1.18;font-weight:800;letter-spacing:-.022em;margin:0;text-wrap:balance}
+h4{font-size:.67rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin:0 0 7px}
+h5{font-size:1rem;font-weight:700;margin:0 0 4px;letter-spacing:-.012em}
+p{margin:0 0 .95em}
+p:last-child{margin-bottom:0}
+strong{font-weight:600;color:var(--ink)}
+em{font-style:italic}
+a{color:var(--accent)}
+.eyebrow{font-size:.66rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0}
+.lead{font-size:1.18rem;line-height:1.5;color:var(--ink-2)}
+.small{font-size:.93rem}
+.mut{color:var(--muted)}
+
+/* masthead */
+.masthead{padding:62px 0 36px;border-bottom:3px solid var(--ink)}
+.brandline{font-family:var(--f-display);font-weight:900;font-size:.76rem;letter-spacing:.26em;
+  text-transform:uppercase;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+.thermo{display:inline-flex;height:9px;border-radius:99px;overflow:hidden;width:74px}
+.thermo i{flex:1}
+.thermo i:nth-child(1){background:var(--t1)}
+.thermo i:nth-child(2){background:var(--t2)}
+.thermo i:nth-child(3){background:var(--t3)}
+.mast-sub{margin-top:22px;max-width:46ch}
+.meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;
+  font-family:var(--f-mono);font-size:.74rem;color:var(--muted);letter-spacing:.02em}
+.meta b{font-weight:600;color:var(--ink-2)}
+
+/* nav */
+nav.toc{position:sticky;top:0;z-index:40;background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:0}
+.toc-inner{max-width:980px;margin:0 auto;padding:9px 22px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+.navlink{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;white-space:nowrap;padding:6px 10px;border-radius:6px}
+.navlink:hover,.navlink:focus-visible{color:var(--ink);background:var(--surface-2)}
+
+section{padding:66px 0 0}
+.sechead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.sechead .rule{flex:1;height:1px;background:var(--line);min-width:30px}
+.secintro{max-width:64ch;color:var(--ink-2);margin-top:12px}
+
+/* cards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:var(--shadow)}
+.stack{display:flex;flex-direction:column;gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+
+.plate{display:inline-block;font-family:var(--f-mono);font-size:.7rem;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent);background:var(--accent-soft);
+  border-radius:5px;padding:4px 9px;margin-bottom:12px}
+.tag{display:inline-block;font-size:.63rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;
+  padding:4px 9px;border-radius:99px;background:var(--surface-2);color:var(--ink-2)}
+.tag.t1{background:var(--t1-bg);color:var(--t1)}
+.tag.t2{background:var(--t2-bg);color:var(--t2)}
+.tag.t3{background:var(--t3-bg);color:var(--t3)}
+.tagrow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+
+/* definition rows */
+.dl{display:grid;grid-template-columns:118px 1fr;gap:9px 18px;margin-top:16px}
+.dl dt{font-family:var(--f-display);font-size:.64rem;font-weight:800;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--muted);padding-top:5px}
+.dl dd{margin:0;color:var(--ink-2)}
+.dl dd strong{color:var(--ink)}
+@media (max-width:560px){.dl{grid-template-columns:1fr;gap:3px 0}.dl dt{padding-top:12px}}
+
+.quote{font-size:1.06rem;line-height:1.45;border-left:3px solid var(--accent);
+  padding:2px 0 2px 16px;margin:16px 0;color:var(--ink)}
+.quote em{color:var(--ink-2)}
+
+/* stories */
+.day{border:1px solid var(--line);border-radius:14px;background:var(--surface);
+  box-shadow:var(--shadow);overflow:hidden}
+.day-top{padding:20px 22px 16px;border-bottom:1px solid var(--line-soft);background:var(--surface-3)}
+.daytag{font-family:var(--f-mono);font-size:.72rem;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.daytag span.count{color:var(--muted);letter-spacing:.06em}
+.day-body{padding:20px 22px 24px}
+.frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:16px 0 18px}
+.frame{border:1px solid var(--line);border-radius:10px;background:var(--surface-3);
+  padding:14px;display:flex;flex-direction:column;gap:9px;min-height:190px}
+.frame-n{font-family:var(--f-mono);font-size:.66rem;font-weight:600;letter-spacing:.13em;
+  color:var(--muted);text-transform:uppercase;border-bottom:1px solid var(--line-soft);padding-bottom:8px}
+.frame .vis{font-size:.9rem;color:var(--ink-2);line-height:1.45}
+.frame .ost{font-family:var(--f-display);font-weight:700;font-size:.95rem;line-height:1.25;
+  color:var(--ink);letter-spacing:-.015em;margin-top:auto;border-top:1px dashed var(--line);padding-top:9px}
+.frame .ost::before{content:"EN PANTALLA";display:block;font-size:.58rem;letter-spacing:.14em;
+  color:var(--muted);font-weight:800;margin-bottom:4px}
+
+.strip{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.strip .bit{flex:1 1 240px;border-radius:9px;padding:12px 14px;font-size:.92rem;line-height:1.42}
+.bit.sticker{background:var(--surface-2);color:var(--ink-2)}
+.bit.cta{background:var(--t3-bg);color:var(--t3)}
+.bit.cta.warm2{background:var(--t2-bg);color:var(--t2)}
+.bit.cta.cold{background:var(--t1-bg);color:var(--t1)}
+.bit b{display:block;font-family:var(--f-display);font-size:.6rem;font-weight:800;letter-spacing:.14em;
+  text-transform:uppercase;margin-bottom:4px;opacity:.85}
+.percep{margin-top:16px;padding-top:14px;border-top:1px solid var(--line-soft);
+  font-size:.94rem;color:var(--ink-2)}
+.percep b{font-family:var(--f-display);font-size:.6rem;font-weight:800;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+
+/* carousel strip */
+.slides{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x proximity}
+.slide{scroll-snap-align:start;flex:0 0 232px;border:1px solid var(--line);border-radius:11px;
+  background:var(--surface-3);padding:14px;display:flex;flex-direction:column;gap:8px;min-height:236px}
+.slide.cover{background:var(--cover-bg);border-color:var(--cover-bg)}
+.slide.cover .slide-n{color:var(--cover-n)}
+.slide.cover .sl-h{color:var(--cover-ink)}
+.slide.cover .sl-b{color:var(--cover-ink-2)}
+.slide.close{background:var(--accent-soft);border-color:var(--accent)}
+.slide-n{font-family:var(--f-mono);font-size:.64rem;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted)}
+.sl-h{font-family:var(--f-display);font-weight:800;font-size:1rem;line-height:1.2;
+  letter-spacing:-.02em;color:var(--ink)}
+.sl-b{font-size:.87rem;line-height:1.45;color:var(--ink-2)}
+
+/* reels */
+.reel-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:0;border-top:1px solid var(--line-soft);margin-top:18px}
+.reel-col{padding:18px 0 0}
+.reel-col+.reel-col{border-left:1px solid var(--line-soft);padding-left:22px;margin-left:22px}
+@media (max-width:640px){.reel-grid{grid-template-columns:1fr}
+  .reel-col+.reel-col{border-left:0;padding-left:0;margin-left:0;border-top:1px solid var(--line-soft);margin-top:6px}}
+.blk{margin-bottom:16px}
+.blk:last-child{margin-bottom:0}
+.blk h4{margin-bottom:5px}
+.blk p{font-size:.95rem;color:var(--ink-2)}
+ul.tight{margin:.3em 0 0;padding-left:1.1em}
+ul.tight li{margin-bottom:.34em;color:var(--ink-2);font-size:.95rem}
+ul.tight li::marker{color:var(--accent)}
+
+/* tables */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:.94rem;min-width:520px}
+th{font-size:.62rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);
+  text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--surface-3)}
+td{padding:13px 16px;border-bottom:1px solid var(--line-soft);color:var(--ink-2);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td strong{color:var(--ink)}
+.pct{font-family:var(--f-mono);font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.bar{display:block;height:6px;border-radius:99px;background:var(--accent);margin-top:6px;min-width:4px}
+
+/* do / dont */
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:12px;
+  overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
+@media (max-width:620px){.dd{grid-template-columns:1fr}}
+.dd-col{padding:20px}
+.dd-col+.dd-col{border-left:1px solid var(--line-soft)}
+@media (max-width:620px){.dd-col+.dd-col{border-left:0;border-top:1px solid var(--line-soft)}}
+.dd-col h4{color:var(--ink)}
+.dd .no{color:var(--t3)}
+.dd .si{color:var(--good)}
+.rw{padding:11px 0;border-bottom:1px dashed var(--line);font-size:.95rem;color:var(--ink-2)}
+.rw:last-child{border-bottom:0}
+
+/* ranked */
+.rank{display:flex;gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
+.rank:last-child{border-bottom:0}
+.rank-n{font-family:var(--f-display);font-weight:900;font-size:2.1rem;line-height:.85;
+  color:var(--accent);letter-spacing:-.05em;flex:0 0 auto;width:44px;font-variant-numeric:tabular-nums}
+.rank-b{flex:1;min-width:0}
+.callout{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;
+  background:var(--surface-3);padding:18px 20px;margin-top:22px}
+footer{margin-top:76px;padding-top:26px;border-top:3px solid var(--ink);
+  font-family:var(--f-mono);font-size:.73rem;color:var(--muted);display:flex;
+  justify-content:space-between;gap:14px;flex-wrap:wrap}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+</style>
+
+<div class="wrap">
+<header class="masthead">
+  <div class="brandline">
+    <span>Alto Rendimiento</span>
+    <span class="thermo" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="mut">Vicente López</span>
+  </div>
+  <h1>Identidad de contenido para Instagram</h1>
+  <p class="lead mast-sub">Cinco conceptos propios, un plan semanal completo y un sistema para que
+  la persona perciba el valor mucho antes de preguntar el precio.</p>
+  <div class="meta">
+    <span><b>Cliente</b> · Alto Rendimiento</span>
+    <span><b>Alcance</b> · 15 historias · 2 carruseles · 3 reels</span>
+    <span><b>Base</b> · Manual de identidad y comunicación de marca</span>
+  </div>
+</header>
+</div>
+
+<nav class="toc" aria-label="Secciones">
+  <div class="toc-inner">
+    <a class="navlink" href="#partida">Punto de partida</a>
+    <a class="navlink" href="#conceptos">5 conceptos</a>
+    <a class="navlink" href="#premium">Señales premium</a>
+    <a class="navlink" href="#distribucion">Distribución</a>
+    <a class="navlink" href="#historias">Historias</a>
+    <a class="navlink" href="#carruseles">Carruseles</a>
+    <a class="navlink" href="#reels">Reels</a>
+    <a class="navlink" href="#ctas">Escalera de CTA</a>
+    <a class="navlink" href="#tono">Tono</a>
+    <a class="navlink" href="#produccion">Producción</a>
+    <a class="navlink" href="#top5">Top 5</a>
+    <a class="navlink" href="#banco">Banco de ideas</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<section id="partida">
+  <div class="sechead"><span class="eyebrow">01</span><h2>Punto de partida</h2><span class="rule"></span></div>
+  <p class="secintro">Antes de pensar contenido, hay que nombrar bien qué se está vendiendo. Alto Rendimiento
+  no es un gimnasio con clases: es un ecosistema de tres piezas que casi ningún competidor tiene juntas.
+  Toda la estrategia se apoya en esa asimetría.</p>
+
+  <div class="grid3" style="margin-top:26px">
+    <div class="card">
+      <span class="plate">Activo 1</span>
+      <h3>Planificación individual</h3>
+      <p class="small mut" style="margin-top:8px">Evaluación inicial, rutina a medida y <strong>reevaluación
+      periódica</strong> según edad, deporte, posición, nivel y objetivo.</p>
+      <p class="small" style="margin-top:10px;color:var(--ink-2)">La reevaluación es el arma de comunicación
+      más subestimada que tienen. Nadie muestra el ajuste.</p>
+    </div>
+    <div class="card">
+      <span class="plate">Activo 2</span>
+      <h3>Recovery profesional</h3>
+      <p class="small mut" style="margin-top:8px">Presoterapia, sauna, bañera de hielo, pistolas y liberación
+      muscular. Frío, calor y compresión en el mismo lugar donde entrenás.</p>
+      <p class="small" style="margin-top:10px;color:var(--ink-2)">Es contenido premium natural: se ve caro,
+      se explica fácil y compite en un terreno donde el gimnasio masivo no juega.</p>
+    </div>
+    <div class="card">
+      <span class="plate">Activo 3</span>
+      <h3>Comunidad de niveles mezclados</h3>
+      <p class="small mut" style="margin-top:8px">CrossFit, Funcional, CrossFit Funcional y fútbol masculino
+      y femenino, de 8:00 a 22:00.</p>
+      <p class="small" style="margin-top:10px;color:var(--ink-2)">La misma clase sostiene a un federado y a
+      alguien que vuelve después de años. Ahí está el "exclusivo sin ser elitista".</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <h4>La decisión estratégica</h4>
+    <p style="margin-bottom:0">El contenido no va a mostrar <em>entrenamiento</em>: eso lo muestran todos y no
+    diferencia nada. Va a mostrar <strong>las decisiones que hay detrás del entrenamiento</strong> —por qué esa
+    carga, por qué ese descanso, por qué ese ajuste en la semana 6. Un cuerpo entrenando es un commodity.
+    Un criterio profesional visible, no.</p>
+  </div>
+</section>
+
+<section id="conceptos">
+  <div class="sechead"><span class="eyebrow">02</span><h2>Cinco conceptos de comunicación</h2><span class="rule"></span></div>
+  <p class="secintro">No son "temas": son <strong>formatos con nombre propio</strong>, repetibles todas las
+  semanas, que con el tiempo la audiencia reconoce sin leer el arroba. Esa repetición nombrada es lo que
+  convierte una cuenta en una marca.</p>
+
+  <div class="stack" style="margin-top:26px">
+
+    <article class="card">
+      <div class="tagrow"><span class="tag t1">Descubrimiento</span><span class="tag">Experiencia · Detrás de escena</span></div>
+      <span class="plate">Formato «7:29»</span>
+      <h3>El gimnasio un minuto antes de abrir</h3>
+      <p style="margin-top:10px">La puerta abre 7:30. Todo lo que hace que el lugar se sienta distinto pasa
+      antes: la pizarra escrita, la temperatura del agua chequeada, las kettlebells alineadas, el piso seco,
+      el WOD del día ya decidido hace días. <strong>Premium no es lo que se ve; es lo que ya estaba hecho
+      cuando llegaste.</strong></p>
+      <dl class="dl">
+        <dt>Por qué funciona</dt><dd>Muestra las instalaciones sin que sea una publicidad de instalaciones. Nadie siente que le están vendiendo mientras mira a alguien preparar un lugar.</dd>
+        <dt>Cómo se ve</dt><dd>Planos cortos, sonido ambiente real, sin música épica. Siempre la misma hora en pantalla como firma del formato.</dd>
+        <dt>Riesgo</dt><dd>Que se vuelva decorativo. Cada pieza tiene que mostrar <em>una</em> tarea concreta, no un montaje bonito.</dd>
+      </dl>
+    </article>
+
+    <article class="card">
+      <div class="tagrow"><span class="tag t2">Consideración</span><span class="tag">Método · Autoridad · Resultados</span></div>
+      <span class="plate">Formato «La ficha»</span>
+      <h3>El entrenamiento tiene historial, no rutina</h3>
+      <p style="margin-top:10px">Cada persona en Recovery tiene una planificación viva: se evalúa, se arma,
+      se reevalúa. El formato muestra ese documento (con datos tapados) y sobre todo el <strong>cambio</strong>:
+      qué se modificó en la semana 6 respecto de la semana 1, y por qué.</p>
+      <dl class="dl">
+        <dt>Por qué funciona</dt><dd>Responde la objeción más cara —"no sé qué rutina hacer"— sin discutirla. La respuesta es: acá no la elegís vos, y tampoco es una plantilla.</dd>
+        <dt>Cómo se ve</dt><dd>Cenital de planilla o pantalla, un solo dato ampliado, una frase que explique la decisión. Nunca la ficha completa: el foco es el criterio.</dd>
+        <dt>Riesgo</dt><dd>Volverse técnico. La regla: si un entrenador tiene que explicarlo dos veces, va reescrito.</dd>
+      </dl>
+    </article>
+
+    <article class="card">
+      <div class="tagrow"><span class="tag t1">Descubrimiento</span><span class="tag t2">Consideración</span><span class="tag">Educación · Recuperación</span></div>
+      <span class="plate">Formato «El día después»</span>
+      <h3>El territorio que ningún gimnasio de la zona ocupa</h3>
+      <p style="margin-top:10px">Todos comunican la hora de entrenamiento. Alto Rendimiento puede quedarse
+      con las <strong>otras 23</strong>: qué pasa esa noche, cómo llegás mañana, por qué el dolor de 48 horas
+      no es un logro. Presoterapia, sauna y bañera de hielo dejan de ser máquinas y pasan a ser respuestas.</p>
+      <dl class="dl">
+        <dt>Por qué funciona</dt><dd>Es el contenido más "esto no lo sabía" que tienen disponible, y llega a gente que hoy entrena en otro lado: por eso capta, no solo retiene.</dd>
+        <dt>Cómo se ve</dt><dd>Educación corta y concreta, siempre cerrada con la herramienta que resuelve el problema. Luz baja, ritmo lento, lo opuesto visual al entrenamiento.</dd>
+        <dt>Riesgo</dt><dd>Prometer de más. Nunca "elimina el dolor": siempre "reduce", "acelera", "te permite rendir mejor mañana".</dd>
+      </dl>
+    </article>
+
+    <article class="card">
+      <div class="tagrow"><span class="tag t2">Consideración</span><span class="tag">Profesionalismo · Equipo</span></div>
+      <span class="plate">Formato «Traducción»</span>
+      <h3>Lo que decís vs. lo que el entrenador escucha</h3>
+      <p style="margin-top:10px">"Me duele la espalda cuando hago peso muerto." "No tengo tiempo." "Entreno
+      igual que siempre pero no avanzo." Cada frase que un alumno dice se traduce en voz alta a lo que un
+      profesional entiende, y a la decisión que toma. <strong>Posiciona al equipo como gente que diagnostica,
+      no que cuenta repeticiones.</strong></p>
+      <dl class="dl">
+        <dt>Por qué funciona</dt><dd>Genera identificación inmediata ("esto me está pasando") y autoridad en el mismo movimiento. Es el formato que más comentarios produce.</dd>
+        <dt>Cómo se ve</dt><dd>Entrenador a cámara, frase del alumno en pantalla, corte al movimiento real. Siempre con nombre y especialidad del profesional en placa.</dd>
+        <dt>Riesgo</dt><dd>Sonar condescendiente. El tono es "esto lo escuchamos todas las semanas", nunca "estás haciendo todo mal".</dd>
+      </dl>
+    </article>
+
+    <article class="card">
+      <div class="tagrow"><span class="tag t3">Conversión</span><span class="tag">Comunidad · Objeciones</span></div>
+      <span class="plate">Formato «Nivel propio»</span>
+      <h3>Misma clase, entrenamientos distintos</h3>
+      <p style="margin-top:10px">Una foto de una clase donde tres personas hacen el mismo movimiento con tres
+      cargas y tres variantes distintas. Es la prueba visual de que el lugar es exigente <em>y</em> accesible.
+      Acá viven CrossFit Funcional como puerta de entrada y el fútbol femenino como comunidad propia.</p>
+      <dl class="dl">
+        <dt>Por qué funciona</dt><dd>Desarma "me da vergüenza empezar" y "no sé si este lugar es para mí" mostrando, no prometiendo. Y sube el status del lugar en vez de bajarlo.</dd>
+        <dt>Cómo se ve</dt><dd>Siempre grupal, siempre con la diferencia visible en el mismo encuadre. Nunca personas solas y perfectas.</dd>
+        <dt>Riesgo</dt><dd>Caer en "todos son bienvenidos", que es lo que dice el gimnasio masivo. La diferencia es: <strong>todos entran, pero cada uno con su plan.</strong></dd>
+      </dl>
+    </article>
+
+  </div>
+</section>
+
+<section id="premium">
+  <div class="sechead"><span class="eyebrow">03</span><h2>Cómo se comunica "premium"</h2><span class="rule"></span></div>
+  <p class="secintro">Premium no se declara y no se demuestra con máquinas caras. Se transmite con
+  <strong>señales acumuladas</strong>: pequeñas decisiones que, repetidas, hacen que alguien asuma que el
+  precio es alto antes de verlo —y que valga la pena. Estas son las doce que aplican a esta cuenta.</p>
+
+  <div class="tablewrap" style="margin-top:26px">
+  <table>
+    <thead><tr><th>Señal</th><th>Cómo se ejecuta en Instagram</th><th>Qué comunica</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Atención</strong></td><td>Responder historias y comentarios con nombre propio y una respuesta específica, no un emoji.</td><td>Acá hay alguien, no un community manager genérico.</td></tr>
+      <tr><td><strong>Detalle</strong></td><td>Mostrar lo invisible: temperatura del agua, piso seco entre clases, material contado y guardado.</td><td>Si cuidan esto, cuidan mi entrenamiento.</td></tr>
+      <tr><td><strong>Método</strong></td><td>Nombrar siempre las tres etapas: evaluación → plan → reevaluación. Repetirlas hasta que sean vocabulario de la audiencia.</td><td>Hay un sistema, no improvisación.</td></tr>
+      <tr><td><strong>Profesionales</strong></td><td>Placa con nombre y especialidad cada vez que aparece un entrenador. Nunca "el profe" anónimo.</td><td>Personas con nombre respaldan lo que dicen.</td></tr>
+      <tr><td><strong>Seguimiento</strong></td><td>Contenido de "semana 6 vs semana 1". El progreso se mide, no se siente.</td><td>Acá nadie te suelta después de venderte.</td></tr>
+      <tr><td><strong>Personalización</strong></td><td>Mostrar dos personas de la misma clase con planificaciones distintas y explicar por qué.</td><td>Mi caso va a ser mi caso.</td></tr>
+      <tr><td><strong>Ambiente</strong></td><td>Sonido real (barras, respiración, ambiente) en vez de música de stock. Paleta y tipografía constantes.</td><td>Hay un criterio estético sostenido.</td></tr>
+      <tr><td><strong>Organización</strong></td><td>Publicar el WOD y los horarios con la misma prolijidad todas las semanas.</td><td>Se puede confiar en que estén.</td></tr>
+      <tr><td><strong>Experiencia</strong></td><td>Contar el recorrido completo de un día: llegada, clase, recovery, salida.</td><td>Estoy comprando un rato de mi vida, no un pase.</td></tr>
+      <tr><td><strong>Comunidad</strong></td><td>Publicar respuestas reales de alumnos como contenido, citándolas.</td><td>Hay gente adentro y se los escucha.</td></tr>
+      <tr><td><strong>Resultados</strong></td><td>Casos contados por decisiones tomadas, no por kilos perdidos.</td><td>Es serio, no es una promesa estética.</td></tr>
+      <tr><td><strong>Precio</strong></td><td>El precio no se publica en el feed. Se conversa después de explicar el proceso.</td><td>Lo que se cotiza es un servicio, no una cuota.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="dd" style="margin-top:22px">
+    <div class="dd-col">
+      <h4 class="no">Lo que rompe la percepción premium</h4>
+      <div class="rw">Descuentos y urgencia falsa ("últimos 3 lugares") más de una vez por trimestre.</div>
+      <div class="rw">Placas de texto con frases motivacionales sobre fondo negro.</div>
+      <div class="rw">El gimnasio vacío, desordenado o mal iluminado en cualquier plano.</div>
+      <div class="rw">Música épica de stock encima de un entrenamiento real.</div>
+      <div class="rw">Publicar el precio como primer contenido de la semana.</div>
+    </div>
+    <div class="dd-col">
+      <h4 class="si">Lo que la sostiene</h4>
+      <div class="rw">Un solo tratamiento de color y una sola familia tipográfica en todas las placas.</div>
+      <div class="rw">Formatos con nombre que se repiten el mismo día de la semana.</div>
+      <div class="rw">Cerrar siempre lo que se abre: si el martes se pregunta, el jueves se responde.</div>
+      <div class="rw">Mostrar trabajo en curso, no solo resultados terminados.</div>
+      <div class="rw">Decir "no" en público: qué cosas <em>no</em> hacen y por qué.</div>
+    </div>
+  </div>
+</section>
+
+<section id="distribucion">
+  <div class="sechead"><span class="eyebrow">04</span><h2>Distribución semanal</h2><span class="rule"></span></div>
+  <p class="secintro">El equilibrio importa más que el volumen. Con esta repartición, solo una de cada ocho
+  piezas pide algo comercial de forma directa —y aun así la semana entera empuja hacia la consulta, porque
+  el valor se percibe antes.</p>
+
+  <div class="tablewrap" style="margin-top:26px">
+  <table>
+    <thead><tr><th style="width:150px">Pilar</th><th style="width:120px">Peso</th><th>Dónde vive esta semana</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Educación</strong></td><td><span class="pct">20%</span><span class="bar" style="width:20%"></span></td><td>Secuencia del miércoles «El día después» + Carrusel 2 «Cansancio»</td></tr>
+      <tr><td><strong>Autoridad</strong></td><td><span class="pct">17%</span><span class="bar" style="width:17%"></span></td><td>Secuencia del martes «La ficha» + Reel 2 «Traducción»</td></tr>
+      <tr><td><strong>Experiencia</strong></td><td><span class="pct">15%</span><span class="bar" style="width:15%"></span></td><td>Secuencia del lunes «7:29» + Reel 1</td></tr>
+      <tr><td><strong>Comunidad</strong></td><td><span class="pct">13%</span><span class="bar" style="width:13%"></span></td><td>Secuencia del sábado + Secuencia del viernes «Nivel propio»</td></tr>
+      <tr><td><strong>Prueba social</strong></td><td><span class="pct">12%</span><span class="bar" style="width:12%"></span></td><td>Secuencia del jueves (respuestas reales) + Reel 3</td></tr>
+      <tr><td><strong>Aspiracional</strong></td><td><span class="pct">10%</span><span class="bar" style="width:10%"></span></td><td>Cierre del Reel 1 y planos de recovery del miércoles</td></tr>
+      <tr><td><strong>Entretenimiento</strong></td><td><span class="pct">8%</span><span class="bar" style="width:8%"></span></td><td>Verdadero/Falso del viernes + "Elegí una opción" del sábado</td></tr>
+      <tr><td><strong>Conversión</strong></td><td><span class="pct">5%</span><span class="bar" style="width:5%"></span></td><td>Cierre del viernes, cierre del Reel 3 y CTA del Carrusel 1</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout">
+    <h4>La regla que evita el catálogo de servicios</h4>
+    <p style="margin-bottom:0">Por cada pieza que pide una acción comercial, tienen que existir cuatro que le
+    den a la persona algo que no tenía antes: una explicación, una identificación, una respuesta o una escena.
+    <strong>La venta es la consecuencia de haber sido útil cuatro veces seguidas.</strong></p>
+  </div>
+</section>
+
+<section id="historias">
+  <div class="sechead"><span class="eyebrow">05</span><h2>Historias · 15 en seis secuencias</h2><span class="rule"></span></div>
+  <p class="secintro">Ninguna historia trabaja sola. Cada día es una secuencia con un objetivo y un cierre, y
+  la semana está encadenada: <strong>lo que se pregunta el martes se responde el jueves</strong>, y lo que se
+  educa el miércoles se convierte en oferta el viernes.</p>
+
+  <div class="stack" style="margin-top:26px">
+
+  <article class="day">
+    <div class="day-top">
+      <div class="daytag">Lunes <span class="count">· 3 historias · Formato «7:29»</span></div>
+      <div class="tagrow" style="margin:12px 0 0"><span class="tag t1">Descubrimiento</span><span class="tag">Experiencia</span><span class="tag">Detrás de escena</span></div>
+    </div>
+    <div class="day-body">
+      <dl class="dl" style="margin-top:0">
+        <dt>Objetivo</dt><dd>Mostrar la experiencia y humanizar. Abrir la semana con la marca haciendo, no pidiendo.</dd>
+        <dt>Idea</dt><dd>El gimnasio en el minuto anterior a abrir. Nadie entrenó todavía y ya hay 40 minutos de trabajo hechos.</dd>
+        <dt>Hook</dt><dd><strong>"7:29. Falta un minuto y esto ya está listo hace rato."</strong></dd>
+      </dl>
+      <div class="frames">
+        <div class="frame">
+          <div class="frame-n">Historia 1</div>
+          <div class="vis">Video vertical de 5 segundos: se encienden las luces del box, sonido ambiente real, nadie adentro.</div>
+          <div class="ost">7:29. Todavía no entró nadie.</div>
+        </div>
+        <div class="frame">
+          <div class="frame-n">Historia 2</div>
+          <div class="vis">Tres planos de detalle encadenados: termómetro de la bañera de hielo, kettlebells alineadas por peso, piso recién secado.</div>
+          <div class="ost">Lo que ves cuando entrás lleva 40 minutos de trabajo.</div>
+        </div>
+        <div class="frame">
+          <div class="frame-n">Historia 3</div>
+          <div class="vis">Entrenador de espaldas mirando la pizarra con el WOD del día ya escrito.</div>
+          <div class="ost">El entrenamiento de hoy se decidió la semana pasada.</div>
+        </div>
+      </div>
+      <div class="strip">
+        <div class="bit sticker"><b>Sticker</b>Quiz en la Historia 3: <em>"¿Con cuánta anticipación creés que se planifica una clase?"</em> → Se improvisa / El día anterior / Con semanas. La respuesta correcta es la que instala la autoridad.</div>
+        <div class="bit cta cold"><b>CTA · Descubrimiento</b>"Mirá el resto de la semana acá" con enlace al destacado de horarios.</div>
+      </div>
+      <div class="percep"><b>Percepción que construye</b>Rigor invisible. Instala desde el lunes que en este lugar las cosas están pensadas antes de que la persona llegue —que es exactamente lo contrario de lo que se siente en un gimnasio masivo.</div>
+    </div>
+  </article>
+
+  <article class="day">
+    <div class="day-top">
+      <div class="daytag">Martes <span class="count">· 2 historias · Formato «La ficha»</span></div>
+      <div class="tagrow" style="margin:12px 0 0"><span class="tag t2">Consideración</span><span class="tag">Método</span><span class="tag">Objeción: "no sé qué rutina hacer"</span></div>
+    </div>
+    <div class="day-body">
+      <dl class="dl" style="margin-top:0">
+        <dt>Objetivo</dt><dd>Construir autoridad y abrir la conversación que se cierra el jueves.</dd>
+        <dt>Idea</dt><dd>Mostrar una reevaluación real: qué cambió entre la semana 1 y la semana 6 de una planificación, y por qué.</dd>
+        <dt>Hook</dt><dd><strong>"Esto no es una rutina. Es la semana 6 de alguien."</strong></dd>
+      </dl>
+      <div class="frames">
+        <div class="frame">
+          <div class="frame-n">Historia 1</div>
+          <div class="vis">Cenital de la planilla o pantalla con la planificación, datos personales tapados. Se ven dos columnas: semana 1 y semana 6.</div>
+          <div class="ost">Misma persona. Seis semanas de diferencia.</div>
+        </div>
+        <div class="frame">
+          <div class="frame-n">Historia 2</div>
+          <div class="vis">Zoom sobre un solo cambio, marcado a mano. Voz o texto del entrenador explicando la decisión.</div>
+          <div class="ost">Bajamos 20% el volumen de tren inferior porque juega los domingos. No es un detalle: es la diferencia entre progresar y lesionarse.</div>
+        </div>
+      </div>
+      <div class="strip">
+        <div class="bit sticker"><b>Sticker</b>Pregunta abierta en la Historia 2: <em>"¿Alguna vez alguien te explicó POR QUÉ hacés lo que hacés en el gimnasio?"</em> Las respuestas son la materia prima del jueves.</div>
+        <div class="bit cta warm2"><b>CTA · Consideración</b>"Contame qué te dijeron la última vez. El jueves respondemos las que más se repitan."</div>
+      </div>
+      <div class="percep"><b>Percepción que construye</b>Criterio profesional. La persona entiende que acá el entrenamiento se revisa y se justifica, y que su caso no va a ser una plantilla. Es la historia que más "no sabía que esto existía" genera.</div>
+    </div>
+  </article>
+
+  <article class="day">
+    <div class="day-top">
+      <div class="daytag">Miércoles <span class="count">· 3 historias · Formato «El día después»</span></div>
+      <div class="tagrow" style="margin:12px 0 0"><span class="tag t1">Descubrimiento</span><span class="tag t2">Consideración</span><span class="tag">Educación</span><span class="tag">Recuperación</span></div>
+    </div>
+    <div class="day-body">
+      <dl class="dl" style="margin-top:0">
+        <dt>Objetivo</dt><dd>Educar sobre un tema que casi nadie comunica, y generar deseo por la sala de recovery sin publicitarla.</dd>
+        <dt>Idea</dt><dd>Reencuadrar el dolor muscular de 48 horas: no es una medalla, es recuperación pendiente.</dd>
+        <dt>Hook</dt><dd><strong>"Si te duele dos días, no entrenaste mejor. Te recuperaste peor."</strong></dd>
+      </dl>
+      <div class="frames">
+        <div class="frame">
+          <div class="frame-n">Historia 1</div>
+          <div class="vis">Fondo simple, texto grande. Arranca con el sticker antes de dar la información: mide y engancha.</div>
+          <div class="ost">¿Cuántas veces por semana entrenás con el dolor del día anterior?</div>
+        </div>
+        <div class="frame">
+          <div class="frame-n">Historia 2</div>
+          <div class="vis">Placa educativa breve: qué es la fatiga acumulada en dos frases, sin tecnicismos.</div>
+          <div class="ost">El dolor de 48 horas no mide el esfuerzo. Mide lo que tu cuerpo no llegó a resolver.</div>
+        </div>
+        <div class="frame">
+          <div class="frame-n">Historia 3</div>
+          <div class="vis">Video de 6 segundos: botas de presoterapia funcionando, luz baja, alguien con auriculares. Ritmo lento, sin música.</div>
+          <div class="ost">20 minutos acá y mañana entrenás igual de fuerte.</div>
+        </div>
+      </div>
+      <div class="strip">
+        <div class="bit sticker"><b>Sticker</b>Slider de fuego en la Historia 1 (mide intensidad del problema) + encuesta en la Historia 3: <em>"¿Sabías que esto está adentro del gimnasio?"</em> Sí / No tenía idea.</div>
+        <div class="bit cta"><b>CTA · Conversión suave</b>"Mandanos <strong>RECOVERY</strong> y te contamos cómo se usa y cuándo conviene."</div>
+      </div>
+      <div class="percep"><b>Percepción que construye</b>Conocimiento real y cuidado del cuerpo a largo plazo. Es el contenido que hace pensar "este lugar entiende de entrenamiento, no de transpirar". Y le habla directo a gente que hoy entrena en otro lado.</div>
+    </div>
+  </article>
+
+  <article class="day">
+    <div class="day-top">
+      <div class="daytag">Jueves <span class="count">· 2 historias · Formato «Traducción»</span></div>
+      <div class="tagrow" style="margin:12px 0 0"><span class="tag t2">Consideración</span><span class="tag">Equipo</span><span class="tag">Prueba social</span></div>
+    </div>
+    <div class="day-body">
+      <dl class="dl" style="margin-top:0">
+        <dt>Objetivo</dt><dd>Cerrar el círculo abierto el martes, humanizar al equipo y demostrar que acá se escucha.</dd>
+        <dt>Idea</dt><dd>Publicar las respuestas reales de la audiencia y que un entrenador conteste una en cámara, con nombre y especialidad.</dd>
+        <dt>Hook</dt><dd><strong>"Nos escribieron esto el martes. Lo escuchamos todas las semanas."</strong></dd>
+      </dl>
+      <div class="frames">
+        <div class="frame">
+          <div class="frame-n">Historia 1</div>
+          <div class="vis">Captura de tres respuestas reales del martes, anonimizadas, sobre fondo limpio de marca.</div>
+          <div class="ost">"Nunca me explicaron nada, me dieron una hoja."</div>
+        </div>
+        <div class="frame">
+          <div class="frame-n">Historia 2</div>
+          <div class="vis">Entrenador a cámara, 15 segundos, respondiendo una de esas frases. Placa con su nombre y especialidad abajo.</div>
+          <div class="ost">Si nadie te explica el porqué, no vas a sostenerlo tres meses. Ese es el problema real.</div>
+        </div>
+      </div>
+      <div class="strip">
+        <div class="bit sticker"><b>Sticker</b>Caja de preguntas: <em>"Preguntale algo a un entrenador."</em> Se responde el mismo día. La velocidad de respuesta <em>es</em> la señal premium.</div>
+        <div class="bit cta warm2"><b>CTA · Consideración</b>"Si tu pregunta es larga, escribinos y la charlamos bien."</div>
+      </div>
+      <div class="percep"><b>Percepción que construye</b>Cercanía con respaldo. La marca no solo pregunta para tener interacción: usa las respuestas y las devuelve. Eso genera la sensación de "acá me están acompañando".</div>
+    </div>
+  </article>
+
+  <article class="day">
+    <div class="day-top">
+      <div class="daytag">Viernes <span class="count">· 3 historias · Formato «Nivel propio»</span></div>
+      <div class="tagrow" style="margin:12px 0 0"><span class="tag t3">Conversión</span><span class="tag">Comunidad</span><span class="tag">Objeción: "me da vergüenza empezar"</span></div>
+    </div>
+    <div class="day-body">
+      <dl class="dl" style="margin-top:0">
+        <dt>Objetivo</dt><dd>Resolver la objeción que más frena la consulta y convertir a la audiencia calentada durante la semana.</dd>
+        <dt>Idea</dt><dd>Mostrar en un solo encuadre que la misma clase contiene tres entrenamientos distintos.</dd>
+        <dt>Hook</dt><dd><strong>"Misma clase. Tres personas. Tres entrenamientos distintos."</strong></dd>
+      </dl>
+      <div class="frames">
+        <div class="frame">
+          <div class="frame-n">Historia 1</div>
+          <div class="vis">Foto de una clase real donde se ven tres personas haciendo el mismo movimiento con cargas y variantes distintas. Flechas señalando cada una.</div>
+          <div class="ost">Mismo ejercicio. Tres versiones. Ninguna es la equivocada.</div>
+        </div>
+        <div class="frame">
+          <div class="frame-n">Historia 2</div>
+          <div class="vis">Placa limpia con el sticker de Verdadero/Falso ocupando el centro.</div>
+          <div class="ost">Verdadero o falso: para empezar CrossFit hay que estar en forma antes.</div>
+        </div>
+        <div class="frame">
+          <div class="frame-n">Historia 3</div>
+          <div class="vis">Clip corto de una clase de CrossFit Funcional, gente de distintas edades, buen clima. Cierre con la placa de la propuesta.</div>
+          <div class="ost">Falso. Para eso existe CrossFit Funcional: entrenás fuerte, con menos complejidad técnica, desde el día uno.</div>
+        </div>
+      </div>
+      <div class="strip">
+        <div class="bit sticker"><b>Sticker</b>Verdadero/Falso en la Historia 2. El error masivo de la audiencia es el permiso perfecto para la respuesta comercial de la Historia 3.</div>
+        <div class="bit cta"><b>CTA · Conversión</b>"Escribinos <strong>PRIMERA</strong> y coordinamos tu primera clase con un entrenador que te acompaña todo el rato."</div>
+      </div>
+      <div class="percep"><b>Percepción que construye</b>Exclusividad sin elitismo. El lugar se ve exigente y a la vez se ve posible. La persona deja de preguntarse si tiene el nivel y empieza a preguntarse qué día puede venir.</div>
+    </div>
+  </article>
+
+  <article class="day">
+    <div class="day-top">
+      <div class="daytag">Sábado <span class="count">· 2 historias · Comunidad</span></div>
+      <div class="tagrow" style="margin:12px 0 0"><span class="tag t1">Descubrimiento</span><span class="tag">Lifestyle</span><span class="tag">Segmentación</span></div>
+    </div>
+    <div class="day-body">
+      <dl class="dl" style="margin-top:0">
+        <dt>Objetivo</dt><dd>Mostrar el clima real del lugar y, de paso, obtener datos de qué le interesa a la audiencia.</dd>
+        <dt>Idea</dt><dd>El sábado es el día menos "productivo" y el más humano: la clase de las 10, la de las 11, la gente quedándose a charlar después.</dd>
+        <dt>Hook</dt><dd><strong>"Sábado 10 de la mañana. Nadie tenía obligación de estar acá."</strong></dd>
+      </dl>
+      <div class="frames">
+        <div class="frame">
+          <div class="frame-n">Historia 1</div>
+          <div class="vis">Clip real del final de la clase del sábado: gente riéndose, chocando manos, guardando material. Sonido ambiente sin editar.</div>
+          <div class="ost">Sábado 10 AM. Nadie tenía obligación de estar acá.</div>
+        </div>
+        <div class="frame">
+          <div class="frame-n">Historia 2</div>
+          <div class="vis">Placa con el sticker "elegí una opción" y cuatro alternativas visuales, una por servicio.</div>
+          <div class="ost">¿Con cuál te quedás? Fuerza · Clases · Fútbol · Recovery</div>
+        </div>
+      </div>
+      <div class="strip">
+        <div class="bit sticker"><b>Sticker</b>"Elegí una opción" con los cuatro servicios. No es un juego: define qué contenido se produce las semanas siguientes y quién recibe qué respuesta por privado.</div>
+        <div class="bit cta cold"><b>CTA · Descubrimiento</b>"Compartilo con la persona con la que entrenarías los sábados."</div>
+      </div>
+      <div class="percep"><b>Percepción que construye</b>Pertenencia. Es el contenido que produce el "quiero estar ahí" sin decir nada sobre entrenamiento. También es el que mejor funciona para que un alumno actual comparta la historia.</div>
+    </div>
+  </article>
+
+  </div>
+</section>
+
+<section id="carruseles">
+  <div class="sechead"><span class="eyebrow">06</span><h2>Carruseles · 2</h2><span class="rule"></span></div>
+  <p class="secintro">Los dos están diseñados para guardado y compartido, no para likes. Uno trabaja la
+  objeción más cara del rubro; el otro entrega una herramienta que la persona va a querer tener a mano.
+  <span class="mut">Deslizá cada tira para ver las diapositivas.</span></p>
+
+  <article class="card" style="margin-top:26px">
+    <div class="tagrow"><span class="tag t2">Consideración</span><span class="tag t3">Conversión</span><span class="tag">Objeciones · Método</span></div>
+    <span class="plate">Carrusel 1 · 8 diapositivas</span>
+    <h3>"No abandonaste por falta de disciplina"</h3>
+    <dl class="dl">
+      <dt>Objetivo</dt><dd>Desarmar la objeción <strong>"ya probé gimnasios y abandoné"</strong> sacándole la culpa a la persona y poniéndola en la ausencia de método. Es la pieza más compartible de toda la estrategia.</dd>
+      <dt>Hook de portada</dt><dd><strong>"No abandonaste por falta de disciplina. Abandonaste porque nadie ajustó nada."</strong></dd>
+      <dt>Desarrollo</dt><dd>Seis razones estructurales, escritas en segunda persona y en pasado, para que se lean como diagnóstico y no como reproche. Recién en la diapositiva 7 aparece el método, y funciona como alivio, no como venta.</dd>
+      <dt>CTA</dt><dd>"Guardalo. Y si te pasó más de tres veces, escribinos: la primera charla es entender por qué."</dd>
+    </dl>
+    <div class="slides">
+      <div class="slide cover"><div class="slide-n">Portada</div><div class="sl-h">No abandonaste por falta de disciplina.</div><div class="sl-b">Abandonaste porque nadie ajustó nada. Seis razones reales.</div></div>
+      <div class="slide"><div class="slide-n">01</div><div class="sl-h">Nunca supiste si estabas progresando</div><div class="sl-b">Sin una medición inicial no hay comparación posible. La motivación no sobrevive a la falta de evidencia.</div></div>
+      <div class="slide"><div class="slide-n">02</div><div class="sl-h">Hacías lo mismo hace ocho meses</div><div class="sl-b">Una rutina que no cambia deja de ser un estímulo y pasa a ser una costumbre. El cuerpo se adapta y se aburre a la vez.</div></div>
+      <div class="slide"><div class="slide-n">03</div><div class="sl-h">Cambió tu vida y no cambió tu plan</div><div class="sl-b">Empezaste a viajar, cambiaste de horario, arrancaste un torneo. El plan siguió igual hasta que dejó de entrar.</div></div>
+      <div class="slide"><div class="slide-n">04</div><div class="sl-h">Entrenabas al límite todos los días</div><div class="sl-b">Sin recuperación planificada, el cuerpo frena solo. Lo que sentiste como falta de ganas era fatiga acumulada.</div></div>
+      <div class="slide"><div class="slide-n">05</div><div class="sl-h">Nadie te esperaba</div><div class="sl-b">En un lugar de 400 personas, faltar no tiene consecuencias. Faltar dos veces se convierte en no volver.</div></div>
+      <div class="slide"><div class="slide-n">06</div><div class="sl-h">No tenías fecha de revisión</div><div class="sl-b">Un proceso sin punto de control no es un proceso: es una intención que se apaga sola.</div></div>
+      <div class="slide close"><div class="slide-n">Cierre · CTA</div><div class="sl-h">Las seis se resuelven igual</div><div class="sl-b">Evaluación inicial, plan a medida, reevaluación periódica y recuperación adentro del mismo lugar. Guardalo. Y si te pasó más de tres veces, escribinos.</div></div>
+    </div>
+    <div class="percep"><b>Por qué ayuda al posicionamiento premium</b>Porque no compite por precio ni por promesa: compite por diagnóstico. Al explicar con precisión por qué la persona falló antes, la marca se ubica como la única que entendió el problema —y el precio deja de ser la variable de comparación.</div>
+  </article>
+
+  <article class="card" style="margin-top:20px">
+    <div class="tagrow"><span class="tag t1">Descubrimiento</span><span class="tag t2">Consideración</span><span class="tag">Educación · Recuperación</span></div>
+    <span class="plate">Carrusel 2 · 8 diapositivas</span>
+    <h3>"Estás cansado. ¿De cuál de estos cuatro?"</h3>
+    <dl class="dl">
+      <dt>Objetivo</dt><dd>Entregar una herramienta de decisión que la persona guarde y use. Genera el efecto <em>"esto no lo sabía"</em> y coloca a Alto Rendimiento como la cuenta que sabe de verdad.</dd>
+      <dt>Hook de portada</dt><dd><strong>"Estás cansado. Hay cuatro cansancios distintos y cada uno se resuelve al revés."</strong></dd>
+      <dt>Desarrollo</dt><dd>Cuatro tipos de fatiga, cada uno con una señal reconocible y una acción concreta. La diapositiva 6 es la tabla resumen —esa es la que se guarda—. La sala de recovery aparece como respuesta a dos de los cuatro casos, sin protagonismo forzado.</dd>
+      <dt>CTA</dt><dd>"Guardalo para el próximo día que dudes si entrenar o no. Y comentá cuál te pasa más seguido."</dd>
+    </dl>
+    <div class="slides">
+      <div class="slide cover"><div class="slide-n">Portada</div><div class="sl-h">Estás cansado. ¿De cuál de estos cuatro?</div><div class="sl-b">Cada uno se resuelve distinto. Tres de ellos no se arreglan descansando.</div></div>
+      <div class="slide"><div class="slide-n">01 · Muscular</div><div class="sl-h">Te duele, pero tenés energía</div><div class="sl-b"><strong>Qué hacer:</strong> entrenar igual, bajando volumen en el grupo afectado. Compresión o calor después. Es el único que mejora moviéndose.</div></div>
+      <div class="slide"><div class="slide-n">02 · Nervioso</div><div class="sl-h">No te duele nada y no podés con la barra</div><div class="sl-b"><strong>Qué hacer:</strong> bajar intensidad, no volumen. Es fatiga del sistema nervioso: se resuelve con días fáciles, no con días libres.</div></div>
+      <div class="slide"><div class="slide-n">03 · Sueño</div><div class="sl-h">Dormiste menos de seis horas</div><div class="sl-b"><strong>Qué hacer:</strong> entrenar técnico y liviano. Con déficit de sueño la percepción de esfuerzo sube y el riesgo también.</div></div>
+      <div class="slide"><div class="slide-n">04 · Energía</div><div class="sl-h">Te apagás a los 15 minutos</div><div class="sl-b"><strong>Qué hacer:</strong> revisar qué comiste, no cuánto entrenaste. Es el cansancio que más se confunde con falta de estado físico.</div></div>
+      <div class="slide"><div class="slide-n">05 · Resumen</div><div class="sl-h">La tabla</div><div class="sl-b">Los cuatro casos, la señal que los identifica y la decisión de cada uno en una sola imagen. Esta es la diapositiva que se guarda.</div></div>
+      <div class="slide"><div class="slide-n">06 · Herramientas</div><div class="sl-h">Qué usás para cada uno</div><div class="sl-b">Presoterapia y sauna para el muscular. Frío para la inflamación puntual. Para los otros dos no hay herramienta: hay planificación.</div></div>
+      <div class="slide close"><div class="slide-n">Cierre · CTA</div><div class="sl-h">La pregunta correcta no es "¿entreno hoy?"</div><div class="sl-b">Es "¿de qué estoy cansado?". Guardalo para el próximo día que dudes. Y comentá cuál te pasa más seguido.</div></div>
+    </div>
+    <div class="percep"><b>Por qué ayuda al posicionamiento premium</b>Porque regala criterio, no motivación. Una marca que te enseña a decidir sin ella genera más confianza que una que te empuja a entrenar. Además, la diapositiva 6 admite honestamente dónde <em>no</em> alcanza una herramienta —y esa honestidad es la señal premium más difícil de imitar.</div>
+  </article>
+</section>
+
+<section id="reels">
+  <div class="sechead"><span class="eyebrow">07</span><h2>Reels · 3</h2><span class="rule"></span></div>
+  <p class="secintro">Los tres muestran el gimnasio sin que ninguno parezca una publicidad del gimnasio. Uno
+  captura por atmósfera, otro por identificación y el tercero por prueba. Ninguno usa música de stock ni
+  frases motivacionales.</p>
+
+  <article class="card" style="margin-top:26px">
+    <div class="tagrow"><span class="tag t1">Descubrimiento</span><span class="tag">Experiencia · Aspiracional</span></div>
+    <span class="plate">Reel 1 · Formato «7:29»</span>
+    <h3>El gimnasio antes de que llegue nadie</h3>
+    <div class="reel-grid">
+      <div class="reel-col">
+        <div class="blk"><h4>Objetivo</h4><p>Alcance y posicionamiento. Es la pieza que instala el estándar visual de la cuenta.</p></div>
+        <div class="blk"><h4>Hook · primeros 3 segundos</h4><p><strong>Plano cerrado de la persiana subiendo, sonido real, sin música.</strong> Texto: "7:29 de la mañana. Todavía no entró nadie."</p></div>
+        <div class="blk"><h4>Desarrollo</h4>
+          <ul class="tight">
+            <li>Siete planos de dos segundos, todos de tareas concretas.</li>
+            <li>La pizarra escribiéndose (mano en cuadro).</li>
+            <li>El termómetro de la bañera de hielo.</li>
+            <li>Kettlebells alineadas por peso.</li>
+            <li>Toallas dobladas en el sector de recovery.</li>
+            <li>El primer alumno cruzando la puerta: único plano con persona completa.</li>
+          </ul>
+        </div>
+        <div class="blk"><h4>CTA</h4><p><span class="tag t1">Descubrimiento</span> "Así arranca cada día en Av. Libertador 1031. Guardalo si entrenás por la mañana."</p></div>
+      </div>
+      <div class="reel-col">
+        <div class="blk"><h4>Qué debería verse</h4><p>Luz natural entrando, superficies limpias, cero desorden, cero gente hasta el final. El espacio como protagonista, pero siempre en acción de preparación.</p></div>
+        <div class="blk"><h4>Texto en pantalla</h4><p>"7:29" → "El agua ya está a temperatura" → "El WOD se decidió el jueves" → "7:30" → "Ahora sí."</p></div>
+        <div class="blk"><h4>Concepto visual</h4><p>Sonido ambiente puro: persiana, barras, agua, pasos. El silencio relativo es la decisión estética más fuerte del reel y lo que lo despega de cualquier contenido de gimnasio.</p></div>
+        <div class="blk"><h4>Por qué puede funcionar</h4><p>El contenido de "preparación de un lugar" retiene por curiosidad y no dispara la defensa publicitaria. Se comparte por estética y se guarda por atmósfera.</p></div>
+      </div>
+    </div>
+    <div class="percep"><b>Percepción que construye</b>Estándar. La persona no aprende nada sobre entrenamiento: aprende que este lugar se prepara. Es la base sobre la que después se apoya cualquier afirmación técnica.</div>
+  </article>
+
+  <article class="card" style="margin-top:20px">
+    <div class="tagrow"><span class="tag t2">Consideración</span><span class="tag">Autoridad · Equipo · Errores frecuentes</span></div>
+    <span class="plate">Reel 2 · Formato «Traducción»</span>
+    <h3>Lo que decís vs. lo que un entrenador escucha</h3>
+    <div class="reel-grid">
+      <div class="reel-col">
+        <div class="blk"><h4>Objetivo</h4><p>Autoridad y humanización. Es el reel con mayor potencial de comentarios, porque cada persona quiere su propia traducción.</p></div>
+        <div class="blk"><h4>Hook · primeros 3 segundos</h4><p><strong>Entrenador mirando a cámara, sin introducción:</strong> "«Me duele la espalda cuando hago peso muerto». Esto es lo que en realidad me estás diciendo."</p></div>
+        <div class="blk"><h4>Desarrollo</h4>
+          <ul class="tight">
+            <li>Tres traducciones de 8 segundos cada una.</li>
+            <li>"Me duele la espalda" → casi siempre es cadera que no se mueve.</li>
+            <li>"No tengo tiempo" → casi siempre es un plan que necesitaba 90 minutos.</li>
+            <li>"Entreno igual y no avanzo" → hace ocho meses que entrenás igual.</li>
+            <li>Cada frase corta al movimiento real y a la corrección aplicada.</li>
+          </ul>
+        </div>
+        <div class="blk"><h4>CTA</h4><p><span class="tag t2">Consideración</span> "Dejá tu frase en los comentarios y la traducimos."</p></div>
+      </div>
+      <div class="reel-col">
+        <div class="blk"><h4>Qué debería verse</h4><p>Entrenador en el piso del gimnasio, con clase de fondo en desenfoque. Placa fija con nombre y especialidad desde el segundo uno.</p></div>
+        <div class="blk"><h4>Texto en pantalla</h4><p>Frase del alumno entre comillas arriba; abajo, en otro peso tipográfico: "Traducción:". Nunca las dos al mismo tiempo.</p></div>
+        <div class="blk"><h4>Concepto visual</h4><p>Corte seco entre "lo que se dice" y "lo que se ve". La estructura repetida tres veces es lo que hace el formato reconocible cuando se publique de nuevo.</p></div>
+        <div class="blk"><h4>Por qué puede funcionar</h4><p>Combina identificación inmediata con información útil en menos de 30 segundos, y convierte el comentario en el paso natural. Los comentarios alimentan las historias del jueves.</p></div>
+      </div>
+    </div>
+    <div class="percep"><b>Percepción que construye</b>Profesionales que diagnostican. Después de este reel, "atención personalizada" deja de ser una frase de folleto: la persona ya vio cómo piensa el equipo.</div>
+  </article>
+
+  <article class="card" style="margin-top:20px">
+    <div class="tagrow"><span class="tag t3">Conversión</span><span class="tag">Prueba social · Resultados · Método</span></div>
+    <span class="plate">Reel 3 · Formato «La ficha»</span>
+    <h3>La reevaluación · el testimonio sin testimonio</h3>
+    <div class="reel-grid">
+      <div class="reel-col">
+        <div class="blk"><h4>Objetivo</h4><p>Conversión con prueba social, sin pedirle a nadie que diga a cámara "cambió mi vida".</p></div>
+        <div class="blk"><h4>Hook · primeros 3 segundos</h4><p><strong>Dos hojas sobre una mesa, manos en cuadro:</strong> "Esta es la planificación de Martín en marzo. Y esta es la de agosto. Mirá qué cambió."</p></div>
+        <div class="blk"><h4>Desarrollo</h4>
+          <ul class="tight">
+            <li>Voz en off del entrenador, no del alumno.</li>
+            <li>Tres decisiones concretas: se sacó un día de fuerza, se sumó recovery los martes, se cambió el orden del bloque.</li>
+            <li>Cada decisión corta a Martín entrenando hoy, en el movimiento del que se habla.</li>
+            <li>Cierre con Martín diciendo una sola frase corta, natural, sin guion.</li>
+          </ul>
+        </div>
+        <div class="blk"><h4>CTA</h4><p><span class="tag t3">Conversión</span> "Todo esto empieza con una evaluación. Escribinos y coordinamos la tuya."</p></div>
+      </div>
+      <div class="reel-col">
+        <div class="blk"><h4>Qué debería verse</h4><p>Papel, pantalla, marcador, manos. Y el gimnasio en movimiento. Nunca una balanza, nunca una comparación de cuerpos.</p></div>
+        <div class="blk"><h4>Texto en pantalla</h4><p>"Marzo" / "Agosto" fijos arriba. Los cambios aparecen subrayados a mano, uno por vez.</p></div>
+        <div class="blk"><h4>Concepto visual</h4><p>El antes/después es de <strong>documento</strong>, no de cuerpo. Ese desplazamiento es el que hace que la pieza se lea como profesional y no como publicidad de transformación.</p></div>
+        <div class="blk"><h4>Por qué puede funcionar</h4><p>Da prueba y método en la misma pieza. Quien lo mira entiende exactamente qué compraría, y eso es lo que destraba el mensaje privado.</p></div>
+      </div>
+    </div>
+    <div class="percep"><b>Percepción que construye</b>Seguimiento real. Es la traducción audiovisual de la promesa del manual de marca: "resultados reales, seguimiento real", sin prometer milagros.</div>
+  </article>
+</section>
+
+<section id="ctas">
+  <div class="sechead"><span class="eyebrow">08</span><h2>Escalera de CTA</h2><span class="rule"></span></div>
+  <p class="secintro">Un mismo cierre para toda la cuenta agota a la audiencia. Cada pieza tiene que pedir lo que
+  la persona está lista para dar en esa etapa. La rampa de color de este documento sigue esa lógica:
+  frío, templado, caliente.</p>
+
+  <div class="grid3" style="margin-top:26px">
+    <div class="card" style="border-top:4px solid var(--t1)">
+      <span class="tag t1">Descubrimiento</span>
+      <h3 style="margin-top:12px">No te conoce todavía</h3>
+      <p class="small mut" style="margin-top:8px">Pedile algo que no cueste nada y que además distribuya.</p>
+      <ul class="tight" style="margin-top:12px">
+        <li>"¿Te pasa?"</li>
+        <li>"Guardalo para el día que dudes."</li>
+        <li>"Compartilo con quien entrena con vos."</li>
+        <li>"Mirá cómo sigue la semana."</li>
+      </ul>
+    </div>
+    <div class="card" style="border-top:4px solid var(--t2)">
+      <span class="tag t2">Consideración</span>
+      <h3 style="margin-top:12px">Ya te sigue y te está midiendo</h3>
+      <p class="small mut" style="margin-top:8px">Pedile que se identifique. Cada respuesta es una consulta futura.</p>
+      <ul class="tight" style="margin-top:12px">
+        <li>"¿Cuál de estos te pasa?"</li>
+        <li>"Comentá qué te cuesta más."</li>
+        <li>"Contame qué te dijeron la última vez."</li>
+        <li>"¿Querés que hablemos de esto?"</li>
+      </ul>
+    </div>
+    <div class="card" style="border-top:4px solid var(--t3)">
+      <span class="tag t3">Conversión</span>
+      <h3 style="margin-top:12px">Ya entendió el valor</h3>
+      <p class="small mut" style="margin-top:8px">Ofrecé un paso concreto y chico. Nunca un precio como primera respuesta.</p>
+      <ul class="tight" style="margin-top:12px">
+        <li>"Mandanos <strong>RECOVERY</strong> y te contamos cómo se usa."</li>
+        <li>"Escribinos <strong>PRIMERA</strong> y coordinamos tu primera clase."</li>
+        <li>"Coordiná tu evaluación inicial."</li>
+        <li>"Conocé cómo sería tu semana acá."</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout">
+    <h4>Qué pasa después del "INFO"</h4>
+    <p>El CTA no termina en Instagram. La respuesta por privado tiene que sostener el mismo posicionamiento:
+    <strong>primero se pregunta, después se cotiza.</strong> Una respuesta que empieza con el precio anula
+    todo el trabajo de la semana.</p>
+    <p style="margin-bottom:0">Guion base: <em>"Contame qué entrenás hoy y qué te gustaría lograr en los
+    próximos tres meses. Con eso te digo si te conviene el plan de clases, el personalizado o una combinación,
+    y coordinamos que vengas a conocer el lugar."</em></p>
+  </div>
+</section>
+
+<section id="tono">
+  <div class="sechead"><span class="eyebrow">09</span><h2>Tono · reescrituras concretas</h2><span class="rule"></span></div>
+  <p class="secintro">La diferencia entre premium y genérico casi siempre está en la redacción, no en el
+  diseño. Estas son las mismas ideas escritas de las dos maneras.</p>
+
+  <div class="dd" style="margin-top:26px">
+    <div class="dd-col">
+      <h4 class="no">Cómo lo diría un gimnasio cualquiera</h4>
+      <div class="rw">"No te rindas. La disciplina te lleva donde la motivación no llega."</div>
+      <div class="rw">"Tenemos los mejores equipos de recuperación de la zona."</div>
+      <div class="rw">"Rutinas personalizadas para vos."</div>
+      <div class="rw">"¡Sumate a la mejor comunidad fitness!"</div>
+      <div class="rw">"Últimos lugares. Consultá promociones."</div>
+      <div class="rw">"Nuestros profes son los mejores."</div>
+    </div>
+    <div class="dd-col">
+      <h4 class="si">Cómo lo dice Alto Rendimiento</h4>
+      <div class="rw">"Si hace ocho meses que hacés lo mismo, el problema no son tus ganas."</div>
+      <div class="rw">"El agua está a temperatura desde las 7:15. Todos los días."</div>
+      <div class="rw">"Tu plan se revisa. En la semana 6 ya no es el mismo de la semana 1."</div>
+      <div class="rw">"Sábado 10 AM. Nadie tenía obligación de estar acá."</div>
+      <div class="rw">"Escribinos y te contamos cómo trabajamos. El precio lo charlamos después."</div>
+      <div class="rw">"Este es Nico. Trabaja con jugadores en pretemporada y le pregunta a todos cómo durmieron."</div>
+    </div>
+  </div>
+
+  <div class="quote" style="margin-top:24px">
+    La prueba de fuego de cada texto: <em>si esta frase la pudiera publicar cualquier gimnasio del país, no
+    es nuestra.</em> Toda pieza tiene que contener un dato, una hora, un nombre o una decisión que solo exista
+    en Av. Libertador 1031.
+  </div>
+</section>
+
+<section id="produccion">
+  <div class="sechead"><span class="eyebrow">10</span><h2>Producción de la semana</h2><span class="rule"></span></div>
+  <p class="secintro">Todo el plan se filma en <strong>dos bloques</strong>. Nada de esto requiere producción
+  externa: requiere que alguien tenga el celular en el momento correcto.</p>
+
+  <div class="grid2" style="margin-top:26px">
+    <div class="card">
+      <span class="plate">Bloque A · un martes de 7:10 a 8:15</span>
+      <h3>La apertura</h3>
+      <ul class="tight" style="margin-top:12px">
+        <li>Planos de preparación para el Reel 1 y las historias del lunes.</li>
+        <li>Termómetro, pizarra, kettlebells, toallas, piso, luces.</li>
+        <li>Entrada del primer alumno.</li>
+        <li>Todo con sonido ambiente. No filmar con música puesta en el local.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="plate">Bloque B · un jueves de 18:00 a 20:00</span>
+      <h3>Personas y método</h3>
+      <ul class="tight" style="margin-top:12px">
+        <li>Reel 2 completo con un entrenador (tres tomas, 10 minutos).</li>
+        <li>Clase en pleno movimiento para el "Nivel propio" del viernes.</li>
+        <li>Sala de recovery en uso, luz baja, para el miércoles.</li>
+        <li>Planillas y pantalla para el Reel 3 y las historias del martes.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout">
+    <h4>Lo único que no se puede filmar por adelantado</h4>
+    <p style="margin-bottom:0">La Historia 1 del jueves y la caja de preguntas. Esas dependen de lo que
+    responda la audiencia el martes, y esa dependencia es intencional: <strong>es lo que hace que la cuenta
+    se sienta viva y no programada.</strong> Si una semana nadie responde, el jueves se usa una pregunta real
+    recibida por privado.</p>
+  </div>
+</section>
+
+<section id="top5">
+  <div class="sechead"><span class="eyebrow">11</span><h2>Las 5 ideas con más potencial de consulta</h2><span class="rule"></span></div>
+  <p class="secintro">Ordenadas por probabilidad de generar un mensaje privado, no por alcance. Si hubiera que
+  producir solo cinco piezas este mes, serían estas.</p>
+
+  <div style="margin-top:20px">
+    <div class="rank">
+      <div class="rank-n">1</div>
+      <div class="rank-b">
+        <h3>Carrusel «No abandonaste por falta de disciplina»</h3>
+        <p class="small" style="margin-top:8px;color:var(--ink-2)">Ataca la objeción que bloquea al público
+        más valioso: gente que ya intentó, ya pagó y ya falló. Al reasignar la culpa al método, deja a la
+        persona con una pregunta abierta —"¿y si el problema era ese?"— que solo se resuelve consultando.
+        Además es la pieza más compartible: se manda por privado a un amigo, que es la forma más eficiente
+        de llegar a un cliente de alto valor.</p>
+      </div>
+    </div>
+    <div class="rank">
+      <div class="rank-n">2</div>
+      <div class="rank-b">
+        <h3>Secuencia del miércoles «El día después» + código RECOVERY</h3>
+        <p class="small" style="margin-top:8px;color:var(--ink-2)">Es la única pieza que le habla directo a
+        gente que <em>ya entrena en otro gimnasio</em>: no le pide cambiarse, le ofrece resolver un problema
+        que su lugar actual no resuelve. La palabra clave por privado baja la fricción a un solo mensaje, y
+        quien la manda ya se autoidentificó como alguien con fatiga acumulada y presupuesto para resolverla.</p>
+      </div>
+    </div>
+    <div class="rank">
+      <div class="rank-n">3</div>
+      <div class="rank-b">
+        <h3>Reel 3 «La reevaluación»</h3>
+        <p class="small" style="margin-top:8px;color:var(--ink-2)">Es prueba y explicación del servicio en la
+        misma pieza: quien lo termina de ver ya entiende exactamente qué compraría. Los testimonios clásicos
+        fallan porque son creíbles solo para quien ya confía; este funciona al revés, porque el protagonista
+        es el documento y las decisiones, no la emoción. Cierra con el paso más chico posible: una evaluación.</p>
+      </div>
+    </div>
+    <div class="rank">
+      <div class="rank-n">4</div>
+      <div class="rank-b">
+        <h3>Secuencia del viernes «Nivel propio» + código PRIMERA</h3>
+        <p class="small" style="margin-top:8px;color:var(--ink-2)">Llega en el momento exacto de la semana en
+        que la audiencia ya recibió cuatro días de valor, y ataca el freno emocional —la vergüenza— con evidencia
+        visual en lugar de con una frase de aliento. El Verdadero/Falso hace que la persona descubra su propio
+        error justo antes de la oferta, que entonces se lee como solución y no como venta.</p>
+      </div>
+    </div>
+    <div class="rank">
+      <div class="rank-n">5</div>
+      <div class="rank-b">
+        <h3>La cadena martes → jueves («La ficha» → «Traducción»)</h3>
+        <p class="small" style="margin-top:8px;color:var(--ink-2)">No convierte por sí sola: convierte porque
+        abre una conversación privada real con decenas de personas y las lleva a la bandeja de entrada por su
+        propia voluntad. Cada respuesta a "¿alguien te explicó por qué?" es un lead identificado con su
+        problema ya declarado. Es la idea con mejor relación entre esfuerzo de producción y consultas
+        generadas, y la más fácil de sostener todas las semanas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="banco">
+  <div class="sechead"><span class="eyebrow">12</span><h2>Banco de ideas · próximas semanas</h2><span class="rule"></span></div>
+  <p class="secintro">Todas encajan en los cinco formatos, para que la cuenta gane reconocimiento por
+  repetición en vez de dispersarse.</p>
+
+  <div class="tablewrap" style="margin-top:26px">
+  <table>
+    <thead><tr><th style="width:140px">Formato</th><th>Idea</th><th style="width:120px">Etapa</th></tr></thead>
+    <tbody>
+      <tr><td><strong>«7:29»</strong></td><td>El box entre dos clases: los siete minutos de reset que nadie ve.</td><td><span class="tag t1">Descubrim.</span></td></tr>
+      <tr><td><strong>«7:29»</strong></td><td>Domingo: cómo se arma el WOD de la semana. Pizarra, discusión, decisiones.</td><td><span class="tag t1">Descubrim.</span></td></tr>
+      <tr><td><strong>«La ficha»</strong></td><td>Dos personas de la misma clase con planificaciones opuestas y por qué.</td><td><span class="tag t2">Considerac.</span></td></tr>
+      <tr><td><strong>«La ficha»</strong></td><td>Qué preguntamos en una evaluación inicial y para qué sirve cada pregunta.</td><td><span class="tag t2">Considerac.</span></td></tr>
+      <tr><td><strong>«El día después»</strong></td><td>Frío o calor: cuándo conviene cada uno y por qué no da igual.</td><td><span class="tag t1">Descubrim.</span></td></tr>
+      <tr><td><strong>«El día después»</strong></td><td>Qué hacer el día que jugás un partido a la noche y entrenaste a la mañana.</td><td><span class="tag t2">Considerac.</span></td></tr>
+      <tr><td><strong>«Traducción»</strong></td><td>"No tengo tiempo": cómo se ve una semana real de tres estímulos bien puestos.</td><td><span class="tag t2">Considerac.</span></td></tr>
+      <tr><td><strong>«Traducción»</strong></td><td>Cinco cosas que un entrenador mira en tus primeros diez minutos.</td><td><span class="tag t2">Considerac.</span></td></tr>
+      <tr><td><strong>«Nivel propio»</strong></td><td>Fútbol femenino de los martes: la comunidad que se armó sola.</td><td><span class="tag t1">Descubrim.</span></td></tr>
+      <tr><td><strong>«Nivel propio»</strong></td><td>Funcional vs. CrossFit vs. CrossFit Funcional: cuál te corresponde hoy.</td><td><span class="tag t3">Conversión</span></td></tr>
+      <tr><td><strong>«Nivel propio»</strong></td><td>El primer día de alguien, contado por esa persona una semana después.</td><td><span class="tag t3">Conversión</span></td></tr>
+      <tr><td><strong>«La ficha»</strong></td><td>Qué pasa si faltás dos semanas: cómo se retoma un plan sin empezar de cero.</td><td><span class="tag t3">Conversión</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout">
+    <h4>Cómo se mide si esto funciona</h4>
+    <p style="margin-bottom:0">No por alcance. Las tres métricas que importan son: <strong>respuestas a las
+    historias con pregunta abierta</strong> (mide si la audiencia confía lo suficiente para hablar),
+    <strong>guardados de los carruseles</strong> (mide si el contenido tiene valor real) y
+    <strong>mensajes con palabra clave</strong> —RECOVERY, PRIMERA, INFO— (mide conversión atribuible a una
+    pieza concreta). Con esas tres se sabe qué formato repetir, sin adivinar.</p>
+  </div>
+</section>
+
+<footer>
+  <span>Alto Rendimiento · Estrategia de contenido para Instagram</span>
+  <span>Av. Libertador 1031, Vicente López</span>
+</footer>
+
+</div>
